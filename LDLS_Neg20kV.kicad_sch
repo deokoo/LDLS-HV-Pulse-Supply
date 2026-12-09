@@ -1,0 +1,101 @@
+(kicad_sch
+	(version 20250114)
+	(generator "eeschema")
+	(generator_version "9.0")
+	(uuid "b180d27a-123f-4322-90c5-8da18436eb24")
+	(paper "A4")
+	(title_block
+		(title "LDLS_Neg20kV_Root")
+	)
+	(lib_symbols)
+	(sheet
+		(at 80.01 80.01)
+		(size 120 60)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "6719fbfb-c664-4010-977c-32e895242ec8")
+		(property "Sheetname" "Main Power"
+			(at 80.01 79.2984 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "LDLS_Neg20kV_Main.kicad_sch"
+			(at 80.01 140.5946 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project None
+				(path "/b180d27a-123f-4322-90c5-8da18436eb24"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 80.01 170.18)
+		(size 120 60)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "bd4964ec-c079-4a72-8ced-11d85f5b59ec")
+		(property "Sheetname" "Stack Detail"
+			(at 80.01 169.4684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "LDLS_Neg20kV_StackDetail.kicad_sch"
+			(at 80.01 230.7646 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project None
+				(path "/b180d27a-123f-4322-90c5-8da18436eb24"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

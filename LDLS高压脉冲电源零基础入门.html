@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LDLS 高压脉冲电源 · 零基础入门知识库</title>
+<style>
+:root{--bg:#070d15;--bg2:#0a1220;--card:#0e1a2b;--line:#1c3550;--txt:#dbe8f5;
+--dim:#8aa4bd;--cyan:#00e5ff;--green:#37f5a0;--amber:#ffb547;--pink:#ff4d6d}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);
+font-family:"Microsoft YaHei","PingFang SC",Segoe UI,sans-serif;font-size:15px;line-height:1.85}
+#bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--cyan),var(--green));z-index:99;box-shadow:0 0 10px var(--cyan)}
+.layout{display:flex;min-height:100vh}
+.side{width:290px;flex:0 0 290px;background:var(--bg2);border-right:1px solid var(--line);
+height:100vh;overflow-y:auto;position:sticky;top:0;padding:18px 14px 40px}
+.side h1{font-size:16px;color:var(--cyan);margin:4px 0 4px;letter-spacing:.5px}
+.side .sub{font-size:11px;color:var(--dim);margin-bottom:14px;line-height:1.6}
+#q{width:100%;padding:9px 11px;background:#08131f;border:1px solid var(--line);border-radius:7px;
+color:var(--txt);font-size:13px;outline:none;margin-bottom:6px}
+#q:focus{border-color:var(--cyan);box-shadow:0 0 0 2px rgba(0,229,255,.12)}
+.hint{font-size:11px;color:#5c7791;margin:0 0 14px}
+.navgroup{margin-bottom:8px;border:1px solid #14283d;border-radius:8px;overflow:hidden}
+.navgroup>a.navtop{display:block;padding:9px 11px;color:var(--txt);text-decoration:none;font-size:13px;
+font-weight:600;background:#102033;border-left:3px solid var(--cyan)}
+.navgroup>a.navtop:hover{background:#152c45}
+.navsub{padding:4px 0 6px}
+.navsub a{display:block;padding:4px 12px 4px 22px;color:var(--dim);text-decoration:none;font-size:12px;line-height:1.5}
+.navsub a:hover{color:var(--cyan);background:#0d1c2d}
+.navsub a.active{color:var(--green)}
+main{flex:1;min-width:0;padding:0 0 80px}
+.wrap{max-width:960px;margin:0 auto;padding:0 34px}
+header.hero{padding:44px 0 26px;border-bottom:1px solid var(--line);margin-bottom:26px;
+background:radial-gradient(900px 200px at 20% 0,rgba(0,229,255,.08),transparent)}
+.hero .tag{display:inline-block;font-size:11px;color:var(--green);border:1px solid #1e5f4a;
+border-radius:20px;padding:2px 11px;margin-bottom:14px;letter-spacing:1px}
+.hero h1{font-size:30px;margin:0 0 10px;color:#eaf4ff;letter-spacing:.5px}
+.hero h1 span{color:var(--cyan)}
+.hero p{color:var(--dim);margin:4px 0;font-size:13px}
+.chap{padding:8px 0 18px;scroll-margin-top:14px}
+h1{font-size:25px;color:#eaf4ff;border-left:4px solid var(--cyan);padding-left:14px;margin:34px 0 20px;
+line-height:1.45}
+h2{font-size:19px;color:var(--cyan);margin:30px 0 14px;padding-bottom:7px;border-bottom:1px solid var(--line);scroll-margin-top:14px}
+h3{font-size:16px;color:var(--amber);margin:22px 0 10px}
+p{margin:11px 0}
+strong{color:#fff;font-weight:600}
+code{background:#12233a;color:#7fe3ff;padding:1px 5px;border-radius:4px;
+font-family:Consolas,"Courier New",monospace;font-size:.9em}
+pre{background:#08131f;border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:8px;
+padding:14px 16px;overflow-x:auto;margin:14px 0}
+pre code{background:none;color:#cfe6ff;padding:0;font-size:13px;line-height:1.65}
+hr{border:0;border-top:1px solid var(--line);margin:26px 0}
+ul{padding-left:22px;margin:11px 0}
+li{margin:5px 0}
+li.chk{list-style:none;margin-left:-18px;display:flex;gap:9px;align-items:flex-start}
+.box{display:inline-block;width:14px;height:14px;flex:0 0 14px;border:1px solid #3a5570;border-radius:3px;margin-top:5px}
+li.done .box{border-color:var(--green);color:var(--green);font-size:11px;line-height:12px;text-align:center}
+.note{background:linear-gradient(90deg,rgba(0,229,255,.07),rgba(0,229,255,.01));
+border-left:3px solid var(--cyan);border-radius:0 8px 8px 0;padding:11px 15px;margin:14px 0;color:#bcd4e8;font-size:14px}
+.tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{background:#12263c;color:var(--cyan);text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 12px;border-bottom:1px solid #14283d;vertical-align:top}
+tr:nth-child(even) td{background:rgba(255,255,255,.015)}
+tr:hover td{background:rgba(0,229,255,.05)}
+td code{white-space:nowrap}
+svg{display:block;margin:16px 0;border:1px solid var(--line);border-radius:8px;max-width:100%;height:auto}
+details{background:#0d1c2d;border:1px solid var(--line);border-radius:8px;padding:9px 14px;margin:9px 0 14px}
+summary{cursor:pointer;color:var(--green);font-size:13px;font-weight:600}
+details code{white-space:normal}
+.chapnav{display:flex;justify-content:space-between;gap:12px;margin:34px 0 6px;padding-top:14px;border-top:1px solid var(--line)}
+.chapnav a{color:var(--dim);text-decoration:none;font-size:13px;border:1px solid var(--line);
+padding:8px 14px;border-radius:7px;max-width:46%}
+.chapnav a:hover{color:var(--cyan);border-color:var(--cyan)}
+footer{color:#5c7791;font-size:12px;text-align:center;padding:24px;border-top:1px solid var(--line)}
+@media(max-width:900px){.side{position:relative;width:100%;height:auto;flex:none;border-right:0;border-bottom:1px solid var(--line)}
+.layout{display:block}.wrap{padding:0 18px}.hero h1{font-size:23px}h1{font-size:21px}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div class="layout">
+<aside class="side">
+  <h1>LDLS 高压脉冲电源</h1>
+  <div class="sub">零基础入门知识库 · −20 kV / 10 pF / 100 ns / 3 µs ±5% / 100 Hz<br>共 11 篇 · 生成于 2026-12-09 10:19</div>
+  <input id="q" placeholder="搜索章节 / 小节…" autocomplete="off">
+  <div class="hint">输入关键词过滤目录；点击章节可跳转</div>
+  <nav id="nav"><div class="navgroup"><a class="navtop" href="#sec-00">00 · 总导航：这套知识库怎么用</a><div class="navsub">
+<a href="#sec-00-h1">0.1 先记住这一件事：指标基线（唯一有效版本）</a>
+<a href="#sec-00-h2">0.2 这套知识库包含什么</a>
+<a href="#sec-00-h3">0.3 学习路线（建议按顺序走，不要跳）</a>
+<a href="#sec-00-h4">0.4 三个&quot;上手心法&quot;</a>
+<a href="#sec-00-h5">0.5 配套工程文件在哪</a>
+<a href="#sec-00-h6">0.6 版本与维护</a>
+<a href="#sec-00-h7">0.7 自测：读完整个知识库你应该能回答</a>
+</div></div>
+<div class="navgroup"><a class="navtop" href="#sec-01">01 · 这个模块到底要干什么</a><div class="navsub">
+<a href="#sec-01-h1">1.1 先说 LDLS 是什么</a>
+<a href="#sec-01-h2">1.2 用&quot;给气球打气&quot;打个比方</a>
+<a href="#sec-01-h3">1.3 三个时间尺度，先把它们分开</a>
+<a href="#sec-01-h4">1.4 &quot;负高压&quot;不是一句废话，它会推翻整个电路</a>
+<a href="#sec-01-h5">1.5 一个脉冲的完整生命周期（记住这四段）</a>
+<a href="#sec-01-h6">1.6 新手最容易带的三个错误直觉</a>
+<a href="#sec-01-h7">1.7 读完这一章你应该能……</a>
+<a href="#sec-01-h8">1.8 小自测（答案在本章内）</a>
+</div></div>
+<div class="navgroup"><a class="navtop" href="#sec-02">02 · 零基础电学：只需要搞懂电容和 RC</a><div class="navsub">
+<a href="#sec-02-h1">2.1 先用&quot;水桶&quot;把五个量对上号</a>
+<a href="#sec-02-h2">2.2 本章最重要的一句话：i = C · dv/dt</a>
+<a href="#sec-02-h3">2.3 能量：E = ½ C V²</a>
+<a href="#sec-02-h4">2.4 RC 放电：不需要解微分方程</a>
+<a href="#sec-02-h5">2.5 电容负载 vs 电阻负载：把&quot;电源直觉&quot;清空</a>
+<a href="#sec-02-h6">2.6 寄生参数：为什么&quot;快&quot;会把小事放大</a>
+<a href="#sec-02-h7">2.7 单位与数量级速查（贴在桌上）</a>
+<a href="#sec-02-h8">2.8 三个小练习（先自己算，再看答案）</a>
+<a href="#sec-02-h9">2.9 读完这一章你应该能……</a>
+</div></div>
+<div class="navgroup"><a class="navtop" href="#sec-03">03 · 脉冲波形的语言：把规格书写成一张图</a><div class="navsub">
+<a href="#sec-03-h1">3.1 一张图看懂所有参数</a>
+<a href="#sec-03-h2">3.2 逐条定义</a>
+<a href="#sec-03-h3">3.3 测量点定义（不写清楚就没法验收）</a>
+<a href="#sec-03-h4">3.4 常见误读，逐条纠正</a>
+<a href="#sec-03-h5">3.5 把我们的指标翻译成&quot;示波器上要看到什么&quot;</a>
+<a href="#sec-03-h6">3.6 读完这一章你应该能……</a>
+</div></div>
+<div class="navgroup"><a class="navtop" href="#sec-04">04 · 把指标翻译成物理量（核心章 · 手把手）</a><div class="navsub">
+<a href="#sec-04-h1">4.0 输入：只有这 4 个数</a>
+<a href="#sec-04-h2">4.1 第 1 步：需要搬多少电荷 → Q = C·V</a>
+<a href="#sec-04-h3">4.2 第 2 步：需要多少能量 → E = ½CV²</a>
+<a href="#sec-04-h4">4.3 第 3 步：前沿电流 → I = Q / tr = C·ΔV/Δt</a>
+<a href="#sec-04-h5">4.4 第 4 步：把 FWHM 变成放电电阻 RD（最关键的一步）</a>
+<a href="#sec-04-h6">4.5 第 5 步：±5% 误差预算（决定能不能验收）</a>
+<a href="#sec-04-h7">4.6 第 6 步：PRR 为什么定 100 Hz</a>
+<a href="#sec-04-h8">4.7 第 7 步：顺手把其余元件参数带出来</a>
+<a href="#sec-04-h9">4.8 第 8 步：一张纸速算表（贴在工位上）</a>
+<a href="#sec-04-h10">4.9 自己跑一遍（可复现脚本）</a>
+<a href="#sec-04-h11">4.10 本章结论（写进评审记录的三句话）</a>
+<a href="#sec-04-h12">4.11 自测</a>
+</div></div>
+<div class="navgroup"><a class="navtop" href="#sec-05">05 · 产生高压脉冲的六种办法（原理对比与选型）</a><div class="navsub">
+<a href="#sec-05-h1">5.0 先建立一个统一视角</a>
+<a href="#sec-05-h2">5.1 办法一：高压电源直接 + 单只开关</a>
+<a href="#sec-05-h3">5.2 办法二：电容放电 / RC 整形</a>
+<a href="#sec-05-h4">5.3 办法三：Marx 发生器（重点讲，因为旧方案就是它）</a>
+<a href="#sec-05-h5">5.4 办法四：脉冲变压器升压</a>
+<a href="#sec-05-h6">5.5 办法五：串联开关堆栈（解决&quot;谁扛 20 kV&quot;）</a>
+<a href="#sec-05-h7">5.6 办法六 = 办法五 + 办法二：我们的完整方案</a>
+<a href="#sec-05-h8">5.7 六种办法横向对比</a>
+<a href="#sec-05-h9">5.8 决策树：如果指标变了，重新选</a>
+<a href="#sec-05-h10">5.9 关于&quot;自研还是采购&quot;的一句话结论</a>
+<a href="#sec-05-h11">5.10 读完这一章你应该能……</a>
+</div></div>
+<div class="navgroup"><a class="navtop" href="#sec-06">06 · 我们的方案逐块拆解：每个元件为什么在那儿</a><div class="navsub">
+<a href="#sec-06-h1">6.1 整体框图（先看森林）</a>
+<a href="#sec-06-h2">6.2 一个周期的四段，元件各自在干嘛</a>
+<a href="#sec-06-h3">6.3 逐元件速查表</a>
+<a href="#sec-06-h4">6.4 逐个展开讲（重点）</a>
+<a href="#sec-06-h5">6.5 恒流环是怎么把 2 A &quot;稳住&quot;的</a>
+<a href="#sec-06-h6">6.6 波形 ↔ 元件 对照（验收时反查用）</a>
+<a href="#sec-06-h7">6.7 与 KiCad 工程文件的对照</a>
+<a href="#sec-06-h8">6.8 五个&quot;如果去掉会怎样&quot;（自检）</a>
+<a href="#sec-06-h9">6.9 读完这一章你应该能……</a>
+</div></div>
+<div class="navgroup"><a class="navtop" href="#sec-07">07 · 高压开关与 16 级串联技术（进阶，但从零讲）</a><div class="navsub">
+<a href="#sec-07-h1">7.1 MOSFET 零基础：一个用电压控制的阀门</a>
+<a href="#sec-07-h2">7.2 为什么用 SiC，不用普通硅 MOSFET</a>
+<a href="#sec-07-h3">7.3 耐压与降额：1.44 kV 对 1.7 kV，其实很紧</a>
+<a href="#sec-07-h4">7.4 串联的三个难题（本章目录）</a>
+<a href="#sec-07-h5">7.5 难题一：静态均压（1 MΩ 电阻）</a>
+<a href="#sec-07-h6">7.6 难题二：动态均压（100 pF 电容）</a>
+<a href="#sec-07-h7">7.7 难题三：16 路同步驱动（抖动小于 5 ns）</a>
+<a href="#sec-07-h8">7.8 浮置栅极驱动：为什么每级都要&quot;自己一份电源&quot;</a>
+<a href="#sec-07-h9">7.9 STGAP2SCM：能做什么、不能做什么（务必记牢）</a>
+<a href="#sec-07-h10">7.10 关断尖峰、米勒效应与吸收网络</a>
+<a href="#sec-07-h11">7.11 失效模式速查</a>
+<a href="#sec-07-h12">7.12 当前设计里还没做完的四件事</a>
+<a href="#sec-07-h13">7.13 读完这一章你应该能……</a>
+</div></div>
+<div class="navgroup"><a class="navtop" href="#sec-08">08 · 测量、调试与安全（上手前必读）</a><div class="navsub">
+<a href="#sec-08-h1">8.1 为什么普通万用表 / 普通探头都不行</a>
+<a href="#sec-08-h2">8.2 1000:1 补偿分压器是怎么工作的</a>
+<a href="#sec-08-h3">8.3 带宽：100 ns 前沿到底需要多少</a>
+<a href="#sec-08-h4">8.4 接地、共模与干扰</a>
+<a href="#sec-08-h5">8.5 需要测哪些量（验收清单的数据部分）</a>
+<a href="#sec-08-h6">8.6 调试顺序：绝不跳步</a>
+<a href="#sec-08-h7">8.7 上电前检查清单（逐项打勾）</a>
+<a href="#sec-08-h8">8.8 安全：20 kV 意味着什么</a>
+<a href="#sec-08-h9">8.9 上电 / 断电 SOP（照着念）</a>
+<a href="#sec-08-h10">8.10 故障排查速查</a>
+<a href="#sec-08-h11">8.11 读完这一章你应该能……</a>
+</div></div>
+<div class="navgroup"><a class="navtop" href="#sec-09">09 · 从零上手的工作路线：今天该干什么</a><div class="navsub">
+<a href="#sec-09-h1">9.1 总路线图</a>
+<a href="#sec-09-h2">9.2 阶段 0：纸面复算（今天就能做，1~2 小时）</a>
+<a href="#sec-09-h3">9.3 阶段 1：SPICE 仿真</a>
+<a href="#sec-09-h4">9.4 阶段 2：低压等比样机（最推荐的一步）</a>
+<a href="#sec-09-h5">9.5 阶段 3：驱动板与串联堆栈</a>
+<a href="#sec-09-h6">9.6 阶段 4：高压分档联调</a>
+<a href="#sec-09-h7">9.7 阶段 5：长期拷机与交付</a>
+<a href="#sec-09-h8">9.8 采购 vs 自制清单</a>
+<a href="#sec-09-h9">9.9 常见坑清单（贴在实验室）</a>
+<a href="#sec-09-h10">9.10 今天就可以开始的三件事</a>
+<a href="#sec-09-h11">9.11 读完这一章你应该能……</a>
+</div></div>
+<div class="navgroup"><a class="navtop" href="#sec-10">10 · 速查与 FAQ（随时翻）</a><div class="navsub">
+<a href="#sec-10-h1">10.1 术语表（中英对照）</a>
+<a href="#sec-10-h2">10.2 公式速查表</a>
+<a href="#sec-10-h3">10.3 单位与数量级速查</a>
+<a href="#sec-10-h4">10.4 本项目关键数字（一屏速查）</a>
+<a href="#sec-10-h5">10.5 FAQ：常见误区逐条拆</a>
+<a href="#sec-10-h6">10.6 工程文件对照</a>
+<a href="#sec-10-h7">10.7 版本与维护</a>
+</div></div></nav>
+</aside>
+<main><div class="wrap">
+<header class="hero">
+  <div class="tag">AIMaker-Lab · 工程知识库</div>
+  <h1>LDLS 高压脉冲电源 <span>从零上手</span></h1>
+  <p>从基本原理 → 波形语言 → 指标推导 → 电路拓扑 → 测量安全 → 工作路线</p>
+  <p>指标基线：负高压 −20 kV ｜ 负载 10 pF ｜ 前沿 ≤100 ns ｜ FWHM 3 µs ±5% ｜ PRR 100 Hz</p>
+</header>
+<section class="chap" id="sec-00"><h1 id="sec-00">00 · 总导航：这套知识库怎么用</h1>
+<div class="note">这是 <strong>LDLS 激光光源项目 · −20 kV 高压脉冲电源模块</strong> 的零基础入门知识库。<br>目标不是让你"看懂一份原理图"，而是让你能从<strong>一张白纸</strong>开始，自己把指标推成电路、自己判断别人画的图对不对、自己知道下一步该干什么。</div>
+<hr>
+<h2 id="sec-00-h1">0.1 先记住这一件事：指标基线（唯一有效版本）</h2>
+<p><strong>以后所有计算、选型、画图、评审，都以这张表为准。</strong></p>
+<div class="tw"><table><thead><tr><th>项目</th><th>有效值</th><th>说明</th></tr></thead><tbody><tr><td>输出极性</td><td><strong>负高压</strong></td><td>相对地是负电位，不是正高压</td></tr><tr><td>峰值输出电压</td><td><strong>−20 kV</strong></td><td>幅值 20 kV</td></tr><tr><td>负载</td><td><strong>10 pF 电容</strong></td><td>近似纯电容，不是电阻</td></tr><tr><td>负载电流峰值</td><td><strong>约 1 A 量级</strong></td><td>实际前沿充电电流约 2.0 A，见 04 章</td></tr><tr><td>上升沿（前沿）</td><td><strong>≤ 100 ns</strong></td><td>线性 0→100% 定义</td></tr><tr><td>半高宽 FWHM</td><td><strong>3 µs ± 5%</strong></td><td>即 2.85 ~ 3.15 µs</td></tr><tr><td>重复频率 PRR</td><td><strong>100 Hz</strong></td><td>周期 10 ms</td></tr><tr><td>单脉冲储能</td><td>2.0 mJ</td><td>由 C、V 决定，见 04 章</td></tr><tr><td>单脉冲电荷</td><td>200 nC</td><td>由 C、V 决定</td></tr></tbody></table></div>
+<h3>已经作废、不要再用的说法</h3>
+<div class="tw"><table><thead><tr><th>作废内容</th><th>为什么作废</th><th>正确理解</th></tr></thead><tbody><tr><td><strong>"10 A"</strong></td><td>10 pF / 20 kV / 100 ns 只需要搬运 200 nC 电荷，对应约 2 A。10 A 若指负载电流，3 µs 会注入 0.6 J，是实际储能 2 mJ 的 300 倍，物理上矛盾</td><td>用户已明确更正：10 A 是笔误，负载电流是 1 A 量级</td></tr><tr><td><strong>正极性 Marx 方案</strong></td><td>与"负高压"要求相反；且 1700 V 器件用于 2.2 kV/级、UF1007(1 kV) 用于 2.2 kV、单管尾切 20 kV、10×1 nF=100 pF 与 10 pF 负载严重失配</td><td>已废弃，见 05、04 章</td></tr><tr><td><strong>旧的 <code>LDLS高压脉冲电源知识库.html</code></strong></td><td>基于上述错误指标写成，结论与 BOM 均已过时</td><td>仅作历史存档，<strong>不要</strong>作为工程依据</td></tr><tr><td><strong>STGAP2SCM 是 "5 kV 隔离"</strong></td><td>该器件隔离额定值约 <strong>1700 V</strong>，不是 5 kV</td><td>见 07 章；它不能作为 20 kV 系统的安全隔离屏障</td></tr></tbody></table></div>
+<div class="note">如果你手上有任何写着"10 A"、"正 20 kV"、"5 kV 隔离驱动"的文件，先放一边，以本表为准。</div>
+<hr>
+<h2 id="sec-00-h2">0.2 这套知识库包含什么</h2>
+<div class="tw"><table><thead><tr><th>文件</th><th>主题</th><th>解决什么问题</th><th>难度</th></tr></thead><tbody><tr><td><code>00_INDEX.md</code></td><td>本文件</td><td>指标基线、学习路线、文件地图</td><td>★</td></tr><tr><td><code>01_这个模块到底要干什么.md</code></td><td>直觉篇</td><td>高压脉冲电源在 LDLS 里干嘛；时间尺度；为什么难</td><td>★</td></tr><tr><td><code>02_零基础电学.md</code></td><td>基础篇</td><td>电容、i=C·dv/dt、RC 放电、时间常数、单位</td><td>★</td></tr><tr><td><code>03_脉冲波形的语言.md</code></td><td>基础篇</td><td>峰值/前沿/FWHM/PRR/占空比严格定义与图解</td><td>★★</td></tr><tr><td><code>04_把指标翻译成物理量.md</code></td><td>核心篇</td><td><strong>手把手</strong>推 Q、E、I、RD、τ、PRR、误差预算</td><td>★★</td></tr><tr><td><code>05_产生高压脉冲的六种办法.md</code></td><td>原理篇</td><td>Marx / 变压器 / 电容放电 / 串联堆栈等原理对比与选型</td><td>★★★</td></tr><tr><td><code>06_我们的方案逐块拆解.md</code></td><td>原理篇</td><td>最终电路每个元件为什么存在、怎么选、坏了会怎样</td><td>★★★</td></tr><tr><td><code>07_高压开关与串联技术.md</code></td><td>进阶篇</td><td>SiC MOSFET、16 级串联、均压、浮置驱动、恒流环</td><td>★★★★</td></tr><tr><td><code>08_测量调试与安全.md</code></td><td>实操篇</td><td>高压怎么测、带宽、调试顺序、验收清单、20 kV 安全</td><td>★★★</td></tr><tr><td><code>09_从零上手的工作路线.md</code></td><td>实操篇</td><td>分阶段工作路线、每步验收标准、采购/自制清单、坑</td><td>★★</td></tr><tr><td><code>10_速查与FAQ.md</code></td><td>附录</td><td>术语表、公式表、单位表、常见误区 FAQ、工程文件对照</td><td>★</td></tr></tbody></table></div>
+<p>另有一个 <strong><code>LDLS高压脉冲电源零基础入门.html</code></strong>（在本目录的上一级），是把上面全部章节汇总成的<strong>暗色科技风单页阅读版</strong>，带左侧目录、锚点跳转和搜索框，双击即可离线阅读。内容完全一致，由 <code>build_kb.py</code> 从 Markdown 自动生成。</p>
+<div class="note">注意：根目录还有一份同名相近的 <strong><code>LDLS高压脉冲电源知识库.html</code></strong>，那是基于作废指标的<strong>旧版</strong>，仅作历史存档，别打开错。新文件名带「零基础入门」。</div>
+<hr>
+<h2 id="sec-00-h3">0.3 学习路线（建议按顺序走，不要跳）</h2>
+<h3>第一阶段：建立直觉（半天）</h3>
+<pre><code>01  这个模块要干什么     →  知道&quot;要造一个什么样的电脉冲&quot;
+02  零基础电学           →  搞懂电容和 RC，这是全部数学的根
+03  脉冲波形的语言       →  能读懂/画出一个脉冲的规格</code></pre>
+<p><strong>通关标准</strong>：不用查资料，能说清"为什么 10 pF 电容在 100 ns 内充到 20 kV 需要约 2 A，而不是 10 A"。</p>
+<h3>第二阶段：会自己算（半天到一天）</h3>
+<pre><code>04  把指标翻译成物理量   →  能独立复算所有数字，并做误差预算</code></pre>
+<p><strong>通关标准</strong>：拿一张白纸，从 C=10 pF、V=20 kV、tr=100 ns、FWHM=3 µs 出发，推出 200 nC、2 mJ、2 A、425.6 kΩ、4.256 µs、100 Hz / 0.2 W，且知道每一步为什么。</p>
+<div class="note">这一章是整个项目的地基。<strong>先过这一关，再去看电路图。</strong></div>
+<h3>第三阶段：看懂电路（一到两天）</h3>
+<pre><code>05  六种拓扑对比         →  知道为什么选&quot;恒流充电+RC整形&quot;
+06  我们的方案逐块拆解   →  能对着原理图说出每个元件的作用
+07  高压串联技术         →  理解 16 级开关、均压、隔离驱动</code></pre>
+<p><strong>通关标准</strong>：能解释"为什么不能用单只 MOSFET 直接开关 20 kV"、"为什么 16 级要加均压电阻和均压电容"、"为什么栅极驱动必须浮置并隔离"。</p>
+<h3>第四阶段：能上手干活（持续）</h3>
+<pre><code>08  测量调试与安全       →  知道怎么测、按什么顺序调、哪些事绝对不能做
+09  从零上手工作路线     →  知道今天该干哪一步、做到什么程度算完成
+10  速查与 FAQ           →  随时查</code></pre>
+<hr>
+<h2 id="sec-00-h4">0.4 三个"上手心法"</h2>
+<ul><li><strong>先算，再画，最后才焊。</strong> 这个项目 90% 的错误是数量级和极性错误，不是焊接错误。第 04 章的数字算错了，后面全白做。</li><li><strong>电容负载 ≠ 电阻负载。</strong> 绝大多数"电源"直觉（要持续大电流、要稳压）在这里是错的。这里是"快速搬一小包电荷，然后让它漏掉"。</li><li><strong>20 kV 会致命，且不会给你第二次机会。</strong> 任何"先上电看看"的想法都必须先过第 08 章的安全清单。低压等比样机是你的朋友。</li></ul>
+<hr>
+<h2 id="sec-00-h5">0.5 配套工程文件在哪</h2>
+<div class="tw"><table><thead><tr><th>文件</th><th>用途</th></tr></thead><tbody><tr><td><code>LDLS_Neg20kV.kicad_pro</code> / <code>.kicad_sch</code></td><td>KiCad 10 层次工程（根图 + 两个子图）</td></tr><tr><td><code>LDLS_Neg20kV_Main.kicad_sch</code></td><td>主功率回路</td></tr><tr><td><code>LDLS_Neg20kV_StackDetail.kicad_sch</code></td><td>单级串联开关与栅极驱动详图</td></tr><tr><td><code>LDLS_Neg20kV_设计说明.html</code></td><td>面向评审的技术说明（计算、BOM、ERC 结果）</td></tr><tr><td><code>LDLS_Neg20kV_Design.pdf</code> / <code>.net</code></td><td>图纸 PDF 与网表</td></tr><tr><td><code>LDLS_Neg20kV_waveform.svg/.csv/.png</code></td><td>理想波形验证</td></tr><tr><td><code>gen_neg20kv.py</code> / <code>gen_waveform.py</code></td><td>可复现生成脚本</td></tr><tr><td><code>LDLS_Marx*.kicad_sch</code> / <code>LDLS_GateDriver*</code></td><td><strong>已废弃的旧方案</strong>，仅存档</td></tr></tbody></table></div>
+<div class="note">本知识库讲的是<strong>原理和方法</strong>，工程文件是<strong>当前设计的一个实现</strong>。原理懂了，你才有能力判断工程文件哪里需要改。</div>
+<hr>
+<h2 id="sec-00-h6">0.6 版本与维护</h2>
+<ul><li>基线版本：2026-12-09，基于用户更正后的指标（−20 kV / 10 pF / 100 ns / 3 µs ±5% / 100 Hz）。</li><li>增加新章节：新建 <code>NN_主题.md</code>，在本文件 0.2 表格补一行，然后运行 <code>python build_kb.py</code> 重新生成 HTML。</li><li>修正指标：先改本文件 0.1 表，再检查 <code>04</code>、<code>06</code>、<code>08</code>、<code>09</code> 中引用该指标的地方。</li><li>若发现某处与工程文件不一致，<strong>以工程文件为实测依据，把差异补进知识库</strong>，不要反过来硬改。</li></ul>
+<hr>
+<h2 id="sec-00-h7">0.7 自测：读完整个知识库你应该能回答</h2>
+<ul><li class="chk"><span class="box"></span>为什么 10 A 是错的，2 A 才是自洽的？如果一定要 ≤1 A，指标要怎么改？</li><li class="chk"><span class="box"></span>负高压和正高压在电路上到底差在哪，为什么不能"把输出线反过来接"？</li><li class="chk"><span class="box"></span>FWHM 是从哪两个点量出来的？前沿 100 ns 为什么要计入脉宽修正？</li><li class="chk"><span class="box"></span>RD 为什么是 425.6 kΩ 而不是 300 kΩ？τ 和 FWHM 的换算关系是什么？</li><li class="chk"><span class="box"></span>为什么 Marx 发生器在这个项目里不合适？它本来擅长什么？</li><li class="chk"><span class="box"></span>16 只 1700 V MOSFET 串联，为什么不能只靠"均压电阻"就完事？</li><li class="chk"><span class="box"></span>STGAP2SCM 没有 DESAT 意味着什么？过流保护要靠谁？</li><li class="chk"><span class="box"></span>测 100 ns 前沿，示波器和探头至少要多少带宽？普通万用表为什么不行？</li><li class="chk"><span class="box"></span>第一次上电前，必须完成哪几项安全检查？</li></ul>
+<p>答不上来的，回到对应章节重读。</p>
+<hr>
+<p><strong>下一站 → <code>01_这个模块到底要干什么.md</code></strong></p><div class="chapnav"><span></span><a href="#sec-01">下一章：01 · 这个模块到底要干什么 →</a></div></section>
+<section class="chap" id="sec-01"><h1 id="sec-01">01 · 这个模块到底要干什么</h1>
+<div class="note">这一章不出现任何公式。目的只有一个：让你在脑子里先有一个<strong>画面</strong>，知道我们要造的东西长什么样、为什么难。</div>
+<hr>
+<h2 id="sec-01-h1">1.1 先说 LDLS 是什么</h2>
+<p>LDLS 通常指 <strong>Laser-Driven Light Source（激光驱动光源）</strong>：用一束激光把一小团气体加热、维持成高温等离子体，从而发出很亮、很宽谱的光。它常被用作紫外/可见/近红外的高亮度光源，做光谱、显微、检测等。</p>
+<p>在这类系统里，<strong>光路里常常需要"在某个精确的时刻，让光通过 / 不通过 / 改变偏振"</strong>。做这件事最常用的是电光器件，比如普克尔盒（Pockels cell）、电光调制器，或者调 Q / 脉冲选取相关的开关。这类器件的共同点是：</p>
+<ul><li>它本质上<strong>几乎就是一个小电容</strong>（电极之间隔着晶体，没有直流通路）；</li><li>要让它动作，需要在电极上加<strong>几千到几万伏</strong>的电压；</li><li>而且必须在<strong>极短的时间内</strong>加上去、再按约定的形状撤掉。</li></ul>
+<div class="note"><strong>注意</strong>：上面说的是这类系统的典型用法。你们科室光路上具体是哪一种器件、接在哪一级、要不要同步触发，以你们的光路/整机设计为准。本知识库只负责"把这个电脉冲做出来"这一块。</div>
+<p>所以这个模块的身份可以概括成一句话：</p>
+<div class="note"><strong>给一个几乎不耗电的小电容，在 100 ns 内加上 −20 kV，保持成约 3 µs 宽的特定形状，每秒重复 100 次。</strong></div>
+<hr>
+<h2 id="sec-01-h2">1.2 用"给气球打气"打个比方</h2>
+<p>把 10 pF 负载想成一个<strong>极小、极硬的气球</strong>：</p>
+<div class="tw"><table><thead><tr><th>比喻</th><th>对应</th><th>本项目的数</th></tr></thead><tbody><tr><td>气球里要打的"气量"</td><td>电荷 Q</td><td>200 nC（很少一点点）</td></tr><tr><td>打到的"压力"</td><td>电压 V</td><td>20 kV（压力极高）</td></tr><tr><td>打气用了多久</td><td>前沿 tr</td><td>100 ns（快到离谱）</td></tr><tr><td>打完慢慢放气</td><td>RC 衰减</td><td>约 3 µs 放到一半</td></tr><tr><td>多久打一次</td><td>周期</td><td>每 10 ms 一次</td></tr></tbody></table></div>
+<p>关键点：<strong>"气量很少"但"压力很高"且"时间极短"</strong>。</p>
+<ul><li>气量少 → 不需要一个大电源持续供电；</li><li>压力高 → 所有东西都要能扛住 20 kV，不能被击穿、不能漏电、不能打火；</li><li>时间极短 → 不能靠"慢慢调"，必须靠开关在纳秒级动作，而且导线/PCB 的寄生参数都会出来捣乱。</li></ul>
+<p>这三件事凑在一起，就是全部难点。</p>
+<hr>
+<h2 id="sec-01-h3">1.3 三个时间尺度，先把它们分开</h2>
+<p>新手最常犯的错，是把 <code>ns</code>、<code>µs</code>、<code>ms</code> 混在一起。我们把尺度<strong>放大到人能感知</strong>：</p>
+<p>把 <strong>100 ns 放大成 1 秒</strong>，则：</p>
+<div class="tw"><table><thead><tr><th>真实时间</th><th>放大后</th><th>含义</th></tr></thead><tbody><tr><td>100 ns</td><td><strong>1 秒</strong></td><td>前沿：电压从 0 冲到 −20 kV</td></tr><tr><td>3 µs</td><td><strong>30 秒</strong></td><td>整个脉冲的半高宽</td></tr><tr><td>8 µs</td><td><strong>80 秒</strong></td><td>脉冲基本衰减干净</td></tr><tr><td>10 ms（100 Hz 周期）</td><td><strong>约 28 小时</strong></td><td>到下一个脉冲</td></tr></tbody></table></div>
+<p>也就是说：<strong>打气只用 1 秒，脉冲持续半分钟，然后要等整整一天多才打第二次。</strong></p>
+<p>这个画面解释了三件重要的事：</p>
+<ul><li><strong>占空比极低</strong>：3 µs / 10 ms = 0.03%。平均功率很小（0.2 W），所以散热不是主要矛盾。</li><li><strong>但瞬时功率极大</strong>：2 mJ 的能量在 100 ns 内灌进去，等效瞬时功率约 <strong>20 kW</strong>。所以"平均值很小"绝不代表"可以随便用细线、小电容、普通布局"。</li><li><strong>重复一致性是难点</strong>：每秒 100 次、每次都要一模一样，任何一次驱动不同步、母线电压没恢复，波形就飘了。</li></ul>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 210" width="100%" style="max-width:860px"><rect width="860" height="210" fill="#0a1220"/><text x="20" y="26" fill="#7fe3ff" font-family="Microsoft YaHei,sans-serif" font-size="15">一个脉冲的生命周期（时间轴示意，非等比例）</text><line x1="50" y1="150" x2="820" y2="150" stroke="#3a5570" stroke-width="2"/><polyline points="50,150 90,150 110,55 130,60 170,78 240,110 330,135 430,146 520,150" fill="none" stroke="#00e5ff" stroke-width="3"/><line x1="110" y1="55" x2="110" y2="150" stroke="#ffb547" stroke-dasharray="4 4"/><line x1="240" y1="110" x2="240" y2="150" stroke="#ff4d6d" stroke-dasharray="4 4"/><line x1="90" y1="88" x2="240" y2="88" stroke="#ff4d6d" stroke-width="2"/><text x="96" y="44" fill="#ffb547" font-size="12">前沿 100 ns</text><text x="150" y="82" fill="#ff4d6d" font-size="12">FWHM ≈ 3 µs（半高处宽度）</text><text x="52" y="172" fill="#7d92a8" font-size="12">0</text><text x="100" y="172" fill="#7d92a8" font-size="12">100 ns</text><text x="228" y="172" fill="#7d92a8" font-size="12">3 µs</text><text x="420" y="172" fill="#7d92a8" font-size="12">8 µs</text><text x="700" y="172" fill="#7d92a8" font-size="12">10 ms → 下一个脉冲</text><text x="20" y="196" fill="#5c7791" font-size="11">纵轴 = 输出电压（越往下越负）；这条曲线是"负脉冲"，峰值在 −20 kV</text></svg>
+<hr>
+<h2 id="sec-01-h4">1.4 "负高压"不是一句废话，它会推翻整个电路</h2>
+<p><strong>负高压</strong>的意思是：输出节点相对于大地是<strong>负电位</strong>（−20 kV），而不是 +20 kV。</p>
+<p>这件事在低压电路里好像"把两根线反过来接"就行，但在 20 kV 里完全不是：</p>
+<div class="tw"><table><thead><tr><th>受影响的东西</th><th>为什么极性重要</th></tr></thead><tbody><tr><td>开关器件方向</td><td>MOSFET 有体二极管、有单向耐压方向，电流路径要重新设计</td></tr><tr><td>充电电源</td><td>需要 <strong>−23 kV 负极性</strong>高压 DC 电源，不是正的</td></tr><tr><td>二极管 / TVS / 火花隙</td><td>全部要按反向电压方向安装</td></tr><tr><td>电容 / 探头</td><td>高压探头、分压器的极性与共模范围要匹配</td></tr><tr><td>栅极驱动浮置电位</td><td>16 级开关是"从地往负方向"叠上去，每级驱动的参考电位都不同</td></tr><tr><td>安全与放电</td><td>放电回路、联锁逻辑按负母线设计</td></tr></tbody></table></div>
+<div class="note">旧方案画的是<strong>正极性 Marx</strong>，光这一条就不能直接用。这也是为什么后来整个拓扑重新做，而不是"改个符号"。</div>
+<hr>
+<h2 id="sec-01-h5">1.5 一个脉冲的完整生命周期（记住这四段）</h2>
+<p>后面第 06 章会把每个元件对进这四段里，先有个框架：</p>
+<div class="tw"><table><thead><tr><th>阶段</th><th>时间</th><th>发生了什么</th><th>谁是主角</th></tr></thead><tbody><tr><td>① 待机 / 补充能量</td><td>两次脉冲之间的 ~10 ms</td><td>−23 kV 电源通过限流电阻，把本地储能电容 C1 慢慢充满</td><td>R1、D1、C1、HV 电源</td></tr><tr><td>② 前沿（充电）</td><td>0 → 100 ns</td><td>16 级串联开关导通，以约 2 A 恒流把 10 pF 负载线性拉到 −20 kV</td><td>串联 MOSFET 堆栈、恒流环</td></tr><tr><td>③ 脉宽（自然衰减）</td><td>100 ns 之后</td><td>开关关断，负载只能经 RD 放电，电压按指数规律往 0 回；到 −10 kV 时记为半高点</td><td><strong>RD（425.6 kΩ）</strong></td></tr><tr><td>④ 复位 / 保护</td><td>8 µs 之后到下一个周期</td><td>电压归零，母线电容补电，测量、过流、过压保护待命</td><td>R2、D2、控制与联锁</td></tr></tbody></table></div>
+<p>最容易误解的是 <strong>③</strong>：脉宽<strong>不是靠"定时关断一个开关"切出来的</strong>，而是靠<strong>电阻放电的快慢自然形成</strong>的。想改脉宽，改的是 RD，不是改触发信号的宽度。这一点在第 04、06 章会反复出现。</p>
+<hr>
+<h2 id="sec-01-h6">1.6 新手最容易带的三个错误直觉</h2>
+<ul><li><strong>"20 kV 应该需要很大功率吧？"</strong></li></ul>
+<p>不需要持续功率。负载是电容，只在电压变化的那 100 ns 里才有电流；充满后理想情况下电流为零。单脉冲能量只有 <strong>2 mJ</strong>（大约相当于把 1 克水加热 0.0005 ℃）。难的是"高"和"快"，不是"多"。</p>
+<ul><li><strong>"脉冲 3 µs，那就给一个 3 µs 宽的触发信号呗。"</strong></li></ul>
+<p>触发信号只负责"开始充电"，宽度是 100 ns 量级。3 µs 的形状是 RD 和 10 pF 一起"漏"出来的。触发拉长只会把事情搞坏。</p>
+<ul><li><strong>"平均功率 0.2 W，元件随便选就行。"</strong></li></ul>
+<p>错。瞬时 20 kW、100 ns 前沿意味着 <strong>di/dt 和 dv/dt 极高</strong>，任何寄生电感、寄生电容、驱动不同步都会被放大成尖峰或直接炸管。选型看的是<strong>峰值电压/电流/耐压/dv/dt</strong>，不是平均值。</p>
+<hr>
+<h2 id="sec-01-h7">1.7 读完这一章你应该能……</h2>
+<ul><li>用一句话向同事说清这个模块要做什么；</li><li>说清为什么"高 + 快 + 重复"三者同时出现才难；</li><li>说清负高压为什么不是"反接一下"那么简单；</li><li>说清脉宽为什么由放电电阻决定，而不是由触发脉宽决定；</li><li>知道 100 ns / 3 µs / 10 ms 三个尺度各管什么事。</li></ul>
+<h2 id="sec-01-h8">1.8 小自测（答案在本章内）</h2>
+<ul><li class="chk"><span class="box"></span>占空比大概是多少？为什么平均功率小却仍要按 20 kW 瞬时功率考虑布局？</li><li class="chk"><span class="box"></span>若把 PRR 从 100 Hz 提到 1 kHz，哪个量会线性变大？哪个量不变？</li><li class="chk"><span class="box"></span>触发信号应该做多宽？为什么？</li></ul>
+<div class="note">提示：1 kHz 时平均功率变 2 W，单脉冲的波形与能量不变，但母线补电时间和散热要重新算。</div>
+<hr>
+<p><strong>上一站 ← <code>00_INDEX.md</code> ｜ 下一站 → <code>02_零基础电学.md</code></strong></p><div class="chapnav"><a href="#sec-00">← 上一章：00 · 总导航：这套知识库怎么用</a><a href="#sec-02">下一章：02 · 零基础电学：只需要搞懂电容和 RC →</a></div></section>
+<section class="chap" id="sec-02"><h1 id="sec-02">02 · 零基础电学：只需要搞懂电容和 RC</h1>
+<div class="note">整个项目的数学，说到底只有两个式子：<code>i = C·dv/dt</code> 和 <code>V(t) = V₀·e^(−t/RC)</code>。<br>这一章把这两个式子从"背公式"变成"能想象"。初中物理就够，不要求微积分。</div>
+<hr>
+<h2 id="sec-02-h1">2.1 先用"水桶"把五个量对上号</h2>
+<p>把电路想成一套水管系统：</p>
+<div class="tw"><table><thead><tr><th>电学量</th><th>符号</th><th>单位</th><th>水路类比</th><th>记忆点</th></tr></thead><tbody><tr><td>电荷</td><td>Q</td><td>库仑 C</td><td>桶里的<strong>水量</strong></td><td>是"有多少东西"，不是"流多快"</td></tr><tr><td>电流</td><td>I</td><td>安培 A</td><td><strong>水流速度</strong>（每秒流过多少水）</td><td>1 A = 1 C/s</td></tr><tr><td>电压</td><td>V</td><td>伏特 V</td><td><strong>水位 / 水压</strong></td><td>水位差才产生流动</td></tr><tr><td>电容</td><td>C</td><td>法拉 F</td><td>水桶的<strong>底面积</strong></td><td>底面积越大，倒进同样水量水位涨得越少</td></tr><tr><td>能量</td><td>E</td><td>焦耳 J</td><td>高处水具有的势能</td><td>与水位平方成正比</td></tr></tbody></table></div>
+<p><strong>电容的定义式</strong>：</p>
+<pre><code>C = Q / V        →        Q = C · V</code></pre>
+<p>用桶来说：<code>底面积 = 水量 / 水位</code>。所以：</p>
+<div class="note">往一个<strong>固定底面积</strong>的桶里倒水，倒进去的水量 Q 越多，水位 V 越高，两者成正比。</div>
+<p>本项目：<code>C = 10 pF</code>，<code>V = 20 kV</code>，所以需要的"水量"是</p>
+<pre><code>Q = C·V = 10×10⁻¹² F × 20×10³ V = 200×10⁻⁹ C = 200 nC</code></pre>
+<p><strong>200 nC 有多少？</strong> 大约相当于 1.25×10¹² 个电子，听起来很多，但换算成日常：一节 2000 mAh 的电池含约 7200 C 电荷，是这个脉冲的 <strong>360 亿倍</strong>。所以"气量真的很少"。</p>
+<hr>
+<h2 id="sec-02-h2">2.2 本章最重要的一句话：<code>i = C · dv/dt</code></h2>
+<p>电容里流过的电流，不取决于电压<strong>有多大</strong>，而取决于电压<strong>变化得多快</strong>：</p>
+<pre><code>i = C · (ΔV / Δt)</code></pre>
+<p>三种理解方式，随便挑一个能记住的：</p>
+<ul><li><strong>水桶版</strong>：电流 = 底面积 × 水位上涨速度。桶再大，只要水位不动，就没有水流；桶很小，但水位猛涨，瞬时水流也可以很大。</li><li><strong>搬运版</strong>：要在 Δt 内把 ΔV 的电压建立起来，就得在 Δt 内搬进去 <code>Q = C·ΔV</code> 的电荷，所以平均电流 <code>I = Q/Δt = C·ΔV/Δt</code>。</li><li><strong>直流版</strong>：电压不变（dv/dt = 0）→ 电流为 0。这就是<strong>电容隔直流</strong>；电压变化越快，电流越大。</li></ul>
+<h3>立刻用一次（这就是第 04 章的核心计算）</h3>
+<pre><code>C  = 10 pF = 10×10⁻¹² F
+ΔV = 20 kV = 20×10³ V
+Δt = 100 ns = 100×10⁻⁹ s
+
+I = C·ΔV/Δt
+  = 10×10⁻¹² × 20×10³ / 100×10⁻⁹
+  = 2×10⁻⁷ / 1×10⁻⁷
+  = 2.0 A</code></pre>
+<p><strong>所以"10 A"是错的，"1 A 量级"是对的（2 A 与之同数量级）。</strong> 这个 2 A 只在前沿那 100 ns 里出现，之后电压不再上升，负载电流就趋近于 0。</p>
+<div class="note">反过来记：<strong>如果有人告诉你负载电流是 10 A，你就问一句"哪个电容、多快？"</strong> —— 多半是把"开关器件的额定脉冲电流"和"负载电流"搞混了。</div>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 250" width="100%" style="max-width:860px"><rect width="860" height="250" fill="#0a1220"/><text x="20" y="26" fill="#7fe3ff" font-family="Microsoft YaHei,sans-serif" font-size="15">电容充电：电压线性上升 → 电流恒定；电压不变 → 电流为零</text><text x="20" y="60" fill="#9fb6cc" font-size="12">电压 V(t)</text><polyline points="80,200 80,90 200,90" fill="none" stroke="#00e5ff" stroke-width="3"/><line x1="80" y1="200" x2="330" y2="200" stroke="#3a5570" stroke-width="2"/><line x1="80" y1="55" x2="80" y2="200" stroke="#3a5570" stroke-width="2"/><text x="100" y="76" fill="#00e5ff" font-size="12">斜率 = ΔV/Δt</text><text x="215" y="112" fill="#00e5ff" font-size="12">充满后斜率 = 0</text><text x="360" y="60" fill="#9fb6cc" font-size="12">电流 i(t) = C·斜率</text><polyline points="360,200 360,140 470,140 470,200 560,200" fill="none" stroke="#ffb547" stroke-width="3"/><line x1="360" y1="200" x2="600" y2="200" stroke="#3a5570" stroke-width="2"/><line x1="360" y1="55" x2="360" y2="200" stroke="#3a5570" stroke-width="2"/><text x="385" y="132" fill="#ffb547" font-size="12">恒定 2 A</text><text x="480" y="192" fill="#ffb547" font-size="12">0 A</text><text x="80" y="230" fill="#5c7791" font-size="11">0 ───── 100 ns ─────▶ 时间</text><text x="360" y="230" fill="#5c7791" font-size="11">只在电压变化的那段时间才有电流</text></svg>
+<hr>
+<h2 id="sec-02-h3">2.3 能量：<code>E = ½ C V²</code></h2>
+<p>电容里存的能量：</p>
+<pre><code>E = ½ · C · V²</code></pre>
+<p>注意 <strong>V 是平方</strong>：电压翻一倍，能量翻四倍。这也是为什么 20 kV 危险，哪怕电容只有 10 pF：</p>
+<pre><code>E = 0.5 × 10×10⁻¹² × (20×10³)²
+  = 0.5 × 10×10⁻¹² × 4×10⁸
+  = 2×10⁻³ J = 2 mJ</code></pre>
+<p>2 mJ 对人体<strong>通常不致命</strong>（远低于心脏除颤的几十焦耳），但：</p>
+<ul><li>20 kV 会<strong>直接击穿皮肤、通过电弧放电</strong>，人不需要碰到导体；</li><li>真正的危险来自<strong>母线储能电容 C1（1 nF / 23 kV ≈ 265 mJ）</strong> 和高压电源本身，那是能致命的能量；</li><li>电弧、惊吓导致的二次事故、以及"电容放完又自己充回来"都是真实风险。</li></ul>
+<div class="note">第 08 章会专门讲安全。这里先记住：<strong>别用"能量小"来安慰自己，决定危险的是电压和总储能。</strong></div>
+<hr>
+<h2 id="sec-02-h4">2.4 RC 放电：不需要解微分方程</h2>
+<p>电容充满后，如果只给它接一个电阻 R，电压会自己往 0 掉。规律是<strong>指数衰减</strong>：</p>
+<pre><code>V(t) = V₀ · e^(−t / τ)        其中   τ = R · C</code></pre>
+<p><code>τ</code>（读作 tao，时间常数）就是"衰减的尺子"。不用会算 e，只要记住这张表：</p>
+<div class="tw"><table><thead><tr><th>经过时间</th><th>剩余电压</th><th>记忆</th></tr></thead><tbody><tr><td>0 τ</td><td>100%</td><td>起点</td></tr><tr><td><strong>0.693 τ</strong></td><td><strong>50%</strong></td><td><strong>半衰点，FWHM 的关键</strong></td></tr><tr><td>1 τ</td><td>36.8%</td><td>掉了约 2/3</td></tr><tr><td>2 τ</td><td>13.5%</td><td></td></tr><tr><td>3 τ</td><td>5.0%</td><td>基本可以认为放完了</td></tr><tr><td>5 τ</td><td>0.67%</td><td>工程上视为归零</td></tr></tbody></table></div>
+<p><strong>半衰点公式</strong>（后面天天用）：</p>
+<pre><code>t½ = τ · ln2 ≈ 0.693 · R · C</code></pre>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 260" width="100%" style="max-width:860px"><rect width="860" height="260" fill="#0a1220"/><text x="20" y="26" fill="#7fe3ff" font-family="Microsoft YaHei,sans-serif" font-size="15">RC 指数衰减：每过 1 个 τ 剩 36.8%，过 0.693τ 剩一半</text><line x1="70" y1="210" x2="820" y2="210" stroke="#3a5570" stroke-width="2"/><line x1="70" y1="45" x2="70" y2="210" stroke="#3a5570" stroke-width="2"/><polyline points="70,45 130,105 190,145 250,170 310,186 370,196 430,202 490,205 550,208 610,209 670,210" fill="none" stroke="#37f5a0" stroke-width="3"/><line x1="70" y1="128" x2="820" y2="128" stroke="#ffb547" stroke-dasharray="6 4" stroke-width="1.5"/><line x1="178" y1="45" x2="178" y2="210" stroke="#ff4d6d" stroke-dasharray="4 4"/><text x="92" y="118" fill="#ffb547" font-size="12">半高线（50%）</text><text x="184" y="60" fill="#ff4d6d" font-size="12">0.693τ → 半衰点</text><text x="66" y="40" fill="#9fb6cc" font-size="12">100%</text><text x="40" y="132" fill="#9fb6cc" font-size="12">50%</text><text x="52" y="214" fill="#9fb6cc" font-size="12">0</text><text x="170" y="230" fill="#ff4d6d" font-size="12">0.693τ</text><text x="250" y="230" fill="#7d92a8" font-size="12">1τ</text><text x="430" y="230" fill="#7d92a8" font-size="12">3τ</text><text x="660" y="230" fill="#7d92a8" font-size="12">5τ</text><text x="20" y="250" fill="#5c7791" font-size="11">本项目：τ = 4.256 µs，0.693τ ≈ 2.95 µs，与 100 ns 前沿合起来正好给出 FWHM ≈ 3 µs</text></svg>
+<h3>为什么是"指数"而不是"直线"？</h3>
+<p>直觉版：电压越高 → 推动电流越大 → 放得越快 → 电压降得越快 → 电流又变小……所以<strong>越到后面越慢</strong>，永远不会真正到 0，只是无限接近。这和"热水自然冷却"是同一类过程。</p>
+<h3>从脉宽反推电阻（先混个脸熟，第 04 章细算）</h3>
+<p>想要半高宽 3 µs，就得让"半衰时间"差不多是 3 µs：</p>
+<pre><code>R = t½ / (C · ln2)
+  ≈ 3×10⁻⁶ / (10×10⁻¹² × 0.693)
+  ≈ 433 kΩ</code></pre>
+<p>第 04 章会把 100 ns 前沿的影响扣掉，得到更准的 <strong>425.6 kΩ</strong>。这里先有个"几百 kΩ"的量级感就够了。</p>
+<hr>
+<h2 id="sec-02-h5">2.5 电容负载 vs 电阻负载：把"电源直觉"清空</h2>
+<div class="tw"><table><thead><tr><th>对比项</th><th>电阻负载（如加热丝、灯泡）</th><th>电容负载（本项目 10 pF）</th></tr></thead><tbody><tr><td>电压加上后</td><td>持续有电流 <code>I = V/R</code></td><td>只在电压<strong>变化</strong>时有电流</td></tr><tr><td>稳态</td><td>要持续供电、持续发热</td><td>理想稳态<strong>电流为零</strong></td></tr><tr><td>功率</td><td><code>P = V²/R</code>，持续</td><td>只在充放电瞬间有功率</td></tr><tr><td>想改变波形</td><td>调电压即可</td><td>得调<strong>电压变化率</strong>和<strong>放电通路</strong></td></tr><tr><td>断开开关后</td><td>电压立刻归零</td><td>电压<strong>保持住</strong>，只能靠并联电阻慢慢漏掉</td></tr><tr><td>设计关注点</td><td>额定电流、散热</td><td><strong>峰值电压、dv/dt、耐压、寄生电容</strong></td></tr></tbody></table></div>
+<div class="note">最后一行是重点：<strong>电容被充满后，即使你把开关关断，它两端还挂着 20 kV。</strong> 所以必须有放电电阻 RD、必须有检修放电棒、必须有"断电后等待并验电"的规程。这也是 RD 存在的第二个理由（第一个是决定脉宽）。</div>
+<hr>
+<h2 id="sec-02-h6">2.6 寄生参数：为什么"快"会把小事放大</h2>
+<p>在 50 Hz 或直流里可以忽略的东西，到 100 ns 就全冒出来了：</p>
+<div class="tw"><table><thead><tr><th>寄生量</th><th>从哪来</th><th>在 100 ns 里惹什么祸</th></tr></thead><tbody><tr><td>寄生电容 Cp</td><td>电缆、PCB 走线对地、探头、MOSFET 输出电容 Coss</td><td>和 10 pF 负载<strong>并联</strong>，实际 C 变成 12~15 pF，脉宽直接变长、电流变大</td></tr><tr><td>寄生电感 Lp</td><td>引线、器件封装、回路面积</td><td>与 C 谐振产生<strong>振铃/过冲</strong>；<code>V = L·di/dt</code>，2 A / 100 ns 已足够造出可观尖峰</td></tr><tr><td>传播延时/不同步</td><td>16 路驱动光纤长度、器件离散性</td><td>某几级先开通 → 那几级瞬间承受远超 1.44 kV → 击穿</td></tr><tr><td>共模干扰</td><td>20 kV / 100 ns → dv/dt ≈ 200 kV/µs</td><td>通过杂散电容耦合进逻辑地，误触发、打死控制电路</td></tr></tbody></table></div>
+<p>一个数量级感受：<code>dv/dt = 20 kV / 100 ns = 2×10¹¹ V/s = 200 kV/µs</code>。哪怕只有 <strong>0.1 pF</strong> 的杂散电容，也会产生 <code>i = C·dv/dt = 0.1 pF × 200 kV/µs = 20 mA</code> 的位移电流耦合到附近导体——足以让高阻逻辑节点误动作。</p>
+<div class="note">所以第 07、08 章会反复强调：<strong>短线、小回路、屏蔽、单点接地、光隔离、驱动同步</strong>。这些不是"讲究"，是 100 ns 下的硬性要求。</div>
+<hr>
+<h2 id="sec-02-h7">2.7 单位与数量级速查（贴在桌上）</h2>
+<div class="tw"><table><thead><tr><th>前缀</th><th>倍数</th><th>本项目典型</th><th>别搞混</th></tr></thead><tbody><tr><td>p（皮）</td><td>10⁻¹²</td><td>10 <strong>pF</strong> 负载</td><td>pF ≠ nF ≠ µF，差 1000 倍</td></tr><tr><td>n（纳）</td><td>10⁻⁹</td><td>200 <strong>nC</strong>、100 <strong>ns</strong>、1 <strong>nF</strong> 储能</td><td>ns 是时间，nC 是电荷，nF 是电容</td></tr><tr><td>µ（微）</td><td>10⁻⁶</td><td>3 <strong>µs</strong>、4.256 <strong>µs</strong></td><td>1 µs = 1000 ns</td></tr><tr><td>m（毫）</td><td>10⁻³</td><td>2 <strong>mJ</strong></td><td>mJ 是能量，mA 是电流</td></tr><tr><td>k（千）</td><td>10³</td><td>20 <strong>kV</strong>、425.6 <strong>kΩ</strong></td><td></td></tr><tr><td>M（兆）</td><td>10⁶</td><td>1 <strong>MΩ</strong> 均压电阻</td><td></td></tr></tbody></table></div>
+<p>常用换算：</p>
+<pre><code>1 A     = 1 C / 1 s
+1 pF    = 10⁻¹² F
+1 nC    = 10⁻⁹ C
+1 ns    = 10⁻⁹ s
+1 µs    = 1000 ns
+1 ms    = 1000 µs
+100 Hz  → 周期 T = 1/100 = 10 ms</code></pre>
+<h3>三个最容易犯的数量级错误</h3>
+<ul><li>把 <strong>10 pF 当成 10 nF</strong> → 算出的能量和电流大 1000 倍，整个选型报废。</li><li>把 <strong>100 ns 当成 100 µs</strong> → 电流小 1000 倍，会误以为"1 A 都嫌多"。</li><li>把 <strong>FWHM 当成"脉冲总长度"</strong> → FWHM 只是半高处的宽度，指数尾巴其实拖到 5τ ≈ 21 µs 才基本归零（见第 03 章）。</li></ul>
+<hr>
+<h2 id="sec-02-h8">2.8 三个小练习（先自己算，再看答案）</h2>
+<p><strong>练习 1</strong>：若把负载换成 20 pF，其他不变（20 kV / 100 ns），前沿电流变成多少？单脉冲能量呢？</p>
+<details><summary>答案</summary><code>I = 20 pF × 20 kV / 100 ns = 4 A</code>（翻倍）；<code>E = ½ × 20 pF × (20 kV)² = 4 mJ</code>（翻倍）；电荷也翻倍到 400 nC。</details>
+<p><strong>练习 2</strong>：RD = 425.6 kΩ、C = 10 pF，τ 是多少？电压跌到一半要多久？</p>
+<details><summary>答案</summary><code>τ = R·C = 425.6×10³ × 10×10⁻¹² = 4.256 µs</code>；<code>t½ = 0.693 × 4.256 = 2.95 µs</code>。</details>
+<p><strong>练习 3</strong>：一个 1 nF 电容充到 23 kV，存了多少能量？和负载的 2 mJ 比呢？</p>
+<details><summary>答案</summary><code>E = ½ × 1×10⁻⁹ × (23×10³)² ≈ 265 mJ</code>，约是负载单脉冲 2 mJ 的 <strong>130 倍</strong>。所以危险的主要是母线储能，不是负载电容。</details>
+<hr>
+<h2 id="sec-02-h9">2.9 读完这一章你应该能……</h2>
+<ul><li>用 <code>Q = C·V</code> 算需要搬多少电荷，用 <code>i = C·dv/dt</code> 算瞬时电流；</li><li>不看公式也能解释"为什么电容充满后没电流、关断后还带着高压"；</li><li>说出 τ 的含义、半衰点 <code>0.693τ</code>，并从脉宽反推电阻量级；</li><li>意识到寄生电容/电感在 100 ns 下不是小问题；</li><li>不再把 pF / nF / ns / µs 搞混。</li></ul>
+<hr>
+<p><strong>上一站 ← <code>01_这个模块到底要干什么.md</code> ｜ 下一站 → <code>03_脉冲波形的语言.md</code></strong></p><div class="chapnav"><a href="#sec-01">← 上一章：01 · 这个模块到底要干什么</a><a href="#sec-03">下一章：03 · 脉冲波形的语言：把规格书写成一张图 →</a></div></section>
+<section class="chap" id="sec-03"><h1 id="sec-03">03 · 脉冲波形的语言：把规格书写成一张图</h1>
+<div class="note">拿到"−20 kV / 100 ns / 3 µs / 100 Hz"这种规格，第一件事是把它翻译成<strong>示波器上一条具体的曲线</strong>。<br>这一章逐个定义每个术语，并标出我们项目里它落在图的哪个位置。<br>很多争论（"脉宽到底是 3 µs 还是 21 µs？"）其实只是定义没对齐。</div>
+<hr>
+<h2 id="sec-03-h1">3.1 一张图看懂所有参数</h2>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="100%" style="max-width:880px"><rect width="880" height="330" fill="#0a1220"/><text x="20" y="24" fill="#7fe3ff" font-family="Microsoft YaHei,sans-serif" font-size="15">脉冲波形参数定义图（负脉冲，纵轴向下为负）</text><line x1="70" y1="60" x2="70" y2="265" stroke="#3a5570" stroke-width="2"/><line x1="70" y1="265" x2="850" y2="265" stroke="#3a5570" stroke-width="2"/><line x1="70" y1="160" x2="850" y2="160" stroke="#ffb547" stroke-dasharray="6 4" stroke-width="1.5"/><text x="16" y="164" fill="#ffb547" font-size="11">50%</text><line x1="70" y1="60" x2="850" y2="60" stroke="#37f5a0" stroke-dasharray="6 4" stroke-width="1"/><text x="16" y="64" fill="#37f5a0" font-size="11">100%</text><polyline points="70,265 110,265 145,60 190,66 260,95 340,130 430,155 520,175 620,200 720,225 820,250" fill="none" stroke="#00e5ff" stroke-width="3"/><line x1="110" y1="45" x2="110" y2="265" stroke="#7d92a8" stroke-dasharray="3 3"/><line x1="145" y1="45" x2="145" y2="265" stroke="#ffb547" stroke-dasharray="3 3"/><line x1="430" y1="45" x2="430" y2="265" stroke="#ff4d6d" stroke-dasharray="3 3"/><line x1="145" y1="160" x2="430" y2="160" stroke="#ff4d6d" stroke-width="2.5"/><line x1="145" y1="154" x2="145" y2="166" stroke="#ff4d6d" stroke-width="2"/><line x1="430" y1="154" x2="430" y2="166" stroke="#ff4d6d" stroke-width="2"/><text x="240" y="150" fill="#ff4d6d" font-size="13">FWHM 半高宽</text><text x="76" y="42" fill="#7d92a8" font-size="11">触发 t=0</text><text x="158" y="42" fill="#ffb547" font-size="11">峰值 −20 kV</text><text x="435" y="42" fill="#ff4d6d" font-size="11">半高交点 −10 kV</text><text x="70" y="285" fill="#9fb6cc" font-size="11">0</text><text x="138" y="285" fill="#9fb6cc" font-size="11">tr=100 ns</text><text x="420" y="285" fill="#9fb6cc" font-size="11">t≈3.05 µs</text><text x="700" y="285" fill="#9fb6cc" font-size="11">指数尾巴拖到 5τ≈21 µs</text><text x="20" y="312" fill="#5c7791" font-size="11">虚线 = 半高线（−10 kV）；红线两端 = 上升与下降的半高交点，两点之间的时间差就是 FWHM</text></svg>
+<hr>
+<h2 id="sec-03-h2">3.2 逐条定义</h2>
+<h3>① 幅值 / 峰值 / 基线（Amplitude, Peak, Baseline）</h3>
+<div class="tw"><table><thead><tr><th>术语</th><th>定义</th><th>本项目</th></tr></thead><tbody><tr><td>基线</td><td>脉冲到来前的稳态电平</td><td>0 V（相对地）</td></tr><tr><td>峰值 Vpk</td><td>偏离基线的最大值</td><td><strong>−20 kV</strong>（负向）</td></tr><tr><td>幅值</td><td>峰值与基线之差的绝对值</td><td>20 kV</td></tr></tbody></table></div>
+<p><strong>负脉冲</strong>就是峰值朝负方向走。画图时通常把负方向画在下方，本知识库的波形图都这样画。</p>
+<div class="note">容易踩的坑：说"20 kV 输出"时，务必带上符号。写规格、选探头、装 TVS、定电源极性，全靠这个负号。</div>
+<h3>② 上升沿 / 前沿（Rise Time, tr）</h3>
+<p>电压从低到高（本项目是从 0 到 −20 kV，取绝对值看）所用的时间。</p>
+<p><strong>关键：必须先说清楚用的是哪一套定义。</strong></p>
+<div class="tw"><table><thead><tr><th>定义</th><th>量法</th><th>本项目采用</th></tr></thead><tbody><tr><td>0→100%（线性）</td><td>从起点到刚好达到峰值</td><td>✅ <strong>采用</strong>，因为我们的前沿是恒流充电产生的<strong>直线</strong>，用 0→100% 最自然</td></tr><tr><td>10%→90%</td><td>仪器最常用，避开起点/顶部的非线性</td><td>❌ 不采用；若用它，数值会比 100 ns 略小</td></tr><tr><td>20%→80%</td><td>高速脉冲常用</td><td>❌ 不采用</td></tr></tbody></table></div>
+<p>因为我们的前沿是<strong>理想线性斜坡</strong>（恒流给电容充电，<code>V = I·t/C</code>），0→100% 和 10%→90% 只差一个固定比例（后者约为 0.8 tr）。但对外沟通时一定要注明定义，否则验收会吵架。</p>
+<p><strong>本项目 tr = 100 ns</strong>，指标写"≤100 ns"，即越陡越好，但陡到一定程度会受寄生参数限制。</p>
+<h3>③ 下降沿 / 后沿（Fall Time）</h3>
+<p>从峰值回到基线的时间。本项目<strong>没有主动的"关断拉低"</strong>，下降沿是由 RD 放电形成的<strong>指数尾巴</strong>，不是一条陡线。所以严格说这里该叫"衰减时间常数 τ"而不是"下降沿"。</p>
+<div class="tw"><table><thead><tr><th>量</th><th>本项目值</th></tr></thead><tbody><tr><td>时间常数 τ = RD·CL</td><td>4.256 µs</td></tr><tr><td>到 50%（半衰）</td><td>2.95 µs</td></tr><tr><td>到 5%（≈3τ）</td><td>12.8 µs</td></tr><tr><td>到 &lt;1%（≈5τ）</td><td>21.3 µs</td></tr></tbody></table></div>
+<div class="note"><strong>重要</strong>：FWHM 是 3 µs，但<strong>脉冲的"尾巴"一直到约 21 µs 才真正归零</strong>。两者不矛盾，因为 FWHM 只量半高处的宽度。若光路对"残余电压"敏感（比如要求脉冲结束后晶体完全复位），必须按 5τ 而不是 3 µs 来安排下一个动作。</div>
+<h3>④ 半高宽 FWHM（Full Width at Half Maximum）—— 本项目最核心的指标</h3>
+<p><strong>定义</strong>：波形在<strong>峰值一半</strong>的高度上，上升交点与下降交点之间的时间差。</p>
+<p>严格写出来（取电压绝对值 <code>|V|</code>）：</p>
+<pre><code>半高电平 = |Vpk| / 2 = 10 kV
+t1：上升过程中 |V| 第一次达到 10 kV 的时刻
+t2：衰减过程中 |V| 最后一次等于 10 kV 的时刻
+FWHM = t2 − t1</code></pre>
+<p><strong>为什么用"半高"而不是"底宽"？</strong> 因为指数尾巴理论上无限长，底部永远定义不清；半高是一个稳定、可重复、对噪声不敏感的特征点，是脉冲光学/核电子学/激光领域的通用语言。</p>
+<p><strong>本项目 FWHM = 3 µs ±5% → 允许范围 2.85 ~ 3.15 µs。</strong></p>
+<p>这里有个初学者特别容易忽略的细节：<strong>前沿的 100 ns 也要算进 FWHM 里</strong>。上升半高点在 <code>tr/2 = 50 ns</code>，下降半高点在指数衰减段。推导见第 04 章，结论是：</p>
+<pre><code>FWHM = τ·ln2 + tr/2</code></pre>
+<p>也就是说，若把 RD 按"τ·ln2 = 3 µs"去选，实际 FWHM 会变成 3.05 µs（偏了 1.7%）；本项目把它扣掉，才得到精确的 425.6 kΩ。</p>
+<h3>⑤ 重复频率 PRR / 周期 T / 占空比 D</h3>
+<pre><code>PRR = 100 Hz        →        T = 1/PRR = 10 ms
+占空比 D = FWHM / T = 3 µs / 10 ms = 0.03%</code></pre>
+<div class="tw"><table><thead><tr><th>概念</th><th>值</th><th>说明</th></tr></thead><tbody><tr><td>PRR</td><td>100 Hz</td><td>每秒 100 个脉冲</td></tr><tr><td>周期 T</td><td>10 ms</td><td>两个脉冲起点之间的间隔</td></tr><tr><td>脉冲"有效"宽度</td><td>3 µs（FWHM）</td><td>光路真正工作的时间</td></tr><tr><td>静默/恢复时间</td><td>≈ 9.98 ms</td><td>母线补电、电容复位、系统待机</td></tr><tr><td>占空比</td><td>0.03%</td><td>极低，所以平均发热很小</td></tr></tbody></table></div>
+<h3>⑥ 平均功率 vs 瞬时功率</h3>
+<pre><code>单脉冲能量      E    = 2 mJ
+平均功率        Pavg = E × PRR = 2 mJ × 100 Hz = 0.2 W
+前沿瞬时功率    Pinst ≈ E / tr = 2 mJ / 100 ns = 20 kW</code></pre>
+<p>同一个电源，平均看是 0.2 W 的小东西，前沿那一瞬间却是 20 kW。<strong>选母线电容、走线、开关器件时看瞬时值；选散热、选电源功率时看平均值。</strong> 两者都要算，缺一就会出事。</p>
+<h3>⑦ 其他验收时会用到的量</h3>
+<div class="tw"><table><thead><tr><th>术语</th><th>含义</th><th>本项目关注点</th></tr></thead><tbody><tr><td>过冲 Overshoot</td><td>超过峰值的部分</td><td>串联开关不同步 / 寄生电感谐振会造尖峰，可能击穿 1700 V 器件</td></tr><tr><td>振铃 Ringing</td><td>峰值后的衰减振荡</td><td>Layout 与 RCD 吸收要做，见 07 章</td></tr><tr><td>平顶跌落 Droop</td><td>平顶期间幅度下降</td><td>本项目<strong>没有平顶</strong>（是尖峰+指数尾巴），不适用</td></tr><tr><td>抖动 Jitter</td><td>脉冲相对触发的时刻漂移</td><td>16 路驱动目标 &lt;5 ns；与光路同步时尤其重要</td></tr><tr><td>延时 Delay</td><td>触发到输出起点的固定滞后</td><td>需在联调时标定，通常可补偿</td></tr><tr><td>脉冲间一致性</td><td>幅度/脉宽的重复偏差</td><td>100 Hz 长期运行时母线补电是否充分是关键</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-03-h3">3.3 测量点定义（不写清楚就没法验收）</h2>
+<p>规格必须绑定到<strong>在哪测、以什么为参考</strong>：</p>
+<div class="tw"><table><thead><tr><th>项</th><th>约定</th></tr></thead><tbody><tr><td>测量点</td><td>负载电容两端（即电光器件电极处），<strong>不是</strong>开关输出端</td></tr><tr><td>参考地</td><td>系统大地 / 高压电源正端（负高压系统的"地"）</td></tr><tr><td>探头</td><td>1000:1 补偿高压分压器或 20 kV 专用高压探头</td></tr><tr><td>带宽</td><td>见 08 章：100 ns 前沿至少需要 ≥ 10 MHz，建议 ≥ 50 MHz</td></tr><tr><td>负载条件</td><td>C<sub>total</sub> = 10 pF（含电缆与探头寄生，需实测标定）</td></tr><tr><td>定义</td><td>tr 用 0→100%，FWHM 用 −10 kV 半高交点</td></tr></tbody></table></div>
+<div class="note"><strong>强烈建议</strong>：把这张表直接复制进你们的验收规格书。我们之前所有关于"3 µs"的讨论，都隐含了这些前提；前提变了，数字就得重算。</div>
+<hr>
+<h2 id="sec-03-h4">3.4 常见误读，逐条纠正</h2>
+<ul><li><strong>"FWHM 3 µs，所以脉冲 3 µs 后就结束了"</strong></li></ul>
+<p>错。3 µs 时电压约 −10.1 kV，还挂在半高附近；真正归零要 5τ ≈ 21 µs。</p>
+<ul><li><strong>"前沿 100 ns，那用 10 MHz 示波器够了"</strong></li></ul>
+<p>勉强不够。<code>tr ≈ 0.35 / BW</code>，100 ns 对应约 3.5 MHz 是<strong>理论下限</strong>，实际要留 3~5 倍余量（见 08 章）。测量链路（探头+示波器）的带宽会叠加，别只看示波器机身参数。</p>
+<ul><li><strong>"触发脉宽设成 3 µs 就有 3 µs 脉冲"</strong></li></ul>
+<p>错，见 01 章。触发只负责"开始充电"，宽度由 RD 决定。</p>
+<ul><li><strong>"占空比 0.03%，所以母线电源可以很小"</strong></li></ul>
+<p>半对。平均功率确实小，但母线要在 10 ms 内把 C1 从 200 V 压降补回 23 kV，且要承受瞬时 2 A 脉冲，选型看的是峰值能力与补电时间常数，不是平均功率。</p>
+<ul><li><strong>"FWHM 就是 τ"</strong></li></ul>
+<p>不是。对纯指数衰减，<code>FWHM ≈ τ·ln2 + tr/2</code>，即约 <code>0.693τ</code>（再加前沿修正）。τ 是 4.256 µs，FWHM 是 3 µs，差着 1.4 倍。</p>
+<hr>
+<h2 id="sec-03-h5">3.5 把我们的指标翻译成"示波器上要看到什么"</h2>
+<div class="tw"><table><thead><tr><th>规格</th><th>屏幕上应该看到</th></tr></thead><tbody><tr><td>−20 kV 负脉冲</td><td>曲线向下走，最低点对齐 −20 kV 刻度</td></tr><tr><td>前沿 ≤100 ns</td><td>从 0 到峰值是一条近乎笔直的斜线，横向占 100 ns</td></tr><tr><td>FWHM 3 µs ±5%</td><td>在 −10 kV 画水平线，两个交点间距 2.85~3.15 µs</td></tr><tr><td>100 Hz</td><td>相邻脉冲起点间隔 10 ms，幅度一致</td></tr><tr><td>无致命过冲</td><td>峰值附近没有明显超过 −20 kV 的尖刺（否则要查均压/吸收）</td></tr><tr><td>波形可重复</td><td>叠加 100 次触发，轨迹基本重合</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-03-h6">3.6 读完这一章你应该能……</h2>
+<ul><li>在空白纸上画出脉冲并标出 tr、FWHM、τ、PRR、过冲、抖动；</li><li>说清 FWHM 的严格定义，以及为什么前沿 100 ns 要计入修正；</li><li>说清"3 µs 脉宽"和"21 µs 才归零"为什么不矛盾；</li><li>知道规格书里必须写明测量点与探头定义；</li><li>会算占空比、平均功率、瞬时功率，并知道各自用来选什么。</li></ul>
+<hr>
+<p><strong>上一站 ← <code>02_零基础电学.md</code> ｜ 下一站 → <code>04_把指标翻译成物理量.md</code>（核心章）</strong></p><div class="chapnav"><a href="#sec-02">← 上一章：02 · 零基础电学：只需要搞懂电容和 RC</a><a href="#sec-04">下一章：04 · 把指标翻译成物理量（核心章 · 手把手） →</a></div></section>
+<section class="chap" id="sec-04"><h1 id="sec-04">04 · 把指标翻译成物理量（核心章 · 手把手）</h1>
+<div class="note">这一章是整个项目的地基。请<strong>拿一张白纸跟着算一遍</strong>。<br>输入只有 4 个数，输出却是整张原理图上所有关键元件的参数。算完这一章，你就有能力判断任何一张图对不对。</div>
+<hr>
+<h2 id="sec-04-h1">4.0 输入：只有这 4 个数</h2>
+<div class="tw"><table><thead><tr><th>符号</th><th>值</th><th>来源</th></tr></thead><tbody><tr><td><code>C</code></td><td>10 pF = 10×10⁻¹² F</td><td>负载（电光器件等效电容）</td></tr><tr><td><code>Vpk</code></td><td>20 kV = 20×10³ V</td><td>峰值输出（负极性）</td></tr><tr><td><code>tr</code></td><td>100 ns = 100×10⁻⁹ s</td><td>上升沿</td></tr><tr><td><code>FWHM</code></td><td>3 µs = 3×10⁻⁶ s（±5%）</td><td>半高宽</td></tr></tbody></table></div>
+<p>外加一个我们选定的 <code>PRR = 100 Hz</code>。下面按顺序推 8 个量。</p>
+<hr>
+<h2 id="sec-04-h2">4.1 第 1 步：需要搬多少电荷 → <code>Q = C·V</code></h2>
+<pre><code>Q = C · Vpk
+  = 10×10⁻¹² F × 20×10³ V
+  = 2.0×10⁻⁷ C
+  = 200 nC</code></pre>
+<p><strong>物理意义</strong>：不管用多快的速度、什么拓扑，只要把 10 pF 从 0 充到 20 kV，就<strong>必须</strong>往里搬 200 nC 电荷。这个数由电容和电压锁死，没有任何设计自由度。</p>
+<div class="note">这就是判断"10 A 错在哪"的第一把尺子：3 µs 里若真流 10 A，搬进去的是 <code>10 A × 3 µs = 30 µC</code>，是 200 nC 的 150 倍；而这些电荷若都留在 10 pF 上，电压会变成 <code>Q/C = 30 µC / 10 pF = 3000 kV</code>，荒谬。</div>
+<hr>
+<h2 id="sec-04-h3">4.2 第 2 步：需要多少能量 → <code>E = ½CV²</code></h2>
+<pre><code>E = 0.5 × 10×10⁻¹² × (20×10³)²
+  = 0.5 × 10×10⁻¹² × 4×10⁸
+  = 2.0×10⁻³ J
+  = 2.0 mJ</code></pre>
+<p><strong>注意 V 是平方</strong>：如果哪天指标改成 30 kV，能量不是 ×1.5，而是 ×2.25。</p>
+<p>顺手算一下母线储能电容 C1（1 nF / 23 kV）：</p>
+<pre><code>E_C1 = 0.5 × 1×10⁻⁹ × (23×10³)² ≈ 265 mJ</code></pre>
+<p>是负载单脉冲的 <strong>130 倍</strong>。这解释了为什么第 08 章反复强调：危险的是母线和储能电容，不是那个 10 pF 小电容。</p>
+<hr>
+<h2 id="sec-04-h4">4.3 第 3 步：前沿电流 → <code>I = Q / tr = C·ΔV/Δt</code></h2>
+<p>恒流充电时，电压线性上升，电流恒定：</p>
+<pre><code>I = C · Vpk / tr = Q / tr
+  = 200×10⁻⁹ C / 100×10⁻⁹ s
+  = 2.0 A</code></pre>
+<p>用 <code>i = C·dv/dt</code> 验算，结果一致：</p>
+<pre><code>dv/dt = 20 kV / 100 ns = 2×10¹¹ V/s
+i = 10 pF × 2×10¹¹ V/s = 2.0 A</code></pre>
+<h3>这一步要彻底想透的三件事</h3>
+<p><strong>（a）"10 A"为什么是错的</strong><br>它是把<strong>开关器件的额定脉冲电流</strong>（我们选的 SCT2750NYTB 是 14 A pulse）或原边电流，误写成了负载电流。负载回路真实峰值就是 2 A 量级。</p>
+<p><strong>（b）"1 A 量级"为什么成立</strong><br>2 A 和 1 A 是同一个数量级（10⁰ A），工程口语里说"1 A 量级"完全合理。用户更正后的表述与物理自洽。</p>
+<p><strong>（c）如果甲方坚持"峰值绝不超过 1 A"怎么办</strong><br>那 3 个条件不能同时成立，必须<strong>改一个</strong>：</p>
+<div class="tw"><table><thead><tr><th>改法</th><th>计算</th><th>代价</th></tr></thead><tbody><tr><td>放宽前沿</td><td><code>tr = Q / 1 A = 200 ns</code></td><td>前沿从 100 ns 变 200 ns，违背原指标</td></tr><tr><td>降低电压</td><td><code>V = I·tr/C = 10 kV</code></td><td>输出只有 −10 kV，违背原指标</td></tr><tr><td>减小电容</td><td><code>C = I·tr/V = 5 pF</code></td><td>负载由器件决定，改不了</td></tr></tbody></table></div>
+<p>结论：<strong>2 A 是本指标下的最小近似值</strong>，不能再压。这条要写进设计评审记录，避免以后又被"1 A"带偏。</p>
+<hr>
+<h2 id="sec-04-h5">4.4 第 4 步：把 FWHM 变成放电电阻 RD（最关键的一步）</h2>
+<h3>先把波形写成分段函数</h3>
+<p>取电压绝对值 <code>|V|</code>：</p>
+<pre><code>0 ≤ t ≤ tr :   |V(t)| = Vpk · t / tr                  （线性上升，恒流充电）
+t ≥ tr     :   |V(t)| = Vpk · e^(−(t−tr)/τ)           （指数衰减，RD 放电）
+其中 τ = R_D · C</code></pre>
+<h3>找两个半高交点（|V| = Vpk/2 = 10 kV）</h3>
+<p><strong>上升交点 t₁</strong>：线性段，<code>Vpk·t₁/tr = Vpk/2</code> →</p>
+<pre><code>t₁ = tr / 2 = 50 ns</code></pre>
+<p><strong>下降交点 t₂</strong>：指数段，</p>
+<pre><code>Vpk/2 = Vpk · e^(−(t₂−tr)/τ)
+1/2   = e^(−(t₂−tr)/τ)
+t₂ − tr = τ·ln2
+t₂ = tr + τ·ln2</code></pre>
+<h3>两式相减得到本项目最重要的公式</h3>
+<pre><code>FWHM = t₂ − t₁ = ( tr + τ·ln2 ) − tr/2
+                = τ·ln2 + tr/2</code></pre>
+<div class="note"><strong>记住它</strong>：<code>FWHM = 0.693·R_D·C + tr/2</code>。前沿那一半（<code>tr/2</code>）是要算进脉宽的，很多人漏掉。</div>
+<h3>反解 τ 和 RD</h3>
+<pre><code>τ = (FWHM − tr/2) / ln2
+  = (3×10⁻⁶ − 50×10⁻⁹) / 0.693147
+  = 2.95×10⁻⁶ / 0.693147
+  = 4.256×10⁻⁶ s = 4.256 µs
+
+R_D = τ / C
+    = 4.256×10⁻⁶ / 10×10⁻¹²
+    = 425.6×10³ Ω
+    = 425.6 kΩ</code></pre>
+<p>工程取值：<strong>425 kΩ / 1% / ≥30 kV 额定 / 脉冲功率足够</strong>（或用 430 kΩ 加并联微调）。两者都在 ±5% 内。</p>
+<h3>验算：3 µs 时刻电压是多少？</h3>
+<pre><code>t = 3 µs → t − tr = 2.9 µs
+|V| = 20 kV × e^(−2.9/4.256) = 20 × 0.5059 = 10.12 kV</code></pre>
+<p>略高于半高 10 kV，符合预期（真正的下降半高点在 <code>t₂ = 0.05 + 2.95 = 3.05 µs</code>）。波形验证文件 <code>LDLS_Neg20kV_waveform.csv</code> 里逐点可查，数值模型给出 <strong>FWHM = 3.00 µs</strong>。</p>
+<h3>常见错法对照</h3>
+<div class="tw"><table><thead><tr><th>错法</th><th>得到</th><th>后果</th></tr></thead><tbody><tr><td>直接用 <code>FWHM = τ</code>（忘 ln2）</td><td>τ = 3 µs → R = 300 kΩ</td><td>实际 FWHM 只有 2.13 µs，<strong>差 29%</strong></td></tr><tr><td>用 <code>τ·ln2 = 3 µs</code>（忘 tr/2）</td><td>R = 432.9 kΩ</td><td>实际 3.05 µs，偏 +1.7%（虽在 ±5% 内，但不严谨）</td></tr><tr><td>✅ 正确 <code>τ·ln2 + tr/2 = 3 µs</code></td><td><strong>R = 425.6 kΩ</strong></td><td>3.00 µs</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-04-h6">4.5 第 5 步：±5% 误差预算（决定能不能验收）</h2>
+<p>FWHM 主要由 <code>R_D · C</code> 决定（<code>tr/2</code> 只有 50 ns，占比 1.7%），所以近似：</p>
+<pre><code>ΔFWHM / FWHM  ≈  ΔR/R  +  ΔC/C</code></pre>
+<p>逐项排查：</p>
+<div class="tw"><table><thead><tr><th>误差源</th><th>典型偏差</th><th>对 FWHM 影响</th><th>怎么办</th></tr></thead><tbody><tr><td><strong>总电容 C_total</strong></td><td>负载 10 pF + 电缆 + 探头 + Coss，很容易变成 <strong>12~15 pF</strong></td><td><strong>+20% ~ +50%，直接超差</strong></td><td>⚠️ <strong>最大误差源</strong>。实测总电容，把 CL_total 控制在 8~12 pF，并在样机上<strong>标定 RD</strong></td></tr><tr><td>RD 精度</td><td>1% 电阻</td><td>±1%</td><td>选 1% / 低温漂（≤50 ppm/℃）</td></tr><tr><td>RD 温漂与电压系数</td><td>30 kV 高压电阻有电压系数</td><td>约 ±1~2%</td><td>选脉冲/高压专用电阻，勿用普通贴片串一堆凑耐压</td></tr><tr><td>tr 变化</td><td>±20 ns</td><td>±10 ns = ±0.33%</td><td>可忽略</td></tr><tr><td>母线电压波动</td><td>±1%</td><td><strong>几乎不影响 FWHM</strong>，只影响峰值</td><td>指数衰减是等比例的，幅度变了半高交点时间不变</td></tr><tr><td>驱动不同步 / 过冲</td><td>波形畸变</td><td>间接影响半高交点</td><td>靠 07 章的均压与同步解决</td></tr></tbody></table></div>
+<p><strong>结论</strong>：电阻精度不是主要矛盾，<strong>"你以为负载是 10 pF，实际是 13 pF"才是</strong>。所以：</p>
+<ul><li>把探头、电缆、连接器、MOSFET 输出电容全部算进 C_total 并实测；</li><li>RD 留可调（或并联微调电阻），样机上按实测 FWHM 标定；</li><li>验收时用同一套探头和线缆，否则数据不可比。</li></ul>
+<div class="note">这一条是"从图纸到样机"最容易翻车的地方，务必记住。</div>
+<hr>
+<h2 id="sec-04-h7">4.6 第 6 步：PRR 为什么定 100 Hz</h2>
+<p>PRR 不是算出来的，是<strong>选出来的</strong>，要满足 3 个约束：</p>
+<h3>约束 A：脉冲之间要能完全复位</h3>
+<p>指数尾巴到 5τ ≈ 21.3 µs 才基本归零。100 Hz 的周期是 10 ms：</p>
+<pre><code>10 ms / 21.3 µs ≈ 470 倍余量        ✅ 绰绰有余</code></pre>
+<h3>约束 B：母线电容要来得及补电</h3>
+<p>补电回路：<code>−23 kV 电源 → R1(100 kΩ) → C1(1 nF)</code>，时间常数</p>
+<pre><code>τ_charge = R1 · C1 = 100×10³ × 1×10⁻⁹ = 100 µs
+5τ_charge = 500 µs ≪ 10 ms            ✅ 充足</code></pre>
+<p>每个脉冲从 C1 取走 200 nC，造成的压降：</p>
+<pre><code>ΔV = Q / C1 = 200 nC / 1 nF = 200 V   （相对 23 kV 仅 0.87%）</code></pre>
+<p>所以 C1 几乎不掉压，波形重复性很好。这也是选 1 nF 而不是更小的理由。</p>
+<h3>约束 C：平均功率与电源能力</h3>
+<pre><code>负载平均功率   P = E × PRR = 2 mJ × 100 Hz = 0.2 W
+母线取电平均电流 ≈ 200 nC × 100 Hz = 20 µA
+母线电源平均功率 ≈ 23 kV × 20 µA ≈ 0.46 W（含 R1/D1 损耗）</code></pre>
+<p>选的 <code>−23 kV / ≥10 mA</code> 电源额定 230 W，余量极大（选它是为了电压与绝缘等级，不是为了功率）。</p>
+<h3>那能不能更高？</h3>
+<p>理论上补电允许到 ~1~2 kHz（<code>5τ_charge = 500 µs</code>）。但会先撞上：16 路驱动同步抖动、开关与电阻的脉冲热应力、光路同步需求。<strong>100 Hz 是保守、好调试、留足余量的起点</strong>，最终以你们光路的重复率为准；若光路要求 1 kHz，回到本节把 3 个约束重算一遍即可，脉冲波形本身不变。</p>
+<hr>
+<h2 id="sec-04-h8">4.7 第 7 步：顺手把其余元件参数带出来</h2>
+<div class="tw"><table><thead><tr><th>元件</th><th>参数</th><th>由哪一步决定</th></tr></thead><tbody><tr><td>C1 储能</td><td>1 nF / ≥25 kV</td><td>让 ΔV &lt; 1%（4.6 节），且耐受 23 kV</td></tr><tr><td>R1 限流</td><td>100 kΩ / 5 W</td><td>与 C1 组成 100 µs 补电常数；稳态无电流所以平均功耗很小</td></tr><tr><td>D1 隔离</td><td>≥30 kV / 100 mA</td><td>脉冲期间防止 C1 向电源倒灌；反向耐压要高于 23 kV</td></tr><tr><td>16 级串联开关</td><td>1700 V × 16 = 27.2 kV</td><td>关断时要扛住 −23 kV 母线 + 尖峰，见 07 章</td></tr><tr><td>R2 采样</td><td>10 mΩ / 1 W</td><td>串在负载回路测 2 A 电流，压降仅 20 mV，不扰动波形</td></tr><tr><td>D2 保护</td><td>22 kV TVS / 火花隙</td><td>峰值超过 −20 kV 时钳位，按负极性安装</td></tr><tr><td>RD</td><td>425.6 kΩ / ≥30 kV</td><td>4.4 节</td></tr><tr><td>PRR</td><td>100 Hz</td><td>4.6 节</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-04-h9">4.8 第 8 步：一张纸速算表（贴在工位上）</h2>
+<pre><code>输入： C=10 pF   V=20 kV   tr=100 ns   FWHM=3 µs   PRR=100 Hz
+
+Q   = C·V                  = 200 nC
+E   = ½CV²                 = 2.0 mJ
+I   = Q/tr = C·V/tr        = 2.0 A
+τ   = (FWHM − tr/2)/ln2    = 4.256 µs
+RD  = τ/C                  = 425.6 kΩ
+T   = 1/PRR                = 10 ms
+D   = FWHM/T               = 0.03%
+Pavg= E·PRR                = 0.2 W
+Pinst≈ E/tr                = 20 kW
+τ_charge = R1·C1           = 100 µs
+母线总关断耐压 = 16×1.7 kV  = 27.2 kV
+每级稳态分压   = 23/16     = 1.44 kV</code></pre>
+<hr>
+<h2 id="sec-04-h10">4.9 自己跑一遍（可复现脚本）</h2>
+<p>工作区里有 <code>gen_waveform.py</code>，直接跑它就会生成 <code>LDLS_Neg20kV_waveform.csv/.svg/.png</code>。核心逻辑只有十几行，你可以自己改参数玩：</p>
+<pre><code>import math
+C, V, TR, FWHM = 10e-12, 20e3, 100e-9, 3e-6
+I   = C * V / TR                       # 2.0 A
+TAU = (FWHM - TR/2) / math.log(2)      # 4.256e-6 s
+R   = TAU / C                          # 425595 Ω
+
+def voltage(t):
+    if t &lt; TR:
+        return -V * (t / TR)                       # 线性前沿
+    return -V * math.exp(-(t - TR) / TAU)          # 指数衰减
+
+# 半高交点
+half = -V/2
+t1 = TR/2                              # 50 ns
+t2 = TR + TAU*math.log(2)             # 3.05 µs
+print(&quot;I =&quot;, I, &quot;A | R =&quot;, round(R/1e3,1), &quot;kΩ | FWHM =&quot;, (t2-t1)*1e6, &quot;µs&quot;)
+# 输出： I = 2.0 A | R = 425.6 kΩ | FWHM = 3.0 µs</code></pre>
+<p><strong>动手建议</strong>：把 <code>C</code> 改成 12 pF 再跑一次，看 FWHM 变多少（答案：约 3.6 µs，直接超 ±5%）。这个实验比读十页误差分析都管用。</p>
+<hr>
+<h2 id="sec-04-h11">4.10 本章结论（写进评审记录的三句话）</h2>
+<ul><li><strong>Q = 200 nC、E = 2 mJ、I = 2.0 A</strong> 由 C、V、tr 锁死，没有设计自由度；"10 A"是笔误，"1 A 量级"与 2 A 自洽；若硬限 ≤1 A 则必须放宽前沿或降电压。</li><li><strong>FWHM = τ·ln2 + tr/2</strong>，故 <code>RD = 425.6 kΩ</code>；漏掉 <code>ln2</code> 或 <code>tr/2</code> 都会算错。</li><li><strong>±5% 的成败不在电阻精度，而在总电容 C_total 是否真是 10 pF</strong>；必须实测并在样机上标定 RD。</li></ul>
+<hr>
+<h2 id="sec-04-h12">4.11 自测</h2>
+<ul><li class="chk"><span class="box"></span>不看书，从 4 个输入推出 425.6 kΩ；</li><li class="chk"><span class="box"></span>解释为什么母线电压波动不影响 FWHM，却影响峰值；</li><li class="chk"><span class="box"></span>说清为什么"1 kHz 也可以"但"100 Hz 更稳妥"；</li><li class="chk"><span class="box"></span>说出验收时最可能让 ±5% 失守的一个因素，以及对策。</li></ul>
+<hr>
+<p><strong>上一站 ← <code>03_脉冲波形的语言.md</code> ｜ 下一站 → <code>05_产生高压脉冲的六种办法.md</code></strong></p><div class="chapnav"><a href="#sec-03">← 上一章：03 · 脉冲波形的语言：把规格书写成一张图</a><a href="#sec-05">下一章：05 · 产生高压脉冲的六种办法（原理对比与选型） →</a></div></section>
+<section class="chap" id="sec-05"><h1 id="sec-05">05 · 产生高压脉冲的六种办法（原理对比与选型）</h1>
+<div class="note">知道"要什么波形"之后，下一个问题是"用什么电路把它造出来"。<br>这一章把常见的 6 类拓扑<strong>从原理讲一遍</strong>，再用第 04 章的数字做排除法，解释我们为什么最终选了"16 级串联恒流充电 + RC 衰减"。<br>重点是理解<strong>每种办法擅长什么、怕什么</strong>，而不是背结论。</div>
+<hr>
+<h2 id="sec-05-h1">5.0 先建立一个统一视角</h2>
+<p>任何高压脉冲发生器，拆开都是这四块：</p>
+<pre><code>[能量来源] → [储能] → [高速开关] → [负载 + 整形网络]
+   −23 kV      C1        16 级堆栈      CL / RD
+   电源       1 nF        (决定 tr)     (决定 FWHM)</code></pre>
+<p>六种办法的差别，主要在 <strong>"怎么把电压抬到 20 kV"</strong> 和 <strong>"开关怎么承受 20 kV"</strong> 这两件事上。有的靠变压器升压，有的靠电容叠加，有的靠器件串联硬扛。</p>
+<p>我们的指标对这两件事的要求是：</p>
+<div class="tw"><table><thead><tr><th>要求</th><th>数值</th><th>带来的约束</th></tr></thead><tbody><tr><td>电压高</td><td>20 kV（母线 23 kV）</td><td>单个硅开关扛不住，必须升压或串联</td></tr><tr><td>前沿快</td><td>100 ns</td><td>开关与驱动必须纳秒级、同步、低寄生</td></tr><tr><td>脉宽特定</td><td>3 µs ±5%</td><td>需要可控的<strong>整形</strong>，不只是"能放个电"</td></tr><tr><td>极性</td><td>负</td><td>拓扑要能按负方向叠</td></tr><tr><td>重复</td><td>100 Hz，每次一致</td><td>需要每周期可靠复位与补电</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-05-h2">5.1 办法一：高压电源直接 + 单只开关</h2>
+<p><strong>原理</strong>：买一台 −20 kV 可快速关断的电源，输出直接串一个开关，开关一合上就把电压加到负载。</p>
+<pre><code>−20 kV 电源 ──[开关]── 负载 10 pF</code></pre>
+<p><strong>看着最简单，实际最难</strong>：</p>
+<ul><li>单只 MOSFET 最高商用耐压约 1700 V（SiC），20 kV 需要至少 12~16 只串联，<strong>"单只开关"本身就不存在</strong>；</li><li>高压电源的输出滤波电容很大，不可能在 100 ns 内被"接通"成一条笔直的前沿；</li><li>关断后负载上的电荷没地方去，电压会<strong>一直挂着</strong>，形不成 3 µs 波形。</li></ul>
+<div class="note">结论：<strong>不可行</strong>。但它提醒了我们两件事：必须解决"开关耐压"，必须给负载配"放电通路"（这就是 RD）。</div>
+<hr>
+<h2 id="sec-05-h3">5.2 办法二：电容放电 / RC 整形</h2>
+<p><strong>原理</strong>：先把一个储能电容充到高压，再用开关把它接到负载；之后让负载通过电阻自然放电，波形就是指数衰减。</p>
+<pre><code>充电：HV → R1 → C1（慢慢充满）
+放电：开关合 → C1 给 CL 充电 → 开关断 → CL 经 RD 漏掉</code></pre>
+<p><strong>优点</strong>：</p>
+<ul><li>波形<strong>天然就是我们要的形状</strong>（线性/快上升 + 指数尾巴）；</li><li>FWHM 只由 <code>R·C</code> 决定，稳定、易算、易标定（第 04 章）；</li><li>平均功率小，储能电容可以不大。</li></ul>
+<p><strong>难点全在"充电那 100 ns"</strong>：</p>
+<ul><li>谁能在 100 ns 内把 2 A 电流可控地送进 10 pF，同时自己扛住 23 kV？</li><li>这就是办法五要解决的。</li></ul>
+<div class="note">结论：<strong>后半段（脉宽整形）就它了</strong>。我们整个方案的"脉宽"部分就是纯 RC，没有更花哨的东西。</div>
+<hr>
+<h2 id="sec-05-h4">5.3 办法三：Marx 发生器（重点讲，因为旧方案就是它）</h2>
+<h3>工作原理：<strong>并联充电，串联放电</strong></h3>
+<p>Marx 的巧妙之处在于，用<strong>低压电源</strong>就能得到<strong>高压脉冲</strong>：</p>
+<pre><code>充电阶段：N 个电容通过电阻/二极管并联接到充电电源 V0
+          → 每个电容都充到 V0，但彼此&quot;隔离&quot;，总电压只有 V0
+
+放电阶段：触发所有开关同时导通
+          → 电容被首尾相接串成一串
+          → 输出电压 ≈ N × V0</code></pre>
+<p>10 级 × 2.2 kV = 22 kV，就是这么来的。</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 200" width="100%" style="max-width:860px"><rect width="860" height="200" fill="#0a1220"/><text x="20" y="24" fill="#7fe3ff" font-family="Microsoft YaHei,sans-serif" font-size="15">Marx：充电时并联（各充 V0），放电时串联（叠加成 N×V0）</text><text x="20" y="58" fill="#9fb6cc" font-size="12">充电（并联）</text><line x1="60" y1="80" x2="380" y2="80" stroke="#3a5570" stroke-width="2"/><line x1="60" y1="140" x2="380" y2="140" stroke="#3a5570" stroke-width="2"/><rect x="100" y="96" width="34" height="28" fill="none" stroke="#00e5ff" stroke-width="2"/><rect x="180" y="96" width="34" height="28" fill="none" stroke="#00e5ff" stroke-width="2"/><rect x="260" y="96" width="34" height="28" fill="none" stroke="#00e5ff" stroke-width="2"/><line x1="117" y1="80" x2="117" y2="96" stroke="#00e5ff"/><line x1="117" y1="124" x2="117" y2="140" stroke="#00e5ff"/><line x1="197" y1="80" x2="197" y2="96" stroke="#00e5ff"/><line x1="197" y1="124" x2="197" y2="140" stroke="#00e5ff"/><line x1="277" y1="80" x2="277" y2="96" stroke="#00e5ff"/><line x1="277" y1="124" x2="277" y2="140" stroke="#00e5ff"/><text x="330" y="118" fill="#ffb547" font-size="12">V0 = 2.2 kV</text><text x="450" y="58" fill="#9fb6cc" font-size="12">放电（串联叠加）</text><polyline points="470,110 500,110 500,88 540,88 540,110 570,110 570,88 610,88 610,110 640,110 640,88 680,88 680,110 720,110" fill="none" stroke="#ff4d6d" stroke-width="2.5"/><text x="730" y="114" fill="#37f5a0" font-size="13">≈ N × V0</text><text x="20" y="180" fill="#5c7791" font-size="11">优势：低压充电、高压输出、前沿可以极快（ns 级）；代价：储能等效容量变小、脉宽与负载强耦合、极性由结构决定</text></svg>
+<h3>Marx 真正擅长什么</h3>
+<ul><li><strong>纳秒级前沿、几十到几百 kV</strong>、单次或低重频（电磁兼容、EMP、Z 箍缩、脉冲功率）；</li><li>不需要超高压直流母线，用低压充电即可；</li><li>结构成熟、开关逐级自触发（火花隙/雪崩管）。</li></ul>
+<h3>为什么这个项目不能用（旧草图的 5 个硬伤）</h3>
+<div class="tw"><table><thead><tr><th>#</th><th>问题</th><th>具体</th></tr></thead><tbody><tr><td>1</td><td><strong>极性错</strong></td><td>输出是<strong>正</strong>高压，与 −20 kV 要求相反；不是换根线能解决，见 01 章</td></tr><tr><td>2</td><td><strong>单级耐压不够</strong></td><td>2.2 kV/级 配 1700 V MOSFET，零裕量；关断尖峰一来就击穿</td></tr><tr><td>3</td><td><strong>充电二极管耐压不够</strong></td><td>UF1007 只有 1 kV，却要承受 2.2 kV 反压</td></tr><tr><td>4</td><td><strong>尾切不可能</strong></td><td>想用单只 1700 V MOSFET 直接切断 20 kV 输出，物理上做不到</td></tr><tr><td>5</td><td><strong>储能与负载严重失配</strong></td><td>10 个 1 nF 串联等效 <strong>100 pF</strong>，而负载只有 <strong>10 pF</strong>；能量/电流/电压分配全乱，且没有形成可验证的 3 µs FWHM</td></tr></tbody></table></div>
+<p>还有一条更本质的：<strong>Marx 的输出脉宽由"等效储能电容 × 负载"决定</strong>，而我们只有 10 pF 负载，等效储能一大，脉宽就被拉到完全不对的量级；要精确稳定到 3 µs ±5%，Marx 反而是最不好调的一种。</p>
+<div class="note">结论：<strong>废弃</strong>。但 Marx 的"多级串联、每级浮置驱动、均压"这些思想，被我们的 16 级堆栈继承下来了（第 07 章）。</div>
+<hr>
+<h2 id="sec-05-h5">5.4 办法四：脉冲变压器升压</h2>
+<p><strong>原理</strong>：低压侧用一只容易做的开关（几百 V）产生脉冲，通过变压器 1:N 升压到 20 kV。</p>
+<pre><code>低压侧 2 kV 脉冲 → [1:10 变压器] → 20 kV</code></pre>
+<p><strong>优点</strong>：低压侧开关好选、天然隔离、极性容易定。</p>
+<p><strong>为什么 100 ns + 3 µs 让变压器很难做</strong>：</p>
+<div class="tw"><table><thead><tr><th>矛盾</th><th>说明</th></tr></thead><tbody><tr><td>前沿 vs 漏感</td><td>漏感与寄生电容限制上升沿，100 ns 要求漏感和分布电容极小，绕制工艺苛刻</td></tr><tr><td>脉宽 vs 伏秒积</td><td>变压器不能传直流，脉宽 3 µs 需要磁芯在这一期间<strong>不饱和</strong>：<code>V·t ≤ N·A·B_sat</code>，20 kV × 3 µs 的伏秒积要求磁芯截面/匝数很大</td></tr><tr><td>两者叠加</td><td>要 100 ns 前沿就要少匝数、小漏感；要 3 µs 不饱和就要多匝数、大磁芯 —— <strong>直接冲突</strong></td></tr><tr><td>负载 10 pF</td><td>变压器输出阻抗与 10 pF 谐振，波形顶部/尾部易振铃</td></tr><tr><td>100 Hz 重复</td><td>磁芯复位、剩磁累积要专门处理</td></tr></tbody></table></div>
+<div class="note">结论：<strong>不是不行，但会变成磁元件定制难题</strong>，调试周期长。适合"窄脉宽、高重频、固定波形"的场合（比如普克尔盒驱动器里常见），但本项目 3 µs 属于偏宽的定制区间，加上负极性精确整形，性价比不如固态方案。</div>
+<hr>
+<h2 id="sec-05-h6">5.5 办法五：串联开关堆栈（解决"谁扛 20 kV"）</h2>
+<p><strong>原理</strong>：既然单只 MOSFET 只有 1700 V，就把 <strong>16 只串起来</strong>，让电压分摊：</p>
+<pre><code>16 × 1700 V = 27.2 kV  &gt;  23 kV 母线   ✅
+每级稳态分压 = 23 kV / 16 = 1.44 kV   &lt;  1.7 kV   ✅</code></pre>
+<p><strong>这直接回答了办法一"单只开关不存在"的问题</strong>，而且：</p>
+<ul><li>全部是固态器件，100 ns 前沿 achievable；</li><li>负极性靠母线方向和器件方向天然实现，不需要变压器；</li><li>可以做成恒流调节器，让前沿成为<strong>笔直的线性斜坡</strong>（<code>V = I·t/C</code>，第 04 章）。</li></ul>
+<p><strong>代价</strong>：串联引出三大难题 —— <strong>静态均压、动态均压、16 路同步浮置驱动</strong>。这三个是第 07 章的全部内容，也是本方案主要工程量所在。</p>
+<div class="note">结论：<strong>选它作为"高速开关"</strong>。</div>
+<hr>
+<h2 id="sec-05-h7">5.6 办法六 = 办法五 + 办法二：我们的完整方案</h2>
+<p>把两半拼起来，就是最终拓扑：</p>
+<pre><code>−23 kV 母线
+   │
+  R1 (慢充电限流) ── D1 (防倒灌) ── C1 (1 nF 本地储能)
+   │
+   ├── 16 级串联 SiC MOSFET 恒流堆栈  ← 决定 100 ns 前沿 / 2 A
+   │
+   └── 输出节点 ──┬── CL (10 pF 负载)
+                  ├── RD (425.6 kΩ)      ← 决定 3 µs FWHM
+                  ├── R2 (10 mΩ 采样)    ← 恒流环反馈
+                  └── D2 (22 kV 钳位)    ← 过压保护
+                  │
+                 地</code></pre>
+<p>一句话概括：</p>
+<div class="note"><strong>用 16 级串联开关把 200 nC 电荷在 100 ns 内"推"进 10 pF 负载（办法五），然后松开手，让 RD 把它按 3 µs 半高宽"漏"掉（办法二）。</strong></div>
+<p>职责分离得非常干净：</p>
+<div class="tw"><table><thead><tr><th>想改什么</th><th>动哪里</th><th>不影响什么</th></tr></thead><tbody><tr><td>前沿 tr</td><td>恒流给定 I、驱动同步</td><td>脉宽</td></tr><tr><td>峰值 Vpk</td><td>母线电压 / 充电终止时刻</td><td>脉宽（等比例）</td></tr><tr><td>FWHM</td><td><strong>只动 RD</strong></td><td>前沿、峰值</td></tr><tr><td>PRR</td><td>FPGA 触发</td><td>单个波形形状</td></tr></tbody></table></div>
+<p>这种"解耦"是它比 Marx 好调、好验收的根本原因。</p>
+<hr>
+<h2 id="sec-05-h8">5.7 六种办法横向对比</h2>
+<div class="tw"><table><thead><tr><th>办法</th><th>典型前沿</th><th>脉宽能力</th><th>负压实现</th><th>20 kV 实现</th><th>3 µs ±5% 可控性</th><th>本项目</th></tr></thead><tbody><tr><td>① 电源直开关</td><td>µs 级</td><td>差</td><td>易</td><td>❌ 单管耐压不够</td><td>差</td><td>❌</td></tr><tr><td>② 电容放电 / RC</td><td>取决于充电开关</td><td><strong>好（指数）</strong></td><td>易</td><td>需配合升压</td><td><strong>最好</strong></td><td>✅ 用作脉宽</td></tr><tr><td>③ Marx</td><td><strong>ns 级（最擅长）</strong></td><td>差~中，与储能强耦合</td><td>需改结构</td><td>✅ 低压充电叠加</td><td>差</td><td>❌ 已废弃</td></tr><tr><td>④ 脉冲变压器</td><td>ns~µs</td><td>受伏秒积限制</td><td>易</td><td>✅ 靠变比</td><td>中，需定制磁件</td><td>△ 备选</td></tr><tr><td>⑤ 串联开关堆栈</td><td><strong>ns 级</strong></td><td>需外部整形</td><td><strong>易</strong></td><td>✅ 16 级 27.2 kV</td><td>需配合②</td><td>✅ 用作前沿</td></tr><tr><td>⑥ ⑤ + ②</td><td><strong>100 ns</strong></td><td><strong>3 µs ±5%</strong></td><td>✅</td><td>✅</td><td>✅</td><td>✅ <strong>最终</strong></td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-05-h9">5.8 决策树：如果指标变了，重新选</h2>
+<pre><code>需要 &gt;100 kV 或 ns 级前沿、单次/低重频？
+        ├─ 是 → 考虑 Marx 或 Marx + 脉冲形成线
+        └─ 否 ↓
+前沿很窄(&lt;100 ns) 且 脉宽 &lt;1 µs、高重频？
+        ├─ 是 → 脉冲变压器 / 商用普克尔盒驱动器更省事
+        └─ 否 ↓
+负载是电容、脉宽 µs 级、要求 FWHM 精确可控？
+        └─ 是 → 恒流充电 + RC 整形（本方案）
+               ├─ 电压 &lt;1700 V → 单管即可
+               └─ 电压 &gt;1700 V → 串联堆栈，级数 = 母线电压 / (单管耐压 × 降额)</code></pre>
+<p><strong>级数怎么估</strong>（通用公式，换指标时能直接用）：</p>
+<pre><code>N ≥ V_bus / (V_device × 降额系数)</code></pre>
+<p>本项目若取降额 0.85：<code>23 kV / (1.7 kV × 0.85) ≈ 15.9 → 取 16</code>。若母线升到 30 kV，就要 <code>30/(1.7×0.85) ≈ 21 级</code>。</p>
+<hr>
+<h2 id="sec-05-h10">5.9 关于"自研还是采购"的一句话结论</h2>
+<ul><li>商用普克尔盒驱动器的标准品脉宽多在 <strong>≤1 µs</strong>，20 kV + 3 µs 属于<strong>定制区间</strong>，能买但交期/价格/可改性都不理想；</li><li>高压直流电源（−23 kV）、高压探头、储能电容、高压电阻这些<strong>成熟件建议采购</strong>；</li><li>高速脉冲成形与 16 级同步堆栈<strong>建议自研</strong>，核心难点在驱动同步与均压，不在原理；</li><li>采用"<strong>采购打底 + 自研突破</strong>"两阶段最稳：先买成熟高压电源和探头把测量链路建起来，再做脉冲成形板。</li></ul>
+<hr>
+<h2 id="sec-05-h11">5.10 读完这一章你应该能……</h2>
+<ul><li>讲清 Marx "并联充电、串联放电"为什么能用低压出高压；</li><li>说出旧 Marx 草图 5 个硬伤，以及为什么不能只改极性；</li><li>解释 100 ns 前沿与 3 µs 脉宽为什么让脉冲变压器两头为难；</li><li>说明我们方案的"职责解耦"：改前沿不动 RD，改脉宽不动驱动；</li><li>会用 <code>N ≥ V_bus/(V_device×降额)</code> 估算串联级数。</li></ul>
+<hr>
+<p><strong>上一站 ← <code>04_把指标翻译成物理量.md</code> ｜ 下一站 → <code>06_我们的方案逐块拆解.md</code></strong></p><div class="chapnav"><a href="#sec-04">← 上一章：04 · 把指标翻译成物理量（核心章 · 手把手）</a><a href="#sec-06">下一章：06 · 我们的方案逐块拆解：每个元件为什么在那儿 →</a></div></section>
+<section class="chap" id="sec-06"><h1 id="sec-06">06 · 我们的方案逐块拆解：每个元件为什么在那儿</h1>
+<div class="note">这一章对着原理图讲。目标：随便指一个位号，你能说出<strong>它为什么存在、参数怎么来的、拿掉会怎样、坏了会怎样</strong>。<br>配套文件：<code>LDLS_Neg20kV_Main.kicad_sch</code>（主回路）、<code>LDLS_Neg20kV_StackDetail.kicad_sch</code>（单级详图）、<code>LDLS_Neg20kV_设计说明.html</code>。</div>
+<hr>
+<h2 id="sec-06-h1">6.1 整体框图（先看森林）</h2>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 330" width="100%" style="max-width:880px"><rect width="880" height="330" fill="#0a1220"/><text x="20" y="24" fill="#7fe3ff" font-family="Microsoft YaHei,sans-serif" font-size="15">LDLS −20 kV 脉冲电源 · 主功率链路（负高压，箭头为能量流）</text><rect x="18" y="60" width="105" height="52" rx="4" fill="#102033" stroke="#37f5a0" stroke-width="2"/><text x="30" y="82" fill="#37f5a0" font-size="12">−23 kV 母线</text><text x="30" y="100" fill="#7d92a8" font-size="11">外购 DC 电源</text><rect x="145" y="60" width="90" height="52" rx="4" fill="#102033" stroke="#00e5ff" stroke-width="2"/><text x="155" y="82" fill="#00e5ff" font-size="12">R1 100 kΩ</text><text x="155" y="100" fill="#7d92a8" font-size="11">慢充电限流</text><rect x="257" y="60" width="90" height="52" rx="4" fill="#102033" stroke="#00e5ff" stroke-width="2"/><text x="267" y="82" fill="#00e5ff" font-size="12">D1 30 kV</text><text x="267" y="100" fill="#7d92a8" font-size="11">防倒灌</text><rect x="369" y="60" width="100" height="52" rx="4" fill="#102033" stroke="#00e5ff" stroke-width="2"/><text x="379" y="82" fill="#00e5ff" font-size="12">C1 1 nF</text><text x="379" y="100" fill="#7d92a8" font-size="11">本地储能 25 kV</text><rect x="491" y="60" width="150" height="52" rx="4" fill="#20233a" stroke="#ffb547" stroke-width="2"/><text x="501" y="82" fill="#ffb547" font-size="12">16 级 SiC 堆栈</text><text x="501" y="100" fill="#7d92a8" font-size="11">恒流 2 A / 100 ns</text><line x1="123" y1="86" x2="145" y2="86" stroke="#5c7791" stroke-width="2"/><line x1="235" y1="86" x2="257" y2="86" stroke="#5c7791" stroke-width="2"/><line x1="347" y1="86" x2="369" y2="86" stroke="#5c7791" stroke-width="2"/><line x1="469" y1="86" x2="491" y2="86" stroke="#5c7791" stroke-width="2"/><text x="646" y="80" fill="#ff4d6d" font-size="12">输出节点 VOUT</text><text x="646" y="98" fill="#7d92a8" font-size="11">峰值 −20 kV</text><line x1="641" y1="86" x2="641" y2="86" stroke="#ff4d6d"/><line x1="566" y1="112" x2="566" y2="150" stroke="#ffb547" stroke-width="2"/><line x1="410" y1="150" x2="760" y2="150" stroke="#ffb547" stroke-width="2"/><rect x="410" y="170" width="90" height="50" rx="4" fill="#102033" stroke="#00e5ff" stroke-width="2"/><text x="420" y="192" fill="#00e5ff" font-size="12">CL 10 pF</text><text x="420" y="210" fill="#7d92a8" font-size="11">负载/电光器件</text><rect x="520" y="170" width="110" height="50" rx="4" fill="#102033" stroke="#ff4d6d" stroke-width="2"/><text x="530" y="192" fill="#ff4d6d" font-size="12">RD 425.6 kΩ</text><text x="530" y="210" fill="#7d92a8" font-size="11">决定 FWHM</text><rect x="650" y="170" width="90" height="50" rx="4" fill="#102033" stroke="#00e5ff" stroke-width="2"/><text x="660" y="192" fill="#00e5ff" font-size="12">R2 10 mΩ</text><text x="660" y="210" fill="#7d92a8" font-size="11">电流采样</text><line x1="455" y1="150" x2="455" y2="170" stroke="#00e5ff"/><line x1="575" y1="150" x2="575" y2="170" stroke="#ff4d6d"/><line x1="695" y1="150" x2="695" y2="170" stroke="#00e5ff"/><rect x="760" y="170" width="90" height="50" rx="4" fill="#20233a" stroke="#ffb547" stroke-width="2"/><text x="770" y="192" fill="#ffb547" font-size="12">D2 22 kV</text><text x="770" y="210" fill="#7d92a8" font-size="11">过压钳位</text><line x1="740" y1="195" x2="760" y2="195" stroke="#ffb547"/><line x1="800" y1="150" x2="800" y2="240" stroke="#5c7791" stroke-width="2"/><line x1="410" y1="240" x2="810" y2="240" stroke="#5c7791" stroke-width="2"/><text x="20" y="280" fill="#9fb6cc" font-size="12">控制链路：R2 → 隔离放大器(&gt;10 MHz) → 比较器/FPGA → 16 路光纤 → 各级浮置栅极驱动</text><text x="20" y="302" fill="#9fb6cc" font-size="12">母线 / 输出 / 地 之间所有连线都必须按 20 kV 爬电与绝缘设计；GND 是负高压系统的参考地</text><text x="20" y="322" fill="#5c7791" font-size="11">粗框 = 高压区；细线 = 功率流；本图为原理框图，实际接线以 KiCad 主回路图为准</text></svg>
+<hr>
+<h2 id="sec-06-h2">6.2 一个周期的四段，元件各自在干嘛</h2>
+<div class="tw"><table><thead><tr><th>阶段</th><th>时间</th><th>堆栈状态</th><th>C1</th><th>CL</th><th>RD</th><th>R2 / 控制</th><th>主导参数</th></tr></thead><tbody><tr><td>① 待机补电</td><td>~9.98 ms</td><td><strong>关断</strong>（承受 23 kV）</td><td>由 R1/D1 从 −23 kV 慢慢补满</td><td>已放到 0 V</td><td>无电流</td><td>监测、待命</td><td>τ_charge = 100 µs</td></tr><tr><td>② 前沿</td><td>0 → 100 ns</td><td><strong>导通</strong>，恒流 2 A</td><td>提供瞬时电流</td><td>从 0 线性降到 −20 kV</td><td>电流可忽略（相对 2 A）</td><td>采样并稳流</td><td><code>i = C·dv/dt</code></td></tr><tr><td>③ 脉宽</td><td>100 ns 起</td><td><strong>关断</strong></td><td>隔离，不再供能</td><td>经 RD 指数回升到 0</td><td><strong>主角</strong>，决定 FWHM</td><td>监测过压</td><td>τ = RD·CL = 4.256 µs</td></tr><tr><td>④ 复位</td><td>~21 µs 后</td><td>关断</td><td>已补满待命</td><td>≈0 V</td><td>无电流</td><td>记录波形、故障锁存</td><td>5τ ≈ 21 µs</td></tr></tbody></table></div>
+<div class="note">注意 ② 里 RD 一直在，但 <code>2 A</code> 的充电电流远大于 <code>20 kV / 425.6 kΩ ≈ 47 mA</code> 的放电电流，所以前沿期间可以忽略 RD 的影响 —— 这也是"前沿与脉宽解耦"能成立的前提。若哪天 RD 小到与充电电流同量级，这个解耦就破了，公式要重推。</div>
+<hr>
+<h2 id="sec-06-h3">6.3 逐元件速查表</h2>
+<div class="tw"><table><thead><tr><th>位号</th><th>参数</th><th>一句话作用</th><th>参数由哪来</th><th>拿掉会怎样</th></tr></thead><tbody><tr><td>HV</td><td>−23 kV DC / ≥10 mA</td><td>能量来源</td><td>20 kV 峰值 + 3 kV 裕量</td><td>没有输出</td></tr><tr><td>R1</td><td>100 kΩ / 5 W</td><td>给 C1 慢充电限流</td><td>与 C1 定 100 µs 补电常数</td><td>电源被脉冲拉垮、补电冲击大</td></tr><tr><td>D1</td><td>≥30 kV / 100 mA 快恢复</td><td>脉冲时阻止 C1 向电源倒灌</td><td>反向耐压 &gt; 母线 23 kV</td><td>2 A 脉冲灌进电源，波形畸变、电源损坏</td></tr><tr><td>C1</td><td>1 nF / ≥25 kV</td><td>本地储能，提供 2 A 前沿</td><td>ΔV = 200 nC/1 nF = 200 V &lt; 1%</td><td>前沿电流只能由远端电源经长线提供，100 ns 不可能</td></tr><tr><td>堆栈 Q1…Q16</td><td>16×(1700 V / 14 A pulse)</td><td>恒流开关，造 100 ns 前沿</td><td>27.2 kV &gt; 23 kV</td><td>无法接通/关断 20 kV</td></tr><tr><td>CL</td><td>10 pF</td><td>负载（电光器件）</td><td>器件给定</td><td>没负载就没这个指标</td></tr><tr><td>RD</td><td>425.6 kΩ / ≥30 kV / 1%</td><td><strong>决定 3 µs FWHM</strong></td><td>第 04 章 <code>τ·ln2+tr/2</code></td><td>电荷放不掉，电压一直挂着 −20 kV，无脉宽概念</td></tr><tr><td>R2</td><td>10 mΩ / 1 W</td><td>采样 2 A 恒流</td><td>20 mV 压降不扰动波形</td><td>恒流环开环，前沿不受控</td></tr><tr><td>D2</td><td>22 kV TVS / 火花隙</td><td>输出过压钳位</td><td>略高于 20 kV 峰值</td><td>异常过压直接打穿负载/开关</td></tr><tr><td>均压网络</td><td>1 MΩ + 100 pF / 级</td><td>静/动态均压</td><td>见第 07 章</td><td>串联堆栈某级过压连锁击穿</td></tr><tr><td>栅极驱动</td><td>STGAP2SCM ×16</td><td>每级浮置驱动</td><td>见第 07 章</td><td>开关无法同步动作</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-06-h4">6.4 逐个展开讲（重点）</h2>
+<h3>C1 为什么必须是"本地"储能</h3>
+<p>前沿 100 ns 内要送出 2 A。如果这 2 A 要从几米外的 −23 kV 电源经电缆过来，电缆电感 <code>L</code> 会阻止电流突变：</p>
+<pre><code>Δi/Δt = 2 A / 100 ns = 2×10⁷ A/s
+哪怕只有 1 µH 引线电感，也需要 V = L·di/dt = 20 V 的额外压降</code></pre>
+<p>听起来 20 V 不大，但 100 ns 尺度上任何寄生振荡、反射都会把前沿打歪。<strong>把储能电容放在开关旁边</strong>，回路面积最小，才能做出干净的线性斜坡。这就是"本地储能"四个字的分量。</p>
+<p><code>1 nF</code> 的取值逻辑：每脉冲取走 200 nC → 压降 <code>ΔV = Q/C = 200 V</code>，相对 23 kV 只有 <strong>0.87%</strong>，所以 100 个脉冲波形几乎一致。若 C1 只有 100 pF，压降 2 kV（8.7%），峰值会一次比一次低，重复性报废。</p>
+<h3>R1 + D1：为什么充电要"慢"，放电要"快"</h3>
+<ul><li><strong>R1 慢充电</strong>：待机 10 ms 里慢慢把 C1 补满，<code>τ_charge = 100 kΩ × 1 nF = 100 µs</code>，到 10 ms 已经充了 100 个 τ，稳稳当当。稳态时 C1 电压等于母线，R1 两端压差≈0，<strong>所以 R1 稳态不耗电</strong>（别误以为 23 kV²/100 kΩ = 5.3 kW，那是把 R1 直接跨接电源才会有的错算）。</li><li><strong>D1 快隔离</strong>：脉冲一响，C1 瞬间要供 2 A。此时必须<strong>切断 C1 与电源/充电电阻的回路</strong>，否则电流会分流到那边，而且高压电源的输出电容会把波形拖垮。D1 就是这个"只许进、不许出"的单向门。它反向耐压必须 &gt; 23 kV，所以旧方案里的 UF1007(1 kV) 完全不能用。</li></ul>
+<h3>RD：一个电阻定了整个脉宽</h3>
+<p>它是全电路最"便宜"却最关键的元件：</p>
+<ul><li>值：<code>425.6 kΩ</code>（第 04 章），工程取 425 kΩ/1% 或 430 kΩ + 微调；</li><li>耐压：关断瞬间它两端就是 20 kV，必须选 <strong>≥30 kV 高压/脉冲专用电阻</strong>，不能拿一串普通 1206 凑（爬电、电压系数、局部放电都不行）；</li><li>功率：单脉冲能量 2 mJ 基本都耗在它身上，<code>P_avg = 2 mJ × 100 Hz = 0.2 W</code>，但<strong>瞬时</strong>是 20 kV × 47 mA ≈ 940 W 峰值，所以要看脉冲功率额定，不是看 0.2 W；</li><li>它还有第二个身份：<strong>检修时的放电通路</strong>。断电后靠它把 CL 上的高压泄掉（5τ ≈ 21 µs），但安全规程绝不能只依赖它，必须另用放电棒并验电。</li></ul>
+<h3>R2 为什么可以"几乎不影响波形"</h3>
+<p><code>10 mΩ × 2 A = 20 mV</code>，相对 20 kV 是百万分之一。它串在负载回路里做电流采样，给恒流环反馈，却不会把波形拉歪。选它时关注<strong>寄生电感</strong>（要用无感采样电阻/ shunt）和隔离放大器的带宽（&gt;10 MHz，否则 100 ns 的前沿根本来不及调节）。</p>
+<h3>D2 为什么是 22 kV 而不是 20 kV</h3>
+<p>要<strong>略高于</strong>正常峰值，正常时不导通、不影响波形；一旦均压失效、驱动不同步或母线过冲导致输出超过 −22 kV，它就钳位保护负载和开关。按负极性安装，且必须是能承受脉冲能量的 TVS 串或火花隙，不是普通稳压管。</p>
+<h3>母线为什么是 −23 kV，不是 −20 kV</h3>
+<p>多出来的 3 kV 是留给：</p>
+<ul><li>16 级堆栈导通时的压降（<code>I × R_ds(on) × 16</code>，虽小但要留）；</li><li>恒流环为维持 2 A 所需的调节余量；</li><li>线路压降、C1 的 200 V  droop；</li><li>器件离散与温漂。</li></ul>
+<p>若母线刚好 −20 kV，恒流环在接近峰值时会"顶到天花板"失去调节能力，前沿末端变圆、峰值到不了 20 kV。<strong>留 3 kV 是控制环路的必要裕量</strong>，不是随便加的。</p>
+<hr>
+<h2 id="sec-06-h5">6.5 恒流环是怎么把 2 A "稳住"的</h2>
+<p><code>i = C·dv/dt</code> 告诉我们：只要电流恒定，电压就是<strong>笔直的直线</strong>。恒流环的任务就是让那 100 ns 里电流保持在 2.0 A。</p>
+<pre><code>R2 采样(20 mV @2A)
+   → 隔离放大器(&gt;10 MHz，跨在高低压之间)
+   → 比较器 / FPGA 与 2 A 给定比较
+   → 误差信号调制 16 路栅极驱动
+   → 堆栈等效阻抗变化 → 电流回到 2 A
+   → 到达 −20 kV 或 100 ns 到时 → 立即关断</code></pre>
+<p>几个必须知道的点：</p>
+<ul><li><strong>带宽要够</strong>：100 ns 的前沿，环路/放大器带宽至少要 &gt;10 MHz，否则反馈来不及，前沿会变成弯的；</li><li><strong>终止条件</strong>：以"达到 −20 kV"或"100 ns 定时"先到者为准，并留故障锁存；</li><li><strong>STGAP2SCM 没有 DESAT</strong>：过流保护<strong>不能</strong>指望驱动芯片，必须靠上面这条 shunt + 外部比较器链路（第 07 章会再强调）；</li><li><strong>这是一条模拟闭环</strong>，第 09 章会把它列为待 SPICE 验证的首要对象 —— 目前原理设计成立，但环路稳定性、100 ns 关断速度还没经过仿真/实测迭代。</li></ul>
+<hr>
+<h2 id="sec-06-h6">6.6 波形 ↔ 元件 对照（验收时反查用）</h2>
+<div class="tw"><table><thead><tr><th>你在示波器上看到</th><th>首先怀疑</th></tr></thead><tbody><tr><td>前沿变弯 / 变慢</td><td>恒流环带宽不足、栅极驱动不同步、C1 储能不够、引线电感</td></tr><tr><td>峰值不到 −20 kV</td><td>母线电压、恒流终止过早、C1 压降过大、堆栈导通压降</td></tr><tr><td>FWHM 变长</td><td><strong>C_total 变大了</strong>（电缆/探头/寄生）、RD 偏大</td></tr><tr><td>FWHM 变短</td><td>C_total 偏小、RD 偏小、RD 电压系数</td></tr><tr><td>峰值有尖刺/振铃</td><td>动态均压不足、关断不同步、RCD 吸收缺失、布局回路太大</td></tr><tr><td>脉冲幅度逐次下降</td><td>补电不足（PRR 太高 / R1 太大 / 电源电流不够）</td></tr><tr><td>波形每次都不一样</td><td>16 路触发抖动、母线未复位、接地/共模干扰</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-06-h7">6.7 与 KiCad 工程文件的对照</h2>
+<div class="tw"><table><thead><tr><th>知识库讲的</th><th>图纸文件</th><th>位号</th></tr></thead><tbody><tr><td>母线、R1、D1、C1、堆栈、CL、RD、R2、D2</td><td><code>LDLS_Neg20kV_Main.kicad_sch</code></td><td>R1/D1/C1/RD/R2/D2/CL</td></tr><tr><td>单级 MOSFET、栅极驱动、均压网络</td><td><code>LDLS_Neg20kV_StackDetail.kicad_sch</code></td><td>Q1/U1/RG_ON/RG_OFF/R_BLEED/C_DYN</td></tr><tr><td>层次结构（Main Power + Stack Detail）</td><td><code>LDLS_Neg20kV.kicad_sch</code></td><td>—</td></tr><tr><td>计算、BOM、ERC 结果</td><td><code>LDLS_Neg20kV_设计说明.html</code></td><td>—</td></tr><tr><td>理想波形验证</td><td><code>LDLS_Neg20kV_waveform.csv/.svg/.png</code></td><td>—</td></tr></tbody></table></div>
+<div class="note">图纸是"当前实现"，知识库是"为什么"。若两者不一致，先按第 04 章复算，再决定改哪个。</div>
+<hr>
+<h2 id="sec-06-h8">6.8 五个"如果去掉会怎样"（自检）</h2>
+<ul><li class="chk"><span class="box"></span>去掉 <strong>RD</strong> → 电容充满后一直挂着 −20 kV，没有脉宽，且断电后危险；</li><li class="chk"><span class="box"></span>去掉 <strong>D1</strong> → 2 A 脉冲倒灌进高压电源，前沿塌陷、电源可能损坏；</li><li class="chk"><span class="box"></span>去掉 <strong>C1</strong> → 100 ns 前沿无法由远端电源经电缆提供；</li><li class="chk"><span class="box"></span>把 <strong>R1 直接跨在 23 kV 上</strong>（接错）→ 稳态 5.3 kW，立刻烧毁；正确接法是串在充电通路里；</li><li class="chk"><span class="box"></span>去掉 <strong>均压网络</strong> → 16 级中某一级先过压击穿，连锁炸一串。</li></ul>
+<hr>
+<h2 id="sec-06-h9">6.9 读完这一章你应该能……</h2>
+<ul><li>对着框图从左到右讲一遍能量流；</li><li>说清 C1、D1、RD、R2、母线裕量各自不可替代的理由；</li><li>解释"前沿与脉宽解耦"成立的前提，以及什么时候会破；</li><li>用 6.6 的表从异常波形反查到可疑元件；</li><li>知道恒流环的信号链，以及为什么过流保护不能靠 STGAP2SCM。</li></ul>
+<hr>
+<p><strong>上一站 ← <code>05_产生高压脉冲的六种办法.md</code> ｜ 下一站 → <code>07_高压开关与串联技术.md</code></strong></p><div class="chapnav"><a href="#sec-05">← 上一章：05 · 产生高压脉冲的六种办法（原理对比与选型）</a><a href="#sec-07">下一章：07 · 高压开关与 16 级串联技术（进阶，但从零讲） →</a></div></section>
+<section class="chap" id="sec-07"><h1 id="sec-07">07 · 高压开关与 16 级串联技术（进阶，但从零讲）</h1>
+<div class="note">这一章是全项目工程量最大、也最容易炸管的地方。<br>从"MOSFET 是个什么阀门"开始，一步步解释：为什么必须 16 只串联、串联会引出哪三个难题、每个难题用什么电路解决、以及当前设计里<strong>还没验证完</strong>的地方。</div>
+<hr>
+<h2 id="sec-07-h1">7.1 MOSFET 零基础：一个用电压控制的阀门</h2>
+<p>MOSFET 有三个引脚：</p>
+<div class="tw"><table><thead><tr><th>引脚</th><th>名字</th><th>类比</th></tr></thead><tbody><tr><td>D</td><td>漏极 Drain</td><td>进水口</td></tr><tr><td>S</td><td>源极 Source</td><td>出水口</td></tr><tr><td>G</td><td>栅极 Gate</td><td><strong>阀门把手</strong></td></tr></tbody></table></div>
+<p><strong>核心直觉</strong>：D 和 S 之间通不通，由 <strong>G 相对于 S 的电压 <code>V_GS</code></strong> 决定。</p>
+<pre><code>V_GS &lt; 阈值      → 关断（阀门关，D-S 之间电阻极大，但要能&quot;扛住&quot;高压）
+V_GS ≈ +15~18 V  → 导通（阀门开，D-S 之间变成很小的电阻 R_ds(on)）
+V_GS ≈ −5 V      → 可靠关断（负压把栅极电荷抽走，抗干扰）</code></pre>
+<p>栅极几乎不消耗直流电流（它是电容），但<strong>开通/关断的瞬间要给栅极电容充放电</strong>，所以需要"栅极驱动"提供安培级的瞬时电流。这就是 STGAP2SCM(4 A) 这类芯片的用途。</p>
+<p><strong>两个必须记住的额定值</strong>：</p>
+<div class="tw"><table><thead><tr><th>参数</th><th>含义</th><th>本项目</th></tr></thead><tbody><tr><td><code>V_DS(max)</code></td><td><strong>关断时</strong> D-S 能承受的最大电压</td><td>1700 V</td></tr><tr><td><code>I_D(pulse)</code></td><td>短时脉冲能流过的最大电流</td><td>14 A（我们只用 2 A，余量充足）</td></tr></tbody></table></div>
+<div class="note">注意：耐压是<strong>关断状态</strong>的指标。开关导通时不承受高压；关断时才被 23 kV 母线"压"着。所以串联堆栈的耐压问题，本质是<strong>关断瞬间的电压分配问题</strong>。</div>
+<hr>
+<h2 id="sec-07-h2">7.2 为什么用 SiC，不用普通硅 MOSFET</h2>
+<div class="tw"><table><thead><tr><th>特性</th><th>Si（硅）</th><th>SiC（碳化硅）</th><th>对我们的意义</th></tr></thead><tbody><tr><td>单管耐压</td><td>常见 ≤650~1200 V</td><td><strong>1700 V 及以上成熟</strong></td><td>级数从 20+ 降到 16</td></tr><tr><td>开关速度</td><td>较慢</td><td><strong>快，ns~数十 ns</strong></td><td>100 ns 前沿才可能</td></tr><tr><td>栅极电荷 Qg</td><td>较大</td><td>小（本器件 17 nC）</td><td>16 路驱动更容易同步</td></tr><tr><td>高温/高压下漏电</td><td>大</td><td>小</td><td>静态均压更容易</td></tr><tr><td>体二极管 / 反向恢复</td><td>差</td><td>好</td><td>尖峰与振铃更小</td></tr></tbody></table></div>
+<p>本项目选 <strong>ROHM SCT2750NYTB：1700 V / 14 A pulse / Qg 17 nC</strong>。</p>
+<hr>
+<h2 id="sec-07-h3">7.3 耐压与降额：1.44 kV 对 1.7 kV，其实很紧</h2>
+<p>串联 16 级后：</p>
+<pre><code>总关断耐压 = 16 × 1.7 kV = 27.2 kV   &gt;   母线 23 kV   ✅（约 18% 总裕量）
+每级稳态分压 = 23 kV / 16 = 1.4375 kV   &lt;   1.7 kV   ✅（每级约 18% 裕量）</code></pre>
+<p><strong>18% 的裕量在 20 kV 系统里并不宽裕</strong>。因为关断瞬间会有：</p>
+<ul><li>寄生电感引起的 <code>L·di/dt</code> 尖峰；</li><li>16 路驱动不同步造成的瞬时不均；</li><li>器件 Coss / 漏电离散造成的静态不均；</li><li>负载反射、电缆振铃。</li></ul>
+<p>任何一项都可能让某一级瞬间吃到 2 kV 以上 → 击穿 → 剩下 15 级分摊 23 kV → 连锁击穿。</p>
+<p><strong>通用降额公式</strong>（换指标时直接用）：</p>
+<pre><code>N ≥ V_bus / ( V_DS(max) × k )
+k = 降额系数，高压脉冲场合建议 0.8~0.85
+本项目：23000 / (1700 × 0.85) = 15.9 → 取 16</code></pre>
+<div class="note">若后续实测尖峰偏大，第一反应不是"换更贵的管"，而是<strong>加级数</strong>（比如 20 级）或<strong>改善吸收与同步</strong>。这两件事第 9 章会列进工作路线。</div>
+<hr>
+<h2 id="sec-07-h4">7.4 串联的三个难题（本章目录）</h2>
+<p>把 16 只管子首尾相接，理想情况下每级分到 1.44 kV。现实里三件事会破坏它：</p>
+<div class="tw"><table><thead><tr><th>#</th><th>难题</th><th>发生在</th><th>解决手段</th></tr></thead><tbody><tr><td>1</td><td><strong>静态均压</strong></td><td>关断稳态（~10 ms）</td><td>每级并联 <strong>1 MΩ / 2 kV</strong> 电阻</td></tr><tr><td>2</td><td><strong>动态均压</strong></td><td>开通/关断的 100 ns 瞬间</td><td>每级并联 <strong>100 pF / 2 kV</strong> 电容</td></tr><tr><td>3</td><td><strong>同步驱动</strong></td><td>触发时刻</td><td>16 路光纤，抖动 <strong>小于 5 ns</strong>，每级独立浮置驱动电源</td></tr></tbody></table></div>
+<p>下面逐个讲。</p>
+<hr>
+<h2 id="sec-07-h5">7.5 难题一：静态均压（1 MΩ 电阻）</h2>
+<h3>为什么会不均</h3>
+<p>16 只管子的<strong>漏电流、Coss、R_ds 不可能完全一样</strong>。关断时它们相当于 16 个"微小电阻"串联，电阻大的那级分到的电压就高。器件手册里的参数通常是"典型值"，离散可能到 ±20% 甚至更多。</p>
+<h3>解决办法：并联一个"远比漏电流强"的电阻</h3>
+<p>给每级并联一个 <code>R_BLEED = 1 MΩ</code>，让分压由<strong>这个人为加的电阻</strong>主导，而不是由器件离散主导：</p>
+<pre><code>经验法则：均压电阻电流 ≥ 5~10 × 器件最大漏电流</code></pre>
+<p>电阻值一致（1% 精度），分压就一致。</p>
+<h3>⚠️ 这里有一个必须算的功耗（当前设计的待优化点）</h3>
+<p>16 个 1 MΩ 串联 = 16 MΩ，长期跨在 23 kV 母线上：</p>
+<pre><code>I_bleed = 23 kV / 16 MΩ = 1.4375 mA
+每级电阻功耗 = I²·R = (1.4375 mA)² × 1 MΩ ≈ 2.07 W
+整串持续功耗 = 23 kV × 1.4375 mA ≈ 33 W</code></pre>
+<p><strong>这意味着</strong>：</p>
+<ul><li>每只均压电阻必须选 <strong>≥3 W、耐压 ≥2 kV</strong> 的高压电阻（不是普通 1206 贴片）；</li><li>母线电源要额外长期提供约 33 W，且这 33 W 变成持续发热，机箱热设计要算进去；</li><li>若不想付这个代价，可选<strong>更大阻值 + 有源均压</strong>（用反馈主动调每级栅极），但那需要额外的控制板 —— 这正是第 09 章"有源均压"待办的由来。</li></ul>
+<div class="note">这是原理设计阶段容易被忽略、到样机才发现"电阻发烫"的典型坑。请先把它记进评审问题清单。</div>
+<h3>另一个容易漏掉的点</h3>
+<p>均压网络（1 MΩ 并联 100 pF）<strong>本身也是电容链</strong>，16 级串联等效约 <code>100 pF / 16 = 6.25 pF</code>。如果它在电气上挂到了输出节点，就会<strong>叠加到 C_total 上</strong>，直接影响第 04 章的 FWHM ±5%。所以：</p>
+<div class="note">样机上必须把均压电容、MOSFET Coss、电缆、探头全部计入 C_total 实测，再回头标定 RD。这是两个章节的交汇点，也是验收最容易翻车的地方。</div>
+<hr>
+<h2 id="sec-07-h6">7.6 难题二：动态均压（100 pF 电容）</h2>
+<h3>为什么 1 MΩ 电阻在 100 ns 里"来不及"</h3>
+<p>电阻与并联电容的时间常数：</p>
+<pre><code>τ_bleed = 1 MΩ × 100 pF = 100 µs   ≫   100 ns</code></pre>
+<p>在开关动作的那 100 ns 里，电阻几乎"没反应"，分压完全由<strong>寄生/并联电容</strong>决定。谁的等效电容小，谁就瞬间分到更高的电压。</p>
+<h3>解决办法：给每级并联一个一致的电容</h3>
+<p><code>C_DYN = 100 pF / 2 kV</code>，容抗 <code>1/(jωC)</code> 主导瞬态分压。只要 16 个电容值一致（选 1%~2% 薄膜/高压瓷片），100 ns 内的电压就均分。</p>
+<div class="tw"><table><thead><tr><th>网络</th><th>时间尺度</th><th>谁分压</th></tr></thead><tbody><tr><td>1 MΩ 电阻</td><td>&gt;100 µs（稳态）</td><td>电阻值</td></tr><tr><td>100 pF 电容</td><td>&lt;1 µs（开关瞬态）</td><td>电容值</td></tr><tr><td>两者并联</td><td>全时段覆盖</td><td>快靠 C，慢靠 R</td></tr></tbody></table></div>
+<div class="note">一句话记：<strong>电阻管"长时间站着不动"，电容管"那一瞬间"。</strong></div>
+<hr>
+<h2 id="sec-07-h7">7.7 难题三：16 路同步驱动（抖动小于 5 ns）</h2>
+<h3>为什么是 5 ns</h3>
+<p>前沿总共 100 ns。若某一级比别人晚 5 ns 开通，它就要在那一小段时间里独自多扛一部分电压，偏差约 <code>5/100 = 5%</code>，还能接受；若差 20 ns，就是 20% 不均，叠加 18% 的原有裕量，基本必然过压。</p>
+<pre><code>抖动目标 &lt; 5 ns   ≈   tr 的 5%</code></pre>
+<h3>时序要求</h3>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 220" width="100%" style="max-width:860px"><rect width="860" height="220" fill="#0a1220"/><text x="20" y="24" fill="#7fe3ff" font-family="Microsoft YaHei,sans-serif" font-size="15">16 路栅极信号：理想完全对齐 vs 抖动导致某级过压</text><text x="20" y="56" fill="#9fb6cc" font-size="12">理想（抖动 &lt; 5 ns）</text><rect x="180" y="44" width="420" height="14" fill="#37f5a0" opacity="0.55"/><rect x="180" y="66" width="420" height="14" fill="#37f5a0" opacity="0.55"/><rect x="180" y="88" width="420" height="14" fill="#37f5a0" opacity="0.55"/><text x="610" y="56" fill="#37f5a0" font-size="11">各级同时导通，分压均匀</text><text x="20" y="130" fill="#ff4d6d" font-size="12">抖动过大</text><rect x="180" y="118" width="420" height="14" fill="#00e5ff" opacity="0.5"/><rect x="200" y="140" width="400" height="14" fill="#ffb547" opacity="0.6"/><rect x="225" y="162" width="375" height="14" fill="#ff4d6d" opacity="0.6"/><text x="610" y="152" fill="#ff4d6d" font-size="11">晚开通的级瞬间独自扛压</text><line x1="180" y1="36" x2="180" y2="185" stroke="#5c7791" stroke-dasharray="3 3"/><text x="176" y="200" fill="#7d92a8" font-size="11">t=0</text><line x1="200" y1="36" x2="200" y2="185" stroke="#ffb547" stroke-dasharray="3 3"/><line x1="225" y1="36" x2="225" y2="185" stroke="#ff4d6d" stroke-dasharray="3 3"/><text x="20" y="212" fill="#5c7791" font-size="11">实现方式：FPGA 同源分配 → 等长光纤 → 每级独立隔离电源与驱动，避免共地串扰</text></svg>
+<h3>实现要点</h3>
+<ul><li><strong>同源</strong>：16 路触发必须由同一 FPGA/时钟扇出，不能各自振荡；</li><li><strong>等长</strong>：光纤长度、驱动器传播延时要在样机上测量并配平；</li><li><strong>隔离</strong>：每级驱动<strong>浮置</strong>在自己那一级的电位上，级与级之间不能共地；</li><li><strong>抗干扰</strong>：20 kV / 100 ns 的 <code>dv/dt = 200 kV/µs</code> 会通过杂散电容耦合，光纤是唯一稳妥的信号隔离方式。</li></ul>
+<hr>
+<h2 id="sec-07-h8">7.8 浮置栅极驱动：为什么每级都要"自己一份电源"</h2>
+<p>16 级开关像一串阶梯，每级的<strong>源极电位都不同</strong>：</p>
+<pre><code>第 1 级源极 ≈ 0 V
+第 2 级源极 ≈ −1.44 kV
+第 3 级源极 ≈ −2.88 kV
+...
+第 16 级源极 ≈ −21.6 kV
+栅极驱动必须&quot;站在&quot;自己那一级的源极上，V_GS 才是 +15 V</code></pre>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 200" width="100%" style="max-width:860px"><rect width="860" height="200" fill="#0a1220"/><text x="20" y="24" fill="#7fe3ff" font-family="Microsoft YaHei,sans-serif" font-size="15">串联堆栈电位阶梯：每级驱动的参考地都不同</text><line x1="70" y1="160" x2="800" y2="160" stroke="#3a5570" stroke-width="2"/><polyline points="70,160 120,160 120,145 170,145 170,130 220,130 220,115 270,115 270,100 320,100 320,85 370,85 370,70 420,70 420,55 470,55" fill="none" stroke="#00e5ff" stroke-width="2.5"/><text x="60" y="178" fill="#9fb6cc" font-size="11">0 V</text><text x="150" y="140" fill="#7d92a8" font-size="11">−1.44 kV</text><text x="250" y="110" fill="#7d92a8" font-size="11">−4.3 kV</text><text x="350" y="80" fill="#7d92a8" font-size="11">−10 kV</text><text x="440" y="48" fill="#ffb547" font-size="11">−21.6 kV</text><circle cx="145" cy="145" r="5" fill="#ffb547"/><circle cx="245" cy="115" r="5" fill="#ffb547"/><circle cx="345" cy="85" r="5" fill="#ffb547"/><text x="520" y="90" fill="#ff4d6d" font-size="12">每级一个浮置 +15 V / −5 V 电源</text><text x="520" y="112" fill="#ff4d6d" font-size="12">每级一个 STGAP2SCM 驱动</text><text x="520" y="134" fill="#ff4d6d" font-size="12">信号靠光纤送进去，不能共地</text><text x="20" y="192" fill="#5c7791" font-size="11">若把 16 个驱动共地，等于把不同电位直接短路 —— 会瞬间炸毁并危及控制侧</text></svg>
+<p>所以每一级都需要：</p>
+<div class="tw"><table><thead><tr><th>每级一套</th><th>作用</th></tr></thead><tbody><tr><td>隔离电源 <code>+15 V / −5 V</code></td><td>给该级栅极驱动供电，参考点是本级源极</td></tr><tr><td><code>STGAP2SCM</code></td><td>4 A 栅极驱动，带米勒钳位</td></tr><tr><td><code>RG_ON = 10 Ω</code> / <code>RG_OFF = 2.2 Ω</code></td><td>分别调开通/关断速度（关断更快，减少不同步窗口）</td></tr><tr><td>光纤接收</td><td>把 FPGA 触发送进浮置侧</td></tr><tr><td><code>R_BLEED</code> / <code>C_DYN</code></td><td>均压</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-07-h9">7.9 STGAP2SCM：能做什么、不能做什么（务必记牢）</h2>
+<div class="tw"><table><thead><tr><th>项</th><th>实际情况</th><th>常见误解</th></tr></thead><tbody><tr><td>输出能力</td><td>4 A 峰值拉/灌，适合 17 nC 小 Qg 的 SiC</td><td>—</td></tr><tr><td>米勒钳位 CLAMP</td><td>有，关断时钳住栅极，防 <code>dv/dt</code> 通过米勒电容误开通</td><td>—</td></tr><tr><td><strong>隔离额定值</strong></td><td><strong>约 1700 V</strong>（不是 5 kV）</td><td>❌ 旧文件写成"5 kV 隔离"，已更正</td></tr><tr><td><strong>DESAT 退饱和保护</strong></td><td><strong>没有这个引脚</strong></td><td>❌ 不能指望它做过流保护</td></tr><tr><td>安全隔离</td><td><strong>不能</strong>作为控制侧与 20 kV 之间的安全屏障</td><td>整体安全隔离要靠<strong>光纤 + 每级隔离电源</strong>的链路，以及系统级绝缘设计</td></tr></tbody></table></div>
+<p><strong>关于 1700 V 隔离的正确理解</strong>：</p>
+<ul><li>相邻两级之间的稳态电位差约 <strong>1.44 kV</strong>，与 1700 V 相比只有约 18% 裕量，和 MOSFET 本身的裕量一样紧；</li><li>加上开关瞬态、共模跳变，必须按器件数据手册核对<strong>工作电压、加强绝缘、瞬态绝缘配合</strong>，不能只看"1700 V &gt; 1.44 kV"就放心；</li><li>第 1 级（靠近地）到第 16 级（靠近 −23 kV）之间累计 23 kV，<strong>任何单颗驱动芯片都不承担这个压差</strong>，靠的是分级隔离 + 光纤，把高压"切"成 16 段。</li></ul>
+<div class="note">这是"为什么是 16 级"的另一层含义：<strong>不只是为了开关耐压，也是为了让隔离驱动能一段一段地承受。</strong></div>
+<p><strong>过流保护怎么补</strong>：R2 shunt → <code>&gt;10 MHz</code> 隔离放大器 → 外部比较器 / FPGA → 关断全部 16 路。这条链路在第 06 章 6.5 节已画过。</p>
+<hr>
+<h2 id="sec-07-h10">7.10 关断尖峰、米勒效应与吸收网络</h2>
+<div class="tw"><table><thead><tr><th>现象</th><th>机理</th><th>对策</th></tr></thead><tbody><tr><td>关断尖峰</td><td>2 A 在寄生电感 L 上产生 <code>V = L·di/dt</code></td><td>缩小功率回路面积、加 RC/RCD 吸收、加级数留裕量</td></tr><tr><td>米勒误开通</td><td>关断时 <code>dv/dt</code> 经 <code>C_gd</code> 往栅极注入电流，把 <code>V_GS</code> 抬过阈值</td><td><code>−5 V</code> 负偏压 + STGAP2SCM 的 CLAMP 米勒钳位 + 小的 RG_OFF</td></tr><tr><td>振铃</td><td>L 与 Coss / 均压电容谐振</td><td>阻尼、布局、栅极电阻微调</td></tr><tr><td>某级先过压</td><td>同步抖动 / 电容离散</td><td>光纤配平、C_DYN 选 1~2% 一致性</td></tr></tbody></table></div>
+<div class="note">这些参数（RCD 具体值、RG 取值、吸收电容）目前是<strong>原理级估算</strong>，必须经过 SPICE + 样机实测迭代，不能照抄。第 09 章把它列为第二阶段工作。</div>
+<hr>
+<h2 id="sec-07-h11">7.11 失效模式速查</h2>
+<div class="tw"><table><thead><tr><th>失效</th><th>直接后果</th><th>连锁后果</th></tr></thead><tbody><tr><td>某一级驱动晚到 20 ns</td><td>该级瞬时过压</td><td>击穿 → 剩余 15 级分摊 23 kV → 连锁炸管</td></tr><tr><td>某只 R_BLEED 开路</td><td>该级静态分压升高</td><td>长期运行后击穿</td></tr><tr><td>某只 C_DYN 容量偏小</td><td>开关瞬态该级分压升高</td><td>累计损伤、偶发炸管</td></tr><tr><td>隔离电源失效</td><td>该级无法开通/关断</td><td>波形畸变、其余级过压</td></tr><tr><td>恒流环比较器太慢</td><td>前沿变弯、峰值不准</td><td>FWHM 测量失准</td></tr><tr><td>C_total 未标定</td><td>FWHM 超 ±5%</td><td>验收不通过（最"温和"但最常发生）</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-07-h12">7.12 当前设计里<strong>还没做完</strong>的四件事</h2>
+<p>诚实列出来，避免把原理设计当成可投产样机：</p>
+<ul><li><strong>有源均压与同步驱动控制板</strong>：目前详图只给了单级电路，16 路光纤分配、等长配平、故障锁存尚未做成完整板级设计；</li><li><strong>恒流环稳定性与 100 ns 关断速度</strong>：需要 SPICE（含 PCB 寄生参数）+ 实测迭代，RCD 参数待定；</li><li><strong>均压电阻功耗 / 有源均压取舍</strong>：1 MΩ 方案约 33 W 持续损耗，需在"加大阻值"与"有源均压"之间做工程决策；</li><li><strong>20 kV PCB / 绝缘 / 局部放电评审</strong>：爬电距离、分区隔离、灌封或油浸、放电间隙，都不能沿用普通功率板规则。</li></ul>
+<p>这四点在 <code>LDLS_Neg20kV_设计说明.html</code> 第 8 节也列为未完成事项。</p>
+<hr>
+<h2 id="sec-07-h13">7.13 读完这一章你应该能……</h2>
+<ul><li>用"阀门"类比说清 MOSFET 与 <code>V_GS</code>；</li><li>解释 16 级是怎么算出来的，以及 18% 裕量意味着什么；</li><li>分清静态均压（电阻、慢）与动态均压（电容、快），并说出各自时间尺度；</li><li>算清 1 MΩ 均压网络约 33 W 的持续损耗，知道这是个待决策点；</li><li>说清 STGAP2SCM 的 1700 V 隔离与"无 DESAT"，以及过流保护该靠谁；</li><li>理解"分级隔离 + 光纤"为什么能处理累计 23 kV。</li></ul>
+<hr>
+<p><strong>上一站 ← <code>06_我们的方案逐块拆解.md</code> ｜ 下一站 → <code>08_测量调试与安全.md</code></strong></p><div class="chapnav"><a href="#sec-06">← 上一章：06 · 我们的方案逐块拆解：每个元件为什么在那儿</a><a href="#sec-08">下一章：08 · 测量、调试与安全（上手前必读） →</a></div></section>
+<section class="chap" id="sec-08"><h1 id="sec-08">08 · 测量、调试与安全（上手前必读）</h1>
+<div class="note">这一章不讲究"设计得漂亮"，只讲究<strong>别把人伤了、别把管子炸了、别把数据测错了</strong>。<br>20 kV 是致命电压，且不会给你第二次机会。请把 8.7 / 8.8 / 8.9 三节打印出来贴在实验台上。</div>
+<hr>
+<h2 id="sec-08-h1">8.1 为什么普通万用表 / 普通探头都不行</h2>
+<div class="tw"><table><thead><tr><th>工具</th><th>能不能用</th><th>原因</th></tr></thead><tbody><tr><td>万用表测电压</td><td>❌</td><td>输入阻抗 ~10 MΩ，接上去等于给 10 pF 并联一个放电电阻（τ 变成 100 µs 量级），<strong>直接把波形改了</strong>；而且量程通常只到 1000 V</td></tr><tr><td>示波器普通 10× 探头直接点</td><td>❌</td><td>耐压几百 V，会打火、击穿、危及示波器和人身</td></tr><tr><td>普通无源探头 + "不接地"</td><td>❌</td><td>示波器地夹连保护地，任何"浮地测量"都危险</td></tr><tr><td><strong>1000:1 高压补偿分压器</strong></td><td>✅</td><td>专用，带宽够、耐压够、阻抗经过设计</td></tr><tr><td><strong>20 kV 专用高压探头</strong></td><td>✅</td><td>成品，带校准证书，按说明书使用</td></tr><tr><td>光纤隔离测量 / 隔离探头</td><td>✅</td><td>高共模场合更稳，成本高</td></tr></tbody></table></div>
+<div class="note">还有一个"隐形"问题：探头本身有电容（几 pF 到十几 pF）。对 <strong>10 pF</strong> 的负载来说，接一个 5 pF 探头就等于把负载变成 15 pF，FWHM 直接变长 50%。<strong>测量仪器是电路的一部分，必须计入 C_total</strong>（第 04 章 4.5 节）。</div>
+<hr>
+<h2 id="sec-08-h2">8.2 1000:1 补偿分压器是怎么工作的</h2>
+<pre><code>输出高压 ──[ R_hv , C_hv 并联 ]──┬── 到示波器(50 Ω 或 1 MΩ)
+                                 │
+                            [ R_lv , C_lv 并联 ]
+                                 │
+                                地</code></pre>
+<ul><li>直流/低频靠电阻分压：<code>V_out = V_in × R_lv/(R_hv+R_lv)</code> = 1/1000；</li><li>高频靠电容分压，要求 <strong><code>R_hv·C_hv = R_lv·C_lv</code>（补偿条件）</strong>，否则前沿会被扭曲；</li><li>所以叫"<strong>补偿</strong>分压器"，使用前要按说明书做方波校准（调补偿电容，使方波平顶不翘不塌）。</li></ul>
+<p>选型要点：</p>
+<div class="tw"><table><thead><tr><th>项</th><th>要求</th></tr></thead><tbody><tr><td>分压比</td><td>1000:1（20 kV → 20 V，示波器可直接看）</td></tr><tr><td>耐压</td><td>≥20 kV，留裕量选 30 kV 级</td></tr><tr><td>带宽</td><td>见 8.3</td></tr><tr><td>输入电容</td><td><strong>越小越好</strong>，且必须计入 C_total</td></tr><tr><td>校准</td><td>有校准证书/可溯源，定期复核</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-08-h3">8.3 带宽：100 ns 前沿到底需要多少</h2>
+<p>经典关系（对单极点系统）：</p>
+<pre><code>tr ≈ 0.35 / BW        →        BW ≈ 0.35 / tr</code></pre>
+<p>本项目 <code>tr = 100 ns</code> → 理论下限 <code>BW ≈ 3.5 MHz</code>。</p>
+<p><strong>但这是"刚好能看见"，不是"测得准"</strong>。工程上要留 3~5 倍余量：</p>
+<div class="tw"><table><thead><tr><th>用途</th><th>建议带宽</th></tr></thead><tbody><tr><td>理论下限</td><td>3.5 MHz</td></tr><tr><td>能比较准地看前沿</td><td>≥10 MHz</td></tr><tr><td>建议配置</td><td><strong>≥50 MHz</strong>（含探头与示波器整条链路）</td></tr><tr><td>想看清关断尖峰/振铃</td><td>100 MHz 以上更好</td></tr></tbody></table></div>
+<h3>测量链路的带宽会叠加</h3>
+<pre><code>1 / tr_meas²  ≈  1 / tr_signal² + 1 / tr_scope² + 1 / tr_probe²</code></pre>
+<p>意思是：<strong>示波器 100 MHz、探头只有 5 MHz，整条链路就是 5 MHz</strong>。别只看机身参数。举例：</p>
+<ul><li>真实 tr = 100 ns，探头 BW = 10 MHz（对应 tr_probe ≈ 35 ns），示波器 BW = 100 MHz（tr ≈ 3.5 ns）</li><li>实测 tr ≈ √(100² + 35² + 3.5²) ≈ 106 ns，误差 6%，可接受</li><li>若探头只有 3.5 MHz（tr_probe = 100 ns）→ 实测 ≈ 141 ns，<strong>误差 41%，验收直接误判</strong></li></ul>
+<div class="note">结论：验收报告里必须写清"探头型号 + 带宽 + 分压比 + 校准状态"，否则数字不可信。</div>
+<hr>
+<h2 id="sec-08-h4">8.4 接地、共模与干扰</h2>
+<p><code>dv/dt = 20 kV / 100 ns = 200 kV/µs</code>。这个数字的含义是：哪怕只有 <strong>0.1 pF</strong> 的杂散电容，也会向附近导体注入 <code>i = C·dv/dt = 20 mA</code> 的位移电流，足以让高阻逻辑节点误动作。</p>
+<div class="tw"><table><thead><tr><th>措施</th><th>做法</th></tr></thead><tbody><tr><td>单点接地</td><td>高压地与控制地<strong>只在一点</strong>连接，避免地环路</td></tr><tr><td>光隔离</td><td>16 路触发、反馈全部走光纤，不共地</td></tr><tr><td>屏蔽</td><td>高压区加屏蔽罩并单点接高压地；信号线远离、垂直交叉</td></tr><tr><td>小回路</td><td>功率回路面积最小（C1 紧贴堆栈），减小 L 与辐射</td></tr><tr><td>差分/隔离探头</td><td>测浮置节点时优先用隔离或差分方案</td></tr><tr><td>分开供电</td><td>逻辑电源、隔离电源、母线电源各自独立，不共用返回路径</td></tr><tr><td>触发同步</td><td>示波器用光触发或隔离触发，避免地线引入干扰</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-08-h5">8.5 需要测哪些量（验收清单的数据部分）</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>测什么</th><th>在哪测</th><th>合格判据</th></tr></thead><tbody><tr><td>1</td><td>峰值 Vpk</td><td>负载两端（经 1000:1 探头）</td><td>−20 kV（负极性正确）</td></tr><tr><td>2</td><td>前沿 tr</td><td>同上，展开时基</td><td>≤100 ns，0→100% 定义</td></tr><tr><td>3</td><td>FWHM</td><td>同上，−10 kV 半高线</td><td>2.85~3.15 µs</td></tr><tr><td>4</td><td>过冲/振铃</td><td>峰值附近</td><td>无明显超过 −20 kV 的尖刺</td></tr><tr><td>5</td><td>脉冲间一致性</td><td>叠加 100 次触发</td><td>幅度/脉宽漂移在允差内</td></tr><tr><td>6</td><td>PRR / 周期</td><td>长时基</td><td>100 Hz / 10 ms</td></tr><tr><td>7</td><td>母线电压与补电</td><td>母线（专用探头）</td><td>−23 kV，脉冲后能恢复</td></tr><tr><td>8</td><td>负载电流</td><td>R2 shunt + 隔离放大</td><td>前沿约 2 A 平坦</td></tr><tr><td>9</td><td>各级分压</td><td>每级（<strong>低压等比样机</strong>上做）</td><td>偏差在均压设计范围内</td></tr><tr><td>10</td><td>16 路驱动时序</td><td>光纤接收端（低压侧）</td><td>相互抖动小于 5 ns</td></tr><tr><td>11</td><td>温度/功耗</td><td>均压电阻、RD、开关</td><td>无异常发热（尤其 33 W 均压损耗）</td></tr><tr><td>12</td><td>残余电压</td><td>断电后负载两端</td><td>经放电棒确认归零并挂接地棒</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-08-h6">8.6 调试顺序：绝不跳步</h2>
+<pre><code>① 纸上复算（第 04 章）      → 数字对不上，后面全白做
+② SPICE 仿真               → 验证波形、恒流环、尖峰趋势
+③ 低压等比样机             → 验证全部时序/驱动/同步，电压只有 200 V
+④ 单级驱动板               → 验证浮置电源、米勒钳位、栅极波形
+⑤ 4 级 → 8 级 → 16 级堆栈 → 逐步验证均压与同步
+⑥ 高压分档上电             → 2 kV → 5 kV → 10 kV → 15 kV → 20 kV → 23 kV
+⑦ 带真实负载联调           → 实测 C_total，标定 RD
+⑧ 100 Hz 长时间拷机        → 一致性、温升、故障锁存</code></pre>
+<p><strong>核心原则</strong>：</p>
+<ul><li><strong>能在低压等比样机上验证的，绝不在高压上第一次试。</strong> 等比法见第 09 章 9.4，它能在 200 V 下把 tr、FWHM、Q、I 全部复现；</li><li><strong>每升一档电压，先断电、放电、验电，再改接线</strong>；</li><li><strong>一次只改一个变量</strong>，否则出问题不知道是谁的锅；</li><li>每次上电前，把 8.7 清单念一遍。</li></ul>
+<hr>
+<h2 id="sec-08-h7">8.7 上电前检查清单（逐项打勾）</h2>
+<h3>电气</h3>
+<ul><li class="chk"><span class="box"></span>所有元件耐压、极性（尤其 D1、D2、TVS、电解/高压电容）复核完毕</li><li class="chk"><span class="box"></span>母线极性确认为 <strong>负</strong>，电源设置 −23 kV 以下起步</li><li class="chk"><span class="box"></span>16 路光纤连接、等长、无松动；触发源同源</li><li class="chk"><span class="box"></span>每级隔离电源 <code>+15 V / −5 V</code> 独立，无共地短接</li><li class="chk"><span class="box"></span>R2 shunt、隔离放大器、比较器链路已连通并自检</li><li class="chk"><span class="box"></span>均压电阻/电容全部焊装，阻值容值抽测一致</li><li class="chk"><span class="box"></span>RD 已装并测得阻值（含微调），记录实测值</li><li class="chk"><span class="box"></span>C_total 已用 LCR 表实测并记录（含探头、电缆）</li><li class="chk"><span class="box"></span>示波器/探头带宽、分压比、补偿、校准状态确认</li></ul>
+<h3>机械与绝缘</h3>
+<ul><li class="chk"><span class="box"></span>20 kV 爬电距离 / 电气间隙按标准评审通过（见 8.8）</li><li class="chk"><span class="box"></span>高压区屏蔽罩、绝缘隔板、警示标识到位</li><li class="chk"><span class="box"></span>所有高压连接点无毛刺、无尖角（尖角会起晕/局部放电）</li><li class="chk"><span class="box"></span>线缆为额定 ≥30 kV 高压线，走向固定不晃动</li><li class="chk"><span class="box"></span>机箱门联锁、急停、放电棒、接地棒就位</li></ul>
+<h3>人员与流程</h3>
+<ul><li class="chk"><span class="box"></span><strong>双人操作</strong>，一人操作一人监护</li><li class="chk"><span class="box"></span>明确口令："充电 / 放电 / 验电 / 挂接地"</li><li class="chk"><span class="box"></span>无关人员清场，摘除手表、戒指等金属物</li><li class="chk"><span class="box"></span>急救预案、绝缘手套/护目镜、消防器材可用</li><li class="chk"><span class="box"></span>记录表准备好（电压档位、波形、异常）</li></ul>
+<hr>
+<h2 id="sec-08-h8">8.8 安全：20 kV 意味着什么</h2>
+<h3>危险不只来自"能量"</h3>
+<div class="tw"><table><thead><tr><th>危险源</th><th>量级</th><th>后果</th></tr></thead><tbody><tr><td>负载 CL</td><td>2 mJ @ 20 kV</td><td>能量小，但 20 kV 能<strong>击穿空气产生电弧</strong>，不需直接接触</td></tr><tr><td>母线电容 C1</td><td><strong>≈265 mJ @ 23 kV</strong></td><td>足以造成严重伤害</td></tr><tr><td>−23 kV 电源</td><td>持续供电</td><td>最危险：放电后还会<strong>自动充回来</strong></td></tr><tr><td>电弧</td><td>20 kV 可拉弧数毫米~厘米</td><td>灼伤、引燃、产生臭氧/氮氧化物</td></tr><tr><td>惊吓反应</td><td>—</td><td>二次事故（摔倒、碰到别的高压点）常常更致命</td></tr></tbody></table></div>
+<h3>爬电距离与电气间隙（仅作量级参考，<strong>必须按适用标准正式评审</strong>）</h3>
+<div class="tw"><table><thead><tr><th>概念</th><th>含义</th><th>20 kV 量级参考</th></tr></thead><tbody><tr><td>电气间隙 Clearance</td><td>空气中两导体最短直线距离</td><td>常按几十 mm 起算，污染/海拔要加大</td></tr><tr><td>爬电距离 Creepage</td><td>沿绝缘表面的最短路径</td><td>通常比间隙更大，按材料 CTI 与污染等级定</td></tr><tr><td>局部放电 PD</td><td>绝缘内部/表面微小放电</td><td>长期会蚀穿绝缘，20 kV 系统必须做 PD 评审</td></tr></tbody></table></div>
+<div class="note"><strong>这些数字不能靠"网上抄一个"</strong>。要按 IEC 60664 / 相应高压设备标准、污染等级、海拔、材料组别由有资质的人评审；必要时采用灌封、油浸、增大间距、圆角化电极。本知识库不给具体数值，避免被误用。</div>
+<h3>五条铁律</h3>
+<ul><li><strong>断电 ≠ 没电</strong>：电容会保持高压，且高压电源可能自动补电；</li><li><strong>放电 ≠ 归零</strong>：必须用放电棒放电后<strong>验电</strong>，再挂接地棒并保持；</li><li><strong>一人不操作高压</strong>：双人制，一人监护、一人操作，口令复述；</li><li><strong>不带电改线</strong>：任何接线变更都在断电、放电、验电、挂接地之后进行；</li><li><strong>联锁优先于自觉</strong>：门联锁、急停、过流/过压锁存必须硬件实现，不能只靠软件或"我记得关了"。</li></ul>
+<hr>
+<h2 id="sec-08-h9">8.9 上电 / 断电 SOP（照着念）</h2>
+<h3>上电</h3>
+<pre><code>1. 确认人员、清场、联锁就绪、记录表就绪
+2. 确认高压电源输出调至最低（或 0）
+3. 合控制电（低压侧），检查 16 路驱动时序与隔离电源正常
+4. 确认放电棒已取下、接地棒已移除、机箱门关闭
+5. 缓慢升高母线电压到目标档位（首次建议 2 kV）
+6. 单次触发，测量波形，记录
+7. 逐档升压，每档重复 5→6</code></pre>
+<h3>断电（顺序不能反）</h3>
+<pre><code>1. 停止触发，关闭高压电源输出
+2. 等待 ≥5τ（本项目约 21 µs，实际按规程等更久，如 ≥1 min）
+3. 用放电棒经限流电阻对母线/负载放电，听到/确认无残余
+4. 用高压验电器验电，确认 0 V
+5. 挂接地棒并保持（不要&quot;放完就拿走&quot;）
+6. 才允许改接线 / 触摸 / 开箱</code></pre>
+<div class="note">第 3 步的放电棒必须经<strong>限流电阻</strong>放电，直接短路放电会产生电弧和极大的 di/dt，损坏电容与接头。</div>
+<hr>
+<h2 id="sec-08-h10">8.10 故障排查速查</h2>
+<div class="tw"><table><thead><tr><th>现象</th><th>优先怀疑</th><th>先做什么</th></tr></thead><tbody><tr><td>上电即跳闸/打火</td><td>极性装反、爬电不足、异物、尖角起晕</td><td><strong>立即断电</strong>，按 SOP 放电，检查绝缘与极性</td></tr><tr><td>无输出</td><td>触发未到、隔离电源失效、母线未升</td><td>低压侧先查时序，别急着升高压</td></tr><tr><td>峰值不足</td><td>母线低、恒流终止过早、C1 掉落、压降大</td><td>测母线与 C1 波形</td></tr><tr><td>前沿变弯/变慢</td><td>环路带宽、驱动不同步、C1 不足、引线电感</td><td>看栅极波形与 shunt 波形</td></tr><tr><td>FWHM 偏长</td><td><strong>C_total 偏大</strong>、RD 偏大</td><td>实测 C_total，标定 RD</td></tr><tr><td>峰值尖刺/振铃</td><td>动态均压、关断不同步、RCD 缺失</td><td>降档电压，检查 C_DYN 与光纤配平</td></tr><tr><td>幅度逐次下降</td><td>补电不足</td><td>查 R1、PRR、电源电流能力</td></tr><tr><td>某级发热/炸管</td><td>均压失效、驱动晚到</td><td>停手，回低压等比样机复现</td></tr><tr><td>波形每测一次都不同</td><td>探头/接地/共模干扰</td><td>固定测量链路，检查单点接地与补偿</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-08-h11">8.11 读完这一章你应该能……</h2>
+<ul><li>说清为什么万用表与普通探头不能用，以及探头电容为什么会影响 FWHM；</li><li>用 <code>tr ≈ 0.35/BW</code> 估带宽，并知道链路带宽会叠加；</li><li>按 8.6 的 8 步顺序安排调试，不跳步；</li><li>背出 8.7 / 8.9 的上电断电流程与五条铁律；</li><li>用 8.10 从异常波形反查原因。</li></ul>
+<hr>
+<p><strong>上一站 ← <code>07_高压开关与串联技术.md</code> ｜ 下一站 → <code>09_从零上手的工作路线.md</code></strong></p><div class="chapnav"><a href="#sec-07">← 上一章：07 · 高压开关与 16 级串联技术（进阶，但从零讲）</a><a href="#sec-09">下一章：09 · 从零上手的工作路线：今天该干什么 →</a></div></section>
+<section class="chap" id="sec-09"><h1 id="sec-09">09 · 从零上手的工作路线：今天该干什么</h1>
+<div class="note">前面 8 章讲"是什么、为什么"，这一章讲<strong>"我明天去实验室，第一步做什么"</strong>。<br>每个阶段都有：输入 → 做什么 → 产出 → <strong>验收标准</strong> → 常见坑。照着走，不用每次重新想。</div>
+<hr>
+<h2 id="sec-09-h1">9.1 总路线图</h2>
+<div class="tw"><table><thead><tr><th>阶段</th><th>名称</th><th>主要工作</th><th>产出</th><th>验收标准</th></tr></thead><tbody><tr><td>0</td><td>纸面复算</td><td>把第 04 章所有数字自己算一遍</td><td>一页计算书</td><td>能不看答案推出 425.6 kΩ</td></tr><tr><td>1</td><td>仿真验证</td><td>LTspice 搭理想 + 寄生模型</td><td>波形图、参数扫描表</td><td>FWHM 3.00 µs，前沿线性</td></tr><tr><td>2</td><td>低压等比样机</td><td>200 V 下复现全部时序</td><td>可跑的低压板</td><td>tr/FWHM/I 与仿真一致</td></tr><tr><td>3</td><td>驱动与堆栈</td><td>单级 → 4 → 8 → 16 级</td><td>驱动板 + 堆栈</td><td>抖动小于 5 ns、分压均匀</td></tr><tr><td>4</td><td>高压分档联调</td><td>2→5→10→15→20→23 kV</td><td>实测波形</td><td>全指标达标，标定 RD</td></tr><tr><td>5</td><td>长期拷机</td><td>100 Hz 连续运行</td><td>拷机报告</td><td>一致性、温升、保护动作正常</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-09-h2">9.2 阶段 0：纸面复算（今天就能做，1~2 小时）</h2>
+<p><strong>做什么</strong>：拿一张 A4 纸，只写 4 个输入，推出第 04 章的全部 10 个数字。</p>
+<p><strong>为什么排第一</strong>：这个项目 90% 的返工来自数量级与极性错误，不是焊接。先把地基砸实。</p>
+<p><strong>产出</strong>：一页手写/电子计算书，包含</p>
+<pre><code>Q = 200 nC      E = 2 mJ      I = 2.0 A
+τ = 4.256 µs    RD = 425.6 kΩ    FWHM 公式 = τ·ln2 + tr/2
+T = 10 ms       D = 0.03%      Pavg = 0.2 W      Pinst ≈ 20 kW
+N = 16 级       每级 1.44 kV    总耐压 27.2 kV</code></pre>
+<p><strong>验收</strong>：合上知识库也能复算；并把"10 A 为什么错、1 A 量级为什么成立"用两句话写给同事看，对方能听懂。</p>
+<p><strong>坑</strong>：忘记 <code>ln2</code>、忘记 <code>tr/2</code>、把 pF 写成 nF、把负高压写成正的。</p>
+<hr>
+<h2 id="sec-09-h3">9.3 阶段 1：SPICE 仿真</h2>
+<p><strong>做什么</strong>：用 LTspice（或同类）搭三层递进模型。</p>
+<div class="tw"><table><thead><tr><th>层</th><th>加什么</th><th>看什么</th></tr></thead><tbody><tr><td>L1 理想模型</td><td>恒流源 I=2 A 给 C=10 pF 充 100 ns，然后切到 R=425.6 kΩ 放电</td><td>FWHM 是否 3.00 µs；与 <code>gen_waveform.py</code> 对照</td></tr><tr><td>L2 加入母线</td><td>C1=1 nF、R1=100 kΩ、D1、开关堆栈用受控开关</td><td>C1 压降 200 V、补电 100 µs、峰值是否到位</td></tr><tr><td>L3 加入寄生</td><td>引线电感、Coss、均压电容链、探头电容、驱动延时偏差</td><td>尖峰/振铃、不同步时某级过压多少</td></tr></tbody></table></div>
+<p><strong>参数扫描必做</strong>：</p>
+<ul><li><code>C_total</code> 从 8 pF 扫到 15 pF，看 FWHM 变化（验证 4.5 节误差预算）；</li><li>某一级驱动延时偏 0 / 5 / 20 ns，看该级 <code>V_DS</code> 峰值；</li><li>RD 取 425 kΩ / 430 kΩ，看是否仍在 ±5% 内。</li></ul>
+<p><strong>产出</strong>：仿真工程 + 一份参数扫描表。</p>
+<p><strong>验收</strong>：L1 的 FWHM = 3.00 µs；L3 能定量说明"抖动 20 ns 时某级过压多少"，为第 07 章的 5 ns 指标提供依据。</p>
+<p><strong>坑</strong>：理想开关模型看不出尖峰，别用 L1 的结果下"没有过冲"的结论；恒流环的稳定性必须用含寄生的模型看。</p>
+<hr>
+<h2 id="sec-09-h4">9.4 阶段 2：低压等比样机（<strong>最推荐的一步</strong>）</h2>
+<h3>等比缩放规则（很实用，记下来）</h3>
+<p>把电压降 100 倍、电容升 100 倍、电阻降 100 倍：</p>
+<div class="tw"><table><thead><tr><th>量</th><th>高压版</th><th>低压等比版</th><th>变化</th></tr></thead><tbody><tr><td>Vpk</td><td>−20 kV</td><td><strong>−200 V</strong></td><td>÷100</td></tr><tr><td>CL</td><td>10 pF</td><td><strong>1 nF</strong></td><td>×100</td></tr><tr><td>RD</td><td>425.6 kΩ</td><td><strong>4.256 kΩ</strong></td><td>÷100</td></tr><tr><td>C1</td><td>1 nF</td><td>100 nF</td><td>×100</td></tr><tr><td>R1</td><td>100 kΩ</td><td>1 kΩ</td><td>÷100</td></tr><tr><td><strong>Q</strong></td><td>200 nC</td><td><strong>200 nC</strong></td><td><strong>不变</strong></td></tr><tr><td><strong>I</strong></td><td>2.0 A</td><td><strong>2.0 A</strong></td><td><strong>不变</strong></td></tr><tr><td><strong>tr</strong></td><td>100 ns</td><td><strong>100 ns</strong></td><td><strong>不变</strong></td></tr><tr><td><strong>τ / FWHM</strong></td><td>4.256 µs / 3 µs</td><td><strong>完全相同</strong></td><td><strong>不变</strong></td></tr><tr><td>E</td><td>2 mJ</td><td><strong>20 µJ</strong></td><td>÷100</td></tr></tbody></table></div>
+<p><strong>妙处</strong>：所有<strong>时间尺度和电流</strong>完全保留，只有电压和能量降到安全范围。也就是说：</p>
+<div class="note">你可以在 <strong>200 V</strong> 下，用普通示波器、普通探头，把 100 ns 前沿、3 µs FWHM、恒流环、16 路驱动同步、均压效果<strong>全部验证一遍</strong>，而不用碰 20 kV。</div>
+<ul><li>开关可以用低压 MOSFET，甚至先不做 16 级（用 1 只先验证波形整形）；</li><li>驱动同步、光纤延时、栅极波形、R2 采样环都能正常测；</li><li>探头电容相对 1 nF 可以忽略，测量不再"改电路"。</li></ul>
+<p><strong>验收</strong>：低压样机实测 tr、FWHM、I 与 L1/L2 仿真一致；恒流环稳定不振荡；关断无持续性振铃。</p>
+<p><strong>坑</strong>：低压下 <code>dv/dt</code> 只有高压的 1/100，所以<strong>共模干扰和米勒效应测不出来</strong>，不能据此认为高压也没问题；这两项仍要在高压分档时专门观察。</p>
+<hr>
+<h2 id="sec-09-h5">9.5 阶段 3：驱动板与串联堆栈</h2>
+<p><strong>顺序</strong>：单级 → 4 级 → 8 级 → 16 级，每步都回到低压等比样机上验。</p>
+<div class="tw"><table><thead><tr><th>子步</th><th>做什么</th><th>验收</th></tr></thead><tbody><tr><td>3.1 单级驱动板</td><td>焊 <code>LDLS_Neg20kV_StackDetail</code>；验证 +15/−5 V 浮置电源、STGAP2SCM、RG_ON/OFF、米勒钳位</td><td>栅极波形干净，关断无二次开通</td></tr><tr><td>3.2 两级同步</td><td>两路光纤，测相对延时</td><td>抖动小于 5 ns</td></tr><tr><td>3.3 4 级堆栈</td><td>加 R_BLEED / C_DYN，测每级分压</td><td>静态分压偏差在均压设计范围内</td></tr><tr><td>3.4 8 → 16 级</td><td>逐级补齐，光纤等长配平</td><td>全 16 路抖动小于 5 ns；关断尖峰在裕量内</td></tr><tr><td>3.5 保护链</td><td>R2 shunt + 隔离放大 + 比较器 + FPGA 故障锁存</td><td>人为过流时能在规定时间内全部关断</td></tr></tbody></table></div>
+<p><strong>必须做的两个决策</strong>（第 07 章 7.5 / 7.12 提出）：</p>
+<ul><li><strong>均压电阻功耗</strong>：1 MΩ 方案整串约 33 W 持续损耗、每只电阻约 2 W。样机上实测温升，决定是否改用更大阻值 + 有源均压；</li><li><strong>C_total 复核</strong>：把 C_DYN 链、Coss、线缆、探头全部计入，确认它是否污染了 FWHM。</li></ul>
+<p><strong>验收</strong>：16 级同时开关、无某级异常发热、无连锁失效；驱动时序报告归档。</p>
+<hr>
+<h2 id="sec-09-h6">9.6 阶段 4：高压分档联调</h2>
+<p>按 8.6 的顺序，<strong>每一档电压只做一次变更</strong>：</p>
+<pre><code>2 kV → 5 kV → 10 kV → 15 kV → 20 kV → 23 kV（母线额定）</code></pre>
+<p>每档记录：峰值、tr、FWHM、过冲、母线补电恢复、均压电阻温升。</p>
+<p><strong>到 20 kV 之后的两件关键事</strong>：</p>
+<ul><li><strong>实测 C_total</strong>：用 LCR 表/网络分析在<strong>实际接线状态</strong>下测，含探头与电缆；</li><li><strong>标定 RD</strong>：按实测 C_total 微调 RD，把 FWHM 调到 3.00 µs（这就是 4.5 节说的"电阻精度不是主要矛盾，电容才是"的落地动作）。</li></ul>
+<p><strong>验收</strong>：完整满足指标表（−20 kV / ≤100 ns / 3 µs ±5% / 100 Hz）；叠加 100 次触发波形重合。</p>
+<hr>
+<h2 id="sec-09-h7">9.7 阶段 5：长期拷机与交付</h2>
+<ul><li>100 Hz 连续运行（先 10 min → 1 h → 更长），记录幅度/脉宽漂移；</li><li>温升：均压电阻、RD、开关、母线电源；</li><li>故障注入：模拟过流、门联锁断开、急停，验证硬件锁存；</li><li>输出交付包：KiCad 工程、BOM、计算书、仿真工程、波形截图、验收报告、安全规程。</li></ul>
+<hr>
+<h2 id="sec-09-h8">9.8 采购 vs 自制清单</h2>
+<h3>建议采购（成熟件，别自己造）</h3>
+<div class="tw"><table><thead><tr><th>件</th><th>规格要点</th></tr></thead><tbody><tr><td>高压 DC 电源</td><td>−23 kV / ≥10 mA，带联锁、缓升、遥测</td></tr><tr><td>高压探头 / 分压器</td><td>1000:1、≥30 kV、带宽 ≥50 MHz、低输入电容、可校准</td></tr><tr><td>C1 储能电容</td><td>1 nF / ≥25 kV 脉冲/高压专用</td></tr><tr><td>RD 放电电阻</td><td>425 kΩ 附近 / ≥30 kV / 1% / 脉冲功率额定 / 低温漂</td></tr><tr><td>R_BLEED / C_DYN</td><td>≥2 kV 高压电阻（≥3 W）、1~2% 一致性高压电容</td></tr><tr><td>D1 高压二极管</td><td>≥30 kV / 快恢复</td></tr><tr><td>D2 保护</td><td>22 kV TVS 串 / 火花间隙</td></tr><tr><td>高压线缆与接头</td><td>≥30 kV 额定</td></tr><tr><td>隔离电源模块</td><td>每级 +15/−5 V，隔离等级按 07 章核对</td></tr><tr><td>光纤收发与等长光纤</td><td>16 路</td></tr><tr><td>放电棒、验电器、接地棒</td><td>20 kV 级，带限流电阻</td></tr></tbody></table></div>
+<h3>建议自研（核心能力）</h3>
+<div class="tw"><table><thead><tr><th>件</th><th>说明</th></tr></thead><tbody><tr><td>16 级串联开关堆栈</td><td>本项目核心，含均压网络</td></tr><tr><td>单级浮置栅极驱动板</td><td>复用 16 份，图纸已给</td></tr><tr><td>光纤触发分配 + FPGA 控制板</td><td>同源、等长、故障锁存</td></tr><tr><td>恒流环（shunt + 隔离放大 + 比较器）</td><td>带宽 &gt;10 MHz</td></tr><tr><td>20 kV PCB / 绝缘结构</td><td>必须专门评审，见 08 章</td></tr><tr><td>高压联锁与安全逻辑</td><td>硬件优先</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-09-h9">9.9 常见坑清单（贴在实验室）</h2>
+<ul><li>拿错指标：还在用"10 A / 正极性 Marx / 5 kV 隔离" → 先看 <code>00_INDEX.md</code> 0.1；</li><li>忘记负号：电源、二极管、TVS、探头极性全反；</li><li>pF 写成 nF，ns 写成 µs；</li><li>把 FWHM 当成"脉冲总长度"，忘了尾巴到 5τ ≈ 21 µs；</li><li>用普通万用表/普通探头去测，结果既危险又改了波形；</li><li>探头电容没计入 C_total，FWHM 莫名其妙变长；</li><li>触发脉宽设成 3 µs（应该只管 100 ns 的充电窗）；</li><li>16 路驱动共地 → 直接短路炸毁；</li><li>1 MΩ 均压电阻用普通 1206 贴片 → 2 W 功耗发烫；</li><li>断电后不放电、不验电、不挂接地就改线；</li><li>一次改三个变量，出问题无法定位；</li><li>相信"平均功率 0.2 W 所以元件随便选"，忽略 20 kW 瞬时与 200 kV/µs；</li><li>把 STGAP2SCM 当成 5 kV 安全隔离 / 指望它做 DESAT 保护；</li><li>拿原理设计直接投产，跳过低压等比样机与分档升压。</li></ul>
+<hr>
+<h2 id="sec-09-h10">9.10 今天就可以开始的三件事</h2>
+<ul><li><strong>打印</strong> <code>00_INDEX.md</code> 的 0.1 指标表，贴在工位，把旧指标划掉；</li><li><strong>手算</strong>第 04 章的 10 个数字，写成一页计算书；</li><li><strong>跑一遍</strong> <code>gen_waveform.py</code>，把 <code>C</code> 改成 12 pF 看 FWHM 变成多少 —— 这个 5 分钟实验会让你立刻理解为什么"电容标定"比"电阻精度"重要。</li></ul>
+<p>然后按 9.1 的表，从阶段 1 开始排期。</p>
+<hr>
+<h2 id="sec-09-h11">9.11 读完这一章你应该能……</h2>
+<ul><li>说出 5 个阶段每阶段的产出与验收标准；</li><li>复述<strong>低压等比缩放规则</strong>（V÷100、C×100、R÷100 → 时序全不变），并知道它测不出什么；</li><li>列出采购件与自研件；</li><li>指出至少 5 个常见坑；</li><li>明确知道"今天第一步做什么"。</li></ul>
+<hr>
+<p><strong>上一站 ← <code>08_测量调试与安全.md</code> ｜ 下一站 → <code>10_速查与FAQ.md</code></strong></p><div class="chapnav"><a href="#sec-08">← 上一章：08 · 测量、调试与安全（上手前必读）</a><a href="#sec-10">下一章：10 · 速查与 FAQ（随时翻） →</a></div></section>
+<section class="chap" id="sec-10"><h1 id="sec-10">10 · 速查与 FAQ（随时翻）</h1>
+<div class="note">这一章不按顺序读，用到时来查。术语、公式、数字、常见误区、工程文件对照都收在这里。</div>
+<hr>
+<h2 id="sec-10-h1">10.1 术语表（中英对照）</h2>
+<div class="tw"><table><thead><tr><th>中文</th><th>英文 / 缩写</th><th>一句话解释</th></tr></thead><tbody><tr><td>峰值电压</td><td>Peak Voltage, Vpk</td><td>脉冲相对基线的最大偏离，本项目 −20 kV</td></tr><tr><td>基线</td><td>Baseline</td><td>脉冲前的稳态电平，本项目 0 V</td></tr><tr><td>负高压</td><td>Negative High Voltage</td><td>输出相对地为负电位</td></tr><tr><td>上升沿 / 前沿</td><td>Rise Time, tr</td><td>0→100%（本项目定义）所用时间，100 ns</td></tr><tr><td>下降沿</td><td>Fall Time, tf</td><td>峰值回到基线的时间；本项目是 RC 指数尾巴</td></tr><tr><td>半高宽</td><td>FWHM</td><td>峰值一半高度处两交点间的时间，3 µs</td></tr><tr><td>时间常数</td><td>Time Constant, τ</td><td><code>τ = R·C</code>，指数衰减的"尺子"，4.256 µs</td></tr><tr><td>半衰点</td><td>Half-life</td><td><code>t½ = τ·ln2 ≈ 0.693τ</code></td></tr><tr><td>重复频率</td><td>PRR / Repetition Rate</td><td>每秒脉冲数，100 Hz</td></tr><tr><td>周期</td><td>Period, T</td><td><code>T = 1/PRR = 10 ms</code></td></tr><tr><td>占空比</td><td>Duty Cycle, D</td><td><code>FWHM/T = 0.03%</code></td></tr><tr><td>过冲</td><td>Overshoot</td><td>超过峰值的尖峰</td></tr><tr><td>振铃</td><td>Ringing</td><td>峰值后的衰减振荡</td></tr><tr><td>抖动</td><td>Jitter</td><td>脉冲相对触发的时间漂移，目标小于 5 ns</td></tr><tr><td>电容负载</td><td>Capacitive Load</td><td>近似纯电容，只在电压变化时取电流</td></tr><tr><td>位移电流</td><td>Displacement Current</td><td><code>i = C·dv/dt</code>，通过寄生电容耦合的电流</td></tr><tr><td>dv/dt</td><td>Slew Rate</td><td>电压变化率，本项目 200 kV/µs</td></tr><tr><td>di/dt</td><td>Current Slew Rate</td><td>电流变化率，决定 <code>L·di/dt</code> 尖峰</td></tr><tr><td>寄生电容 / 电感</td><td>Parasitic C / L</td><td>走线、封装、电缆带来的非理想参数</td></tr><tr><td>储能电容</td><td>Storage / Buffer Cap</td><td>C1，就近提供 2 A 前沿电流</td></tr><tr><td>整形网络</td><td>Pulse Shaping Network</td><td>RD + CL，决定波形形状</td></tr><tr><td>恒流充电</td><td>Constant-Current Charging</td><td>用恒定电流给电容充电，得到线性前沿</td></tr><tr><td>Marx 发生器</td><td>Marx Generator</td><td>并联充电、串联放电以叠加高压</td></tr><tr><td>串联开关堆栈</td><td>Series Switch Stack</td><td>多只器件串联以分担高压</td></tr><tr><td>静态均压</td><td>Static Voltage Balancing</td><td>用并联电阻让稳态分压均匀</td></tr><tr><td>动态均压</td><td>Dynamic Voltage Balancing</td><td>用并联电容让开关瞬态分压均匀</td></tr><tr><td>有源均压</td><td>Active Balancing</td><td>用反馈主动调每级电压（本项目待办）</td></tr><tr><td>浮置驱动</td><td>Floating Gate Drive</td><td>驱动参考点随该级电位浮动</td></tr><tr><td>隔离栅极驱动</td><td>Isolated Gate Driver</td><td>跨隔离屏障驱动栅极，STGAP2SCM</td></tr><tr><td>米勒钳位</td><td>Miller Clamp</td><td>关断时钳住栅极，防 dv/dt 误开通</td></tr><tr><td>退饱和保护</td><td>DESAT</td><td>检测导通压降判断过流；<strong>本器件没有</strong></td></tr><tr><td>分流器</td><td>Shunt</td><td>小电阻采样电流，R2 = 10 mΩ</td></tr><tr><td>补偿分压器</td><td>Compensated Divider</td><td>阻容并联、满足 <code>R·C</code> 匹配的高压探头</td></tr><tr><td>爬电距离</td><td>Creepage</td><td>沿绝缘表面的最短路径</td></tr><tr><td>电气间隙</td><td>Clearance</td><td>空气中两导体最短距离</td></tr><tr><td>局部放电</td><td>Partial Discharge, PD</td><td>绝缘内部/表面微放电，长期会蚀穿</td></tr><tr><td>联锁</td><td>Interlock</td><td>硬件级的门/急停/故障断电逻辑</td></tr><tr><td>FWHM 误差</td><td>FWHM Tolerance</td><td>本项目 ±5%（2.85~3.15 µs）</td></tr><tr><td>SiC MOSFET</td><td>Silicon Carbide MOSFET</td><td>碳化硅场效应管，高压高速，1700 V 级</td></tr><tr><td>ERC</td><td>Electrical Rule Check</td><td>KiCad 电气规则检查</td></tr><tr><td>PRR 上限</td><td>—</td><td>由补电时间与驱动同步决定</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-10-h2">10.2 公式速查表</h2>
+<div class="tw"><table><thead><tr><th>用途</th><th>公式</th><th>本项目结果</th></tr></thead><tbody><tr><td>电荷</td><td><code>Q = C·V</code></td><td>200 nC</td></tr><tr><td>能量</td><td><code>E = ½CV²</code></td><td>2.0 mJ</td></tr><tr><td>电容电流</td><td><code>i = C·dv/dt</code></td><td>—</td></tr><tr><td>恒流前沿</td><td><code>I = Q/tr = C·V/tr</code></td><td>2.0 A</td></tr><tr><td>母线储能</td><td><code>E = ½C1·V²</code></td><td>≈265 mJ</td></tr><tr><td>RC 时间常数</td><td><code>τ = R·C</code></td><td>4.256 µs</td></tr><tr><td>半衰点</td><td><code>t½ = τ·ln2 ≈ 0.693τ</code></td><td>2.95 µs</td></tr><tr><td>指数衰减</td><td><code>V(t) = V₀·e^(−t/τ)</code></td><td>—</td></tr><tr><td><strong>FWHM（本项目）</strong></td><td><strong><code>FWHM = τ·ln2 + tr/2</code></strong></td><td>3.00 µs</td></tr><tr><td>反解时间常数</td><td><code>τ = (FWHM − tr/2)/ln2</code></td><td>4.256 µs</td></tr><tr><td>反解放电电阻</td><td><code>RD = τ/C</code></td><td>425.6 kΩ</td></tr><tr><td>前沿线性电压</td><td><code>V(t) = I·t/C</code></td><td>0→−20 kV</td></tr><tr><td>周期</td><td><code>T = 1/PRR</code></td><td>10 ms</td></tr><tr><td>占空比</td><td><code>D = FWHM/T</code></td><td>0.03%</td></tr><tr><td>平均功率</td><td><code>Pavg = E·PRR</code></td><td>0.2 W</td></tr><tr><td>瞬时功率</td><td><code>Pinst ≈ E/tr</code></td><td>≈20 kW</td></tr><tr><td>补电时间常数</td><td><code>τ_ch = R1·C1</code></td><td>100 µs</td></tr><tr><td>母线压降</td><td><code>ΔV = Q/C1</code></td><td>200 V</td></tr><tr><td>串联级数</td><td><code>N ≥ V_bus/(V_DS×k)</code></td><td>16</td></tr><tr><td>每级分压</td><td><code>V_bus/N</code></td><td>1.44 kV</td></tr><tr><td>均压电阻电流</td><td><code>I = V_bus/(N·R)</code></td><td>1.44 mA</td></tr><tr><td>均压电阻功耗</td><td><code>P = I²·R</code> / 串 <code>V·I</code></td><td>≈2 W/只，≈33 W/串</td></tr><tr><td>带宽与前沿</td><td><code>BW ≈ 0.35/tr</code></td><td>理论 3.5 MHz，建议 ≥50 MHz</td></tr><tr><td>测量链叠加</td><td><code>1/tr² = Σ(1/tr_i²)</code></td><td>见 08 章</td></tr><tr><td>位移电流</td><td><code>i = C_stray·dv/dt</code></td><td>0.1 pF → 20 mA</td></tr><tr><td>电感尖峰</td><td><code>V = L·di/dt</code></td><td>布局依据</td></tr><tr><td>低压等比</td><td><code>V÷100, C×100, R÷100</code></td><td>时序/电流不变，能量÷100</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-10-h3">10.3 单位与数量级速查</h2>
+<pre><code>p  = 10⁻¹²    n  = 10⁻⁹    µ = 10⁻⁶    m = 10⁻³
+k  = 10³      M  = 10⁶
+
+1 A = 1 C/s        1 F = 1 C/V
+1 µs = 1000 ns     1 ms = 1000 µs
+100 Hz → T = 10 ms
+ln2 = 0.693147     e⁻¹ = 0.3679</code></pre>
+<div class="tw"><table><thead><tr><th>别混</th><th>差多少</th></tr></thead><tbody><tr><td>10 pF vs 10 nF</td><td>1000 倍</td></tr><tr><td>100 ns vs 100 µs</td><td>1000 倍</td></tr><tr><td>2 mJ vs 2 J</td><td>1000 倍</td></tr><tr><td>425 kΩ vs 425 MΩ</td><td>1000 倍</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-10-h4">10.4 本项目关键数字（一屏速查）</h2>
+<pre><code>指标  −20 kV · 10 pF · ≤100 ns 前沿 · 3 µs ±5% FWHM · 100 Hz
+电荷  200 nC          能量  2.0 mJ
+前沿电流 2.0 A        瞬时功率 ≈20 kW
+τ 4.256 µs            RD 425.6 kΩ（工程 425 kΩ/1%）
+半衰 2.95 µs          下降半高交点 3.05 µs
+周期 10 ms            占空比 0.03%     平均功率 0.2 W
+母线 −23 kV           C1 1 nF/25 kV    R1 100 kΩ
+补电 τ 100 µs        母线压降 200 V (0.87%)
+级数 16               总耐压 27.2 kV   每级 1.44 kV
+R2 10 mΩ              D2 22 kV
+均压 1 MΩ + 100 pF / 级
+驱动 STGAP2SCM ×16（约 1700 V 隔离，无 DESAT）
+抖动目标 小于 5 ns     探头 1000:1，链路带宽 ≥50 MHz
+尾巴 5τ ≈ 21 µs       均压网络持续损耗 ≈33 W</code></pre>
+<hr>
+<h2 id="sec-10-h5">10.5 FAQ：常见误区逐条拆</h2>
+<p><strong>Q1：需求里写过"10 A"，到底怎么回事？</strong><br>A：是笔误，用户已更正。10 pF / 20 kV 只需搬 200 nC 电荷；若 3 µs 里真流 10 A，会注入 30 µC，是实际储能的 150 倍，物理上矛盾。10 A 大概是开关器件的额定脉冲电流（我们选的管子 14 A pulse）被误写成了负载电流。</p>
+<p><strong>Q2：那"1 A 量级"和算出来的 2 A 冲突吗？</strong><br>A：不冲突，同数量级。若甲方要求<strong>严格不超过 1 A</strong>，那 100 ns 与 20 kV/10 pF 不能同时成立，必须放宽前沿到 200 ns、或把电压降到 10 kV、或把电容减到 5 pF（负载决定，改不了）。2 A 是本指标下的最小近似值。</p>
+<p><strong>Q3：负高压不就是把输出两根线反过来接吗？</strong><br>A：不是。开关器件方向、母线电源极性（要 −23 kV）、二极管/TVS 安装方向、栅极驱动的浮置电位阶梯、探头共模范围、放电与联锁逻辑全都要变。旧 Marx 图是正极性，光这一条就得重做。</p>
+<p><strong>Q4：Marx 发生器不是很成熟吗，为什么不用？</strong><br>A：Marx 擅长 ns 前沿、极高电压、单次/低重频。本项目旧草图有 5 个硬伤（正极性、2.2 kV/级配 1700 V 管、UF1007 只有 1 kV、单管尾切 20 kV、10×1 nF=100 pF 与 10 pF 失配），而且脉宽与储能强耦合，做不到 3 µs ±5%。详见 05 章。</p>
+<p><strong>Q5：为什么是 16 级？</strong><br>A：<code>N ≥ V_bus/(V_DS × k) = 23 kV/(1.7 kV × 0.85) ≈ 15.9 → 16</code>。16 级总耐压 27.2 kV，每级稳态 1.44 kV。级数同时也把隔离驱动的高压"切"成 16 段可承受的电位差。</p>
+<p><strong>Q6：FWHM 是 3 µs，是不是脉冲 3 µs 就结束了？</strong><br>A：不是。3 µs 时电压约 −10.1 kV，还在半高附近；指数尾巴到 5τ ≈ 21 µs 才基本归零。FWHM 只量半高处宽度，因为底部定义不清。</p>
+<p><strong>Q7：触发信号应该给多宽？</strong><br>A：只负责"开始充电"，窗口是 100 ns 量级。3 µs 的脉宽是 RD 把电荷漏掉形成的，与触发宽度无关。把触发拉到 3 µs 只会坏事。</p>
+<p><strong>Q8：母线为什么是 −23 kV 而不是 −20 kV？</strong><br>A：多出的 3 kV 留给堆栈导通压降、恒流环调节余量、线路压降和 C1 的 200 V droop。母线刚好 20 kV 时，恒流环接近峰值会失去调节能力，前沿末端变圆。</p>
+<p><strong>Q9：PRR 100 Hz 是算出来的吗？能改吗？</strong><br>A：是选出来的。约束有三：脉冲复位（5τ≈21 µs ≪ 10 ms）、母线补电（5τ_ch=500 µs ≪ 10 ms）、平均功率。理论上到 1~2 kHz 仍可补电，但驱动同步、热应力、光路需求会先限制。最终以光路重复率为准，改 PRR 时把这三个约束重算一遍，单脉冲波形不变。</p>
+<p><strong>Q10：能直接买现成的吗？</strong><br>A：商用普克尔盒驱动器标准品脉宽多在 ≤1 µs，20 kV + 3 µs 属定制区间。建议"采购打底 + 自研突破"：高压电源、探头、储能电容、高压电阻、光纤器件采购；脉冲成形与 16 级同步堆栈自研。</p>
+<p><strong>Q11：STGAP2SCM 是 5 kV 隔离吗？能做过流保护吗？</strong><br>A：<strong>都不是</strong>。它隔离额定值约 <strong>1700 V</strong>（旧文件写 5 kV，已更正），且<strong>没有 DESAT 引脚</strong>。过流保护必须靠 R2 shunt + <code>&gt;10 MHz</code> 隔离放大器 + 外部比较器/FPGA。1700 V 也不能当控制侧与 20 kV 之间的安全屏障，整体隔离靠光纤 + 每级隔离电源 + 系统绝缘设计。</p>
+<p><strong>Q12：普通万用表或普通示波器探头能量吗？</strong><br>A：不能。万用表 10 MΩ 内阻会改变 10 pF 的放电常数，且量程不够；普通探头耐压只有几百 V，会打火并危及人身。用 1000:1 补偿分压器或 20 kV 专用高压探头，并把探头电容计入 C_total。</p>
+<p><strong>Q13：±5% 的脉宽，最容易在哪失守？</strong><br>A：<strong>不是电阻精度，是总电容</strong>。负载 10 pF 加上电缆、探头、Coss、均压电容链，很容易变成 12~15 pF，FWHM 直接 +20%~50%。必须实测 C_total 并在样机上标定 RD。RD 用 1% 只贡献 ±1%。</p>
+<p><strong>Q14：平均功率才 0.2 W，元件是不是可以随便选？</strong><br>A：不行。前沿瞬时功率约 20 kV × 2 A 量级 ≈ 20 kW，<code>dv/dt = 200 kV/µs</code>。选型看峰值电压/电流、耐压、脉冲功率、dv/dt 与封装寄生，不是平均值。RD 瞬时约 940 W 峰值，也要按脉冲额定选。</p>
+<p><strong>Q15：1 MΩ 均压电阻为什么会发烫？</strong><br>A：16 只串联 = 16 MΩ，长期跨 23 kV → 1.44 mA，每只 <code>I²R ≈ 2.07 W</code>，整串约 <strong>33 W</strong> 持续损耗。要选 ≥3 W / ≥2 kV 高压电阻，或改用更大阻值 + 有源均压。这是当前设计待决策点（07、09 章）。</p>
+<p><strong>Q16：可以跳过低压样机，直接上 20 kV 调吗？</strong><br>A：强烈不建议。用 9.4 的等比缩放（V÷100、C×100、R÷100），可以在 <strong>200 V</strong> 下把 100 ns 前沿、3 µs FWHM、恒流环、16 路同步全部验证完，安全且测量不再改电路。只有 <code>dv/dt</code> 相关的共模/米勒效应需要到高压档验证。</p>
+<p><strong>Q17：断电后是不是就没高压了？</strong><br>A：不是。C1（1 nF / 23 kV ≈ 265 mJ）和 CL 都会保持电荷，而且高压电源可能自动补电。必须：停触发 → 关电源 → 等待 → 经限流电阻放电棒放电 → <strong>验电</strong> → 挂接地棒并保持，之后才允许改线。</p>
+<p><strong>Q18：现在这套 KiCad 设计可以直接投板做样机吗？</strong><br>A：<strong>不能</strong>。它是原理设计 + 理想波形验证，ERC 0 error / 1 warning。未完成：16 级有源均压与光纤分配板、恒流环 SPICE 稳定性与 RCD 参数、20 kV PCB 爬电/局放/绝缘评审、C_total 实测与 RD 标定。见 <code>LDLS_Neg20kV_设计说明.html</code> 第 8 节与 07 章 7.12。</p>
+<p><strong>Q19：为什么 ERC 还有 1 条警告？</strong><br>A：<code>lib_symbol_mismatch</code>，是脚本内嵌的 STGAP2SCM 符号与 KiCad 官方库显示定义有差异（隐藏引脚名等），不影响电气连接。网表导出时的"批注错误"提示同理，是脚本生成文件缺完整 annotation 标记，网表内容正常。</p>
+<p><strong>Q20：旧文件还能用吗？</strong><br>A：<code>LDLS高压脉冲电源知识库.html</code>、<code>LDLS_Marx*.kicad_sch</code>、<code>LDLS_GateDriver*</code> 都基于已作废的指标/拓扑，<strong>仅作历史存档</strong>，不要作为工程依据。当前有效的是 <code>LDLS_Neg20kV*</code> 系列与本套知识库。</p>
+<hr>
+<h2 id="sec-10-h6">10.6 工程文件对照</h2>
+<div class="tw"><table><thead><tr><th>文件</th><th>属于</th><th>状态</th></tr></thead><tbody><tr><td><code>LDLS_Neg20kV.kicad_pro</code> / <code>.kicad_sch</code></td><td>层次工程（根图 + 2 子图）</td><td>✅ 有效</td></tr><tr><td><code>LDLS_Neg20kV_Main.kicad_sch</code></td><td>主功率回路</td><td>✅ 有效</td></tr><tr><td><code>LDLS_Neg20kV_StackDetail.kicad_sch</code></td><td>单级开关与驱动详图</td><td>✅ 有效</td></tr><tr><td><code>LDLS_Neg20kV_设计说明.html</code></td><td>计算、BOM、ERC、未完成事项</td><td>✅ 有效</td></tr><tr><td><code>LDLS_Neg20kV_Design.pdf</code> / <code>.net</code></td><td>图纸 PDF / 网表</td><td>✅ 有效</td></tr><tr><td><code>LDLS_Neg20kV_waveform.svg/.csv/.png</code></td><td>理想波形验证</td><td>✅ 有效</td></tr><tr><td><code>LDLS_Neg20kV_Root_erc.rpt</code></td><td>ERC 报告（0 error / 1 warning）</td><td>✅ 有效</td></tr><tr><td><code>gen_neg20kv.py</code> / <code>gen_waveform.py</code></td><td>可复现生成脚本</td><td>✅ 有效</td></tr><tr><td><code>LDLS高压脉冲电源知识库/</code>（本目录）</td><td>零基础知识库（Markdown 源）</td><td>✅ 有效</td></tr><tr><td><code>LDLS高压脉冲电源零基础入门.html</code>（根目录）</td><td>本知识库的单页阅读版，由 <code>build_kb.py</code> 自动生成</td><td>✅ 有效</td></tr><tr><td><code>LDLS高压脉冲电源知识库.html</code>（根目录，<strong>旧</strong>）</td><td>基于作废指标的历史知识库</td><td>⚠️ 仅存档，勿用</td></tr><tr><td><code>LDLS_Marx*</code> / <code>LDLS_GateDriver*</code></td><td>旧 10 级 Marx 与驱动板</td><td>❌ 作废，仅存档</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-10-h7">10.7 版本与维护</h2>
+<div class="tw"><table><thead><tr><th>日期</th><th>版本</th><th>变更</th></tr></thead><tbody><tr><td>2026-12-08</td><td>v0（旧）</td><td>基于"10 A / 正极性 Marx"，已作废</td></tr><tr><td>2026-12-08</td><td>v1</td><td>指标更正为 −20 kV / 10 pF / 100 ns / 3 µs±5% / 100 Hz；新拓扑 16 级串联恒流充电 + RC 整形</td></tr><tr><td>2026-12-09</td><td>v1.1</td><td>建立本套零基础知识库；更正 STGAP2SCM 隔离为约 1700 V、明确无 DESAT；补充均压功耗与 C_total 标定的工程提醒</td></tr></tbody></table></div>
+<p><strong>维护约定</strong>：</p>
+<ul><li>指标变更 → 先改 <code>00_INDEX.md</code> 0.1，再检查 <code>04</code> / <code>06</code> / <code>08</code> / <code>09</code> / 本文件 10.4；</li><li>新增章节 → 建 <code>NN_主题.md</code>，在 <code>00_INDEX.md</code> 0.2 补一行，运行 <code>python build_kb.py</code> 重新生成 HTML；</li><li>发现与工程文件不一致 → 以实测/工程文件为准，把差异与原因补进对应章节，不要硬改知识库去"圆"一个错误。</li></ul>
+<hr>
+<p><strong>回到总导航 ← <code>00_INDEX.md</code></strong></p><div class="chapnav"><a href="#sec-09">← 上一章：09 · 从零上手的工作路线：今天该干什么</a></div></section>
+<footer>Markdown 源文件位于 LDLS高压脉冲电源知识库/ 目录 · 本页由 build_kb.py 自动生成，内容与源文件一致</footer>
+</div></main>
+</div>
+<script>
+// 目录搜索
+var q=document.getElementById('q');
+q.addEventListener('input',function(){
+  var k=this.value.trim().toLowerCase();
+  document.querySelectorAll('#nav a').forEach(function(a){
+    var g=a.closest('.navgroup');
+    a.style.display=(!k||a.textContent.toLowerCase().indexOf(k)>=0)?'':'none';
+  });
+  document.querySelectorAll('#nav .navgroup').forEach(function(g){
+    if(k){ g.querySelector('.navtop').style.display=''; g.style.display=''; }
+  });
+  if(!k) return;
+});
+// 滚动进度 + 当前小节高亮
+var bar=document.getElementById('bar');
+var links=[].slice.call(document.querySelectorAll('#nav a'));
+window.addEventListener('scroll',function(){
+  var h=document.documentElement;
+  var p=h.scrollTop/(h.scrollHeight-h.clientHeight)*100;
+  bar.style.width=p+'%';
+  var cur=null;
+  links.forEach(function(a){
+    var el=document.querySelector(a.getAttribute('href'));
+    if(el && el.getBoundingClientRect().top<140) cur=a;
+  });
+  links.forEach(function(a){a.classList.remove('active')});
+  if(cur) cur.classList.add('active');
+},{passive:true});
+</script>
+</body></html>

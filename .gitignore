@@ -1,0 +1,26 @@
+# WorkBuddy 会话数据与历史快照（本地专用，不上传）
+.workbuddy/
+.history/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+
+# KiCad 本地会话/锁文件
+*.lck
+*.kicad_prl
+*.bak
+*~
+
+# 临时验证与过程截图
+_svgtest.html
+kb_*.png
+*_zoom*.png
+*_crop.png
+kicad_*screen.png
+
+# 系统
+.DS_Store
+Thumbs.db

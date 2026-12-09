@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LDLS 高压脉冲电源模块 · 自研决策与技术知识库</title>
+<style>
+:root{
+  --bg:#070b12; --panel:#0c1420; --panel2:#101c2b; --line:#1b2b3d;
+  --cyan:#00e5ff; --amber:#ffb547; --red:#ff4d6d; --green:#37f5a0;
+  --txt:#c9d8e8; --muted:#7d92a8; --white:#eaf4ff;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--txt);
+  font-family:"Microsoft YaHei","Segoe UI",system-ui,sans-serif;font-size:14px;line-height:1.75}
+a{color:var(--cyan);text-decoration:none}
+a:hover{text-decoration:underline}
+code,.mono{font-family:Consolas,"Courier New",monospace}
+
+/* layout */
+.wrap{display:flex;min-height:100vh}
+.side{width:252px;flex:0 0 252px;background:linear-gradient(180deg,#0a111b,#080d15);
+  border-right:1px solid var(--line);padding:24px 0;position:sticky;top:0;height:100vh;overflow:auto}
+.main{flex:1;min-width:0;padding:36px 48px 80px;max-width:1180px}
+
+/* side nav */
+.brand{padding:0 24px 20px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.brand .b1{font-size:11px;letter-spacing:3px;color:var(--cyan);font-weight:700}
+.brand .b2{font-size:17px;color:var(--white);font-weight:700;margin-top:6px;line-height:1.4}
+.brand .b3{font-size:11px;color:var(--muted);margin-top:6px}
+.side nav a{display:block;padding:8px 24px;color:var(--muted);font-size:13px;border-left:2px solid transparent}
+.side nav a:hover{color:var(--cyan);background:#0e1a28;text-decoration:none;border-left-color:var(--cyan)}
+.side nav a.sub{padding-left:38px;font-size:12px}
+.side .tag{margin:18px 24px 0;padding:10px;border:1px solid #3a2a14;background:#1a1208;
+  border-radius:6px;font-size:11px;color:var(--amber);line-height:1.6}
+
+/* typography */
+h1{font-size:28px;color:var(--white);margin:0 0 6px;line-height:1.35}
+h2{font-size:20px;color:var(--cyan);margin:44px 0 16px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+h3{font-size:15px;color:var(--amber);margin:26px 0 10px}
+h4{font-size:13px;color:var(--white);margin:18px 0 8px}
+p{margin:10px 0}
+.lead{color:var(--muted);font-size:13px;margin-bottom:24px}
+.hero{border:1px solid var(--line);background:radial-gradient(ellipse at 10% 0%,#0d2433,#0b1420 60%);
+  padding:24px 28px;border-radius:10px;margin-bottom:26px}
+.hero .kv{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.kv .k{border:1px solid #1d3b4d;background:#0a1a26;border-radius:6px;padding:8px 12px;min-width:118px}
+.kv .k .n{font-size:17px;color:var(--cyan);font-weight:700;font-family:Consolas,monospace}
+.kv .k .l{font-size:11px;color:var(--muted)}
+
+/* callouts */
+.box{padding:14px 18px;border-radius:8px;margin:16px 0;border-left:3px solid;font-size:13px}
+.box b{display:block;margin-bottom:4px;color:var(--white)}
+.warn{background:#241209;border-color:var(--amber)}
+.danger{background:#250d15;border-color:var(--red)}
+.info{background:#0a1d29;border-color:var(--cyan)}
+.ok{background:#0a2019;border-color:var(--green)}
+
+/* tables */
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:12.5px}
+th{background:#112233;color:var(--cyan);text-align:left;padding:10px 12px;border:1px solid var(--line);font-weight:600}
+td{padding:9px 12px;border:1px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#0a121c}
+td.c{text-align:center}
+.hi{color:var(--green);font-weight:700}
+.mid{color:var(--amber);font-weight:700}
+.lo{color:var(--red);font-weight:700}
+
+/* formula */
+.fml{background:#081018;border:1px solid var(--line);border-left:3px solid var(--cyan);
+  padding:12px 16px;margin:12px 0;font-family:Consolas,monospace;font-size:13px;color:var(--white);overflow-x:auto}
+.fml .cm{color:var(--muted)}
+
+/* schematic */
+figure{margin:22px 0;background:#070d15;border:1px solid var(--line);border-radius:8px;padding:14px}
+figcaption{font-size:12px;color:var(--cyan);margin-bottom:10px;font-weight:600}
+figure svg{width:100%;height:auto;display:block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:1100px){.grid2{grid-template-columns:1fr}.side{display:none}.main{padding:24px}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px 20px}
+.card h4{margin-top:0}
+
+/* steps */
+ol.steps{padding-left:22px}
+ol.steps li{margin:10px 0; padding-left:6px}
+ul.clean{padding-left:20px}
+ul.clean li{margin:6px 0}
+.footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+.badge{display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;border:1px solid #1d3b4d;color:var(--cyan);background:#0a1a26;margin-right:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside class="side">
+  <div class="brand">
+    <div class="b1">AIMAKER-LAB · KB</div>
+    <div class="b2">LDLS 高压脉冲<br>电源模块</div>
+    <div class="b3">自研 / 采购决策 · 电路设计知识库</div>
+  </div>
+  <nav>
+    <a href="#s0">概览与结论</a>
+    <a href="#s1">§1 需求解析与参数自洽性</a>
+    <a href="#s2">§2 自研还是采购</a>
+    <a href="#s3">§3 拓扑选型</a>
+    <a href="#s4">§4 电路原理图集</a>
+    <a href="#m1" class="sub">4.1 系统总体框图</a>
+    <a href="#m2" class="sub">4.2 固态 Marx 方案（主推）</a>
+    <a href="#m3" class="sub">4.3 半桥+脉冲变压器（备选）</a>
+    <a href="#m4" class="sub">4.4 栅极驱动与保护</a>
+    <a href="#m5" class="sub">4.5 时序波形</a>
+    <a href="#s5">§5 关键器件与 BOM</a>
+    <a href="#s6">§6 驱动、保护与控制</a>
+    <a href="#s7">§7 布局、绝缘与结构</a>
+    <a href="#s8">§8 调试流程</a>
+    <a href="#s9">§9 安全规范</a>
+    <a href="#s10">§10 参考文献与术语</a>
+  </nav>
+  <div class="tag">⚠ 20 kV 属致命电压。本知识库仅供具备高压实验室条件的专业人员参考，任何硬件实施必须经安全评审。</div>
+</aside>
+
+<main class="main">
+
+<h1>LDLS 激光光源 · 高压脉冲电源模块</h1>
+<p class="lead">需求：单脉冲 20 kV / 3 µs，前沿 100 ns，半高宽约 3 µs，容性负载 10 pF，负载峰值电流约 1 A。<br>
+知识库目标：判定自研/采购边界 → 给出可落地的自研路线 → 输出电路原理图与器件清单。</p>
+
+<div class="hero" id="s0">
+  <h3 style="margin-top:0;color:var(--green)">结论先行（TL;DR）</h3>
+  <p><b>1. 参数有矛盾，必须先澄清。</b>20 kV 加在 10 pF 上，储能只有 <b>2 mJ</b>，上升沿位移电流约 <b>2 A</b>——与"负载峰值 1 A"同量级、自洽。但需求里的"10 A"若指负载电流，3 µs 内注入能量 0.6 J，是实际储能的 <b>300 倍</b>，物理上不可能。10 A 恰好等于 <b>1:5 升压变压器的原边峰值电流</b>（4 kV 母线），因此它大概率是开关/驱动器原边额定值，而非负载电流。</p>
+  <p><b>2. 建议"采购打底 + 自研突破"两阶段。</b>商用 Pockels cell 驱动器标准品脉宽普遍 ≤1 µs，3 µs 属于定制区；但 20 kV / 100 ns / 2 mJ 对固态 Marx 而言是相当宽松的指标，国内已有成熟文献先例（5 级串联 MOSFET，4 kV 充电，输出 &gt;20 kV、前沿 &lt;10 ns）。<b>自研可行，且有充分把握。</b></p>
+  <p><b>3. 推荐自研主拓扑：</b>固态 Marx 发生器 + 尾切（crowbar）开关 + 光纤隔离同步触发。理由：容性负载无需匹配网络，100 ns 前沿对 10 pF 几乎不受寄生电感限制，脉宽由尾切时序精确决定。</p>
+  <div class="kv">
+    <div class="k"><div class="n">2 mJ</div><div class="l">单脉冲储能</div></div>
+    <div class="k"><div class="n">200 nC</div><div class="l">单脉冲电荷</div></div>
+    <div class="k"><div class="n">2 A</div><div class="l">上升沿位移电流</div></div>
+    <div class="k"><div class="n">300×</div><div class="l">"10A"能量矛盾倍数</div></div>
+    <div class="k"><div class="n">10 级</div><div class="l">建议 Marx 级数</div></div>
+  </div>
+</div>
+
+<h2 id="s1">§1 需求解析与参数自洽性校验</h2>
+
+<h3>1.1 给定参数表</h3>
+<table>
+<thead><tr><th style="width:20%">参数</th><th style="width:20%">给定值</th><th>校核与解释</th></tr></thead>
+<tbody>
+<tr><td>输出电压幅值</td><td>20 kV</td><td>单极性正脉冲（假设）。若为双极性需重新设计桥式拓扑。</td></tr>
+<tr><td>负载</td><td>10 pF 纯电容</td><td>典型为 Pockels cell / 电光调制器等效电容。纯容性意味着 <b>无需阻抗匹配</b>，这是选择拓扑的关键。</td></tr>
+<tr><td>前沿（10–90%）</td><td>100 ns</td><td>对 10 pF 负载而言是宽松指标，主要受开关开通速度限制，而非回路寄生电感。</td></tr>
+<tr><td>半高宽 FWHM</td><td>3 µs</td><td>平顶期间 dv/dt≈0，电容天然保压；<b>脉宽由"何时放电"决定</b>，不由 RC 跌落决定。</td></tr>
+<tr><td>负载峰值电流</td><td>约 1 A</td><td class="hi">✓ 自洽。上升沿位移电流理论值 2 A，1 A 量级合理（取决于前沿形状定义）。</td></tr>
+<tr><td>"10 A"</td><td>来自"20kV 10A 3µs"</td><td class="lo">⚠ 与 10 pF 负载矛盾。见 1.3 节。</td></tr>
+<tr><td>重复频率</td><td>未给出（"单脉冲"）</td><td>按单次/低重频（≤10 Hz）设计。若需 kHz 以上，拓扑与散热需重做。</td></tr>
+</tbody>
+</table>
+
+<h3>1.2 关键物理量计算</h3>
+<div class="fml">
+E = ½·C·V² = ½ × 10×10⁻¹² × (2×10⁴)² = <b>2.0 mJ</b>  <span class="cm">// 单脉冲储能</span><br>
+Q = C·V = 10 pF × 20 kV = <b>200 nC</b>  <span class="cm">// 单脉冲电荷</span><br>
+i_rise = C·dV/dt ≈ C·V/t_r = 10 pF × 20 kV / 100 ns = <b>2.0 A</b>  <span class="cm">// 上升沿位移电流</span><br>
+R_out,max = t_w / (C·ln(V₁/V₂)) = 3 µs / (10 pF × 0.1053) = <b>2.85 MΩ</b>  <span class="cm">// 平顶下垂&lt;10% 所需最大源阻抗</span>
+</div>
+<p>最后一行很重要：<b>2.85 MΩ 的输出阻抗要求极其宽松</b>。也就是说，只要把 10 pF 充到 20 kV，它自己就能保持 3 µs 几乎不跌落。因此"3 µs 脉宽"的真正工程含义是——<b>在 3 µs 时主动把它放掉</b>。这直接决定了我们应该用"充电开关 + 尾切开关"结构，而不是去折腾复杂的脉冲形成网络。</p>
+
+<div class="box info"><b>为什么 100 ns 前沿容易实现？</b>
+对 C=10 pF，即使回路有 1 µH 杂散电感，LC 四分之一周期 t ≈ (π/2)·√(L·C) ≈ 5 ns，远小于 100 ns。因此上升沿瓶颈在开关开通速度与栅极驱动，不在布局电感。这与大电容（nF–µF）负载的情况完全相反。</div>
+
+<h3>1.3 "10 A" 矛盾定位（下单前必须澄清）</h3>
+<div class="fml">
+若 10 A 为负载电流：P = V·I = 20 kV × 10 A = 200 kW<br>
+3 µs 内能量 = 200 kW × 3 µs = <b>0.6 J</b>  <span class="cm">// 是 10 pF 储能 2 mJ 的 300 倍</span><br>
+→ 纯电容在 3 µs 内吸收 0.6 J 需要 C = 2E/V² = 3 nF，与 10 pF 相差 300 倍。
+</div>
+<p>唯一能自洽的解释是：<b>10 A 指驱动器原边 / 开关器件的峰值电流额定值</b>。设升压变压器变比 n = V<sub>out</sub>/V<sub>bus</sub>，则原边峰值电流 I<sub>p</sub> = n · I<sub>s</sub> = n · 2 A：</p>
+<table>
+<thead><tr><th>变比 n</th><th>原边母线电压</th><th>原边峰值电流</th><th>与 10 A 的关系</th></tr></thead>
+<tbody>
+<tr><td class="c">1:1</td><td class="c">20 kV</td><td class="c">2 A</td><td>无需变压器，但需 20 kV 直接开关</td></tr>
+<tr><td class="c">1:5</td><td class="c">4 kV</td><td class="c"><b>10 A</b></td><td class="hi">✓ 与"10 A"完全吻合</td></tr>
+<tr><td class="c">1:10</td><td class="c">2 kV</td><td class="c">20 A</td><td>开关电流更大，器件压力高</td></tr>
+<tr><td class="c">1:20</td><td class="c">1 kV</td><td class="c">40 A</td><td>原边电流过大，变压器寄生参数限制前沿</td></tr>
+</tbody>
+</table>
+<div class="box danger"><b>行动项（最高优先级）</b>
+向需求方书面确认三件事：① 10 A 是负载电流还是驱动器原边/开关额定值？② 负载究竟是纯 10 pF 电容，还是含并联放电通道（如等离子体/气隙）？③ 重复频率与占空比？<br>
+若负载实际是 nF 级或带阻性放电通道，<b>整个拓扑与器件选型都要推翻重来</b>，不能按本文直接下单。</div>
+
+<h2 id="s2">§2 自研还是采购？
+
+</h2>
+<h3>2.1 商用现状调研（2026-12）</h3>
+<table>
+<thead><tr><th>厂商 / 系列</th><th>电压范围</th><th>脉宽</th><th>上升沿</th><th>关键特征</th></tr></thead>
+<tbody>
+<tr><td>FID GmbH<br>FDS / FDM 系列</td><td>100 V–20 kV+</td><td>0.1–1000 ns</td><td>80 ps–2 ns</td><td>全固态，抖动 &lt;20 ps，效率达 90%，寿命 &gt;10⁹ 次；<b>标准品脉宽上限 1 µs，3 µs 需定制</b></td></tr>
+<tr><td>TEO Technology<br>PCD-21 / PCD-41</td><td>定制</td><td>2 ns–1 µs<br>2–600 ns</td><td>&lt;2 ns</td><td>梯形/矩形脉冲，内置脉冲高压源，OEM 紧凑型</td></tr>
+<tr><td>DEI / Berkeley Nucleonics<br>PVX 系列</td><td>定制</td><td>定制</td><td>ns 级</td><td><b>专为容性负载优化</b>，半桥图腾柱输出，内置 V/I 监视与过流保护</td></tr>
+<tr><td>ALPHALAS</td><td>数百 V–数 kV</td><td>ns 级</td><td>ns 级</td><td>重频 10 kHz–1 MHz，强项在超快脉冲拾取</td></tr>
+<tr><td>国产（海泰等）<br>PCD-S5</td><td>0–5 kV</td><td>200 ns–1 µs</td><td>≤20 ns</td><td>≤1 kHz，负载电容 ≤10 pF，132×82×53 mm；<b>20 kV 需定制</b></td></tr>
+</tbody>
+</table>
+<p>关键发现：<b>各家标准品的脉宽都停在 1 µs 左右</b>。原因是这些驱动器主要服务激光 Q 开关/脉冲拾取，那里需要 ns 级窄脉冲。你要的 3 µs 平顶反而是"非典型"需求——这既降低了直接买现货的可能性，也降低了自研的技术门槛（容性负载保压本来就容易）。</p>
+
+<h3>2.2 决策矩阵</h3>
+<table>
+<thead><tr><th style="width:18%">维度</th><th>采购（定制品）</th><th>自研</th><th>胜负</th></tr></thead>
+<tbody>
+<tr><td>交付周期</td><td>定制 12–20 周（进口更长）</td><td>3–6 个月迭代，首次点亮更快</td><td class="c">采购小胜</td></tr>
+<tr><td>一次性成本</td><td>高（20 kV 定制模块通常数万元级）</td><td>物料约数千至 2 万元，人力另计</td><td class="c">自研胜</td></tr>
+<tr><td>参数匹配度</td><td>中，需迁就厂商标准</td><td class="hi">高，3 µs / 前沿 / 幅值全可控</td><td class="c">自研胜</td></tr>
+<tr><td>可靠性与售后</td><td class="hi">高，有质保与成熟的绝缘/散热设计</td><td>需自行验证，寿命数据缺乏</td><td class="c">采购胜</td></tr>
+<tr><td>技术积累</td><td>低</td><td class="hi">高，形成科室高压脉冲能力</td><td class="c">自研胜</td></tr>
+<tr><td>安全与合规风险</td><td class="hi">低（厂商已做安规）</td><td>中高（20 kV 绝缘、爬电、联锁自行负责）</td><td class="c">采购胜</td></tr>
+<tr><td>后续扩展/维修</td><td>受制于厂商</td><td class="hi">完全自主</td><td class="c">自研胜</td></tr>
+</tbody>
+</table>
+
+<h3>2.3 推荐路线：分阶段，不二选一</h3>
+<div class="grid2">
+<div class="card">
+<h4>阶段 0 · 先让光路跑起来（0–1 个月）</h4>
+<ul class="clean">
+<li><b>采购</b>商用高压直流充电电源（0–2.2 kV 可调，10 mA 级），不自制。</li>
+<li><b>采购/借用</b>一台标准 Pockels 驱动器（5–10 kV 档即可）验证 LDLS 光路与时序。</li>
+<li>同步书面澄清 §1.3 的三个参数问题。</li>
+</ul>
+</div>
+<div class="card">
+<h4>阶段 1–2 · 自研样机替代（1–8 个月）</h4>
+<ul class="clean">
+<li>先做 <b>4–5 级低压原理样机</b>（每级 500 V），验证同步触发与前沿。</li>
+<li>扩到 10 级目标样机，逐级升压，最终达到 20 kV / 100 ns / 3 µs。</li>
+<li>加入尾切开关、V/I 监视、光纤隔离与联锁，作为商用机的备份/替代。</li>
+</ul>
+</div>
+</div>
+<div class="box ok"><b>判断阈值</b>
+若科室<b>没有</b>高压/脉冲电子学经验且项目节点很紧 → 直接定制采购，把自研降到预研。<br>
+若科室<b>有</b>FPGA + 功率电子 + 高压实验室条件 → 自研完全可行，本文 §4–§8 可直接作为设计基线。<br>
+无论哪条路，<b>高压直流充电电源都建议外购</b>——这是性价比最低的自研项。</div>
+
+<h2 id="s3">§3 拓扑选型</h2>
+<table>
+<thead><tr><th style="width:22%">拓扑</th><th>优势</th><th>劣势</th><th>适配度</th></tr></thead>
+<tbody>
+<tr><td><b>固态 Marx + 尾切开关</b></td><td>无变压器带宽限制；容性负载天然匹配；模块级可扩展；国内文献先例充分；100 ns 前沿余量大</td><td>开关器件数量多（10–20 只）；需均压设计；需尾切电路控制脉宽</td><td class="c hi">★★★★★ 主推</td></tr>
+<tr><td>半桥/全桥 + 脉冲升压变压器</td><td>器件少；脉宽由门极时序直接设定；重频友好</td><td>变压器漏感与绕组电容限制前沿；20 kV 绝缘绕组绕制难度高；1:5 时原边峰值 10 A</td><td class="c mid">★★★★ 备选</td></tr>
+<tr><td>PFN + 匹配电阻 + 变压器</td><td>平顶极平坦；脉宽由传输线长度精确决定</td><td>需匹配负载，而 10 pF 容性负载不匹配；能量利用率低</td><td class="c">★★★</td></tr>
+<tr><td>闸流管 + PFN</td><td>传统成熟，大功率</td><td>需灯丝、寿命有限、重频低、逐渐淘汰</td><td class="c">★★</td></tr>
+<tr><td>雪崩晶体管串</td><td>前沿可达 &lt;1 ns</td><td>单管能量极小，需数十只串联；2 mJ 能量下裕度不足</td><td class="c">★★</td></tr>
+</tbody>
+</table>
+
+<div class="box info"><b>为什么 Marx 是容性负载的最优解？</b>
+Marx 把 N 个电容先并联充电到 V₀，再串联放电得到 N·V₀。对 10 pF 负载，把储能电容取 1 nF/级，则堆叠后等效源电容 = 1 nF/10 = 100 pF，是负载的 10 倍，电压传输效率 ≈ 100/(100+10) = 91%。只需把每级充到约 2.2 kV，输出即达 20 kV。储能 2 mJ，占单级储能（½×1 nF×2.2 kV² = 2.4 mJ × 10 级）很小比例，应力宽松。</div>
+
+<h2 id="s4">§4 电路原理图集</h2>
+
+<h3 id="m1">4.1 系统总体框图</h3>
+<figure>
+<figcaption>图 1 · 系统总体框图：低压控制 / 高压功率 / 测量三域分离</figcaption>
+<svg viewBox="0 0 960 300" xmlns="http://www.w3.org/2000/svg" font-family="Consolas,Microsoft YaHei,monospace">
+<defs>
+  <marker id="ar" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#00e5ff"/></marker>
+  <marker id="ar2" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#ffb547"/></marker>
+</defs>
+<rect x="0" y="0" width="960" height="300" fill="#070d15"/>
+<!-- domain labels -->
+<text x="14" y="26" fill="#4d6b84" font-size="11">LOW VOLTAGE / CONTROL</text>
+<line x1="14" y1="32" x2="946" y2="32" stroke="#1b2b3d"/>
+<text x="14" y="138" fill="#4d6b84" font-size="11">HIGH VOLTAGE / POWER</text>
+<line x1="14" y1="144" x2="946" y2="144" stroke="#4a3520"/>
+
+<!-- row1 -->
+<g>
+<rect x="20" y="52" width="130" height="54" rx="6" fill="#0c1a26" stroke="#1d3b4d"/>
+<text x="85" y="74" fill="#c9d8e8" font-size="12" text-anchor="middle">AC 220 V</text>
+<text x="85" y="92" fill="#7d92a8" font-size="10" text-anchor="middle">EMI / 滤波 / 接地</text>
+
+<rect x="180" y="52" width="185" height="54" rx="6" fill="#0c1a26" stroke="#00e5ff"/>
+<text x="272" y="74" fill="#00e5ff" font-size="12" text-anchor="middle">HV DC 充电电源</text>
+<text x="272" y="92" fill="#7d92a8" font-size="10" text-anchor="middle">0–2.2 kV / 10 mA（外购）</text>
+
+<rect x="395" y="52" width="175" height="54" rx="6" fill="#0c1a26" stroke="#1d3b4d"/>
+<text x="482" y="74" fill="#c9d8e8" font-size="12" text-anchor="middle">充电电阻 / 二极管</text>
+<text x="482" y="92" fill="#7d92a8" font-size="10" text-anchor="middle">均压 · 隔离 · 慢充电</text>
+
+<rect x="600" y="52" width="195" height="54" rx="6" fill="#142218" stroke="#37f5a0"/>
+<text x="697" y="74" fill="#37f5a0" font-size="12" text-anchor="middle">10 级 Marx 储能电容</text>
+<text x="697" y="92" fill="#7d92a8" font-size="10" text-anchor="middle">1 nF / 2.2 kV × 10</text>
+<line x1="150" y1="79" x2="176" y2="79" stroke="#00e5ff" marker-end="url(#ar)"/>
+<line x1="365" y1="79" x2="391" y2="79" stroke="#00e5ff" marker-end="url(#ar)"/>
+<line x1="570" y1="79" x2="596" y2="79" stroke="#00e5ff" marker-end="url(#ar)"/>
+</g>
+
+<!-- row2 -->
+<g>
+<rect x="20" y="172" width="130" height="54" rx="6" fill="#0c1a26" stroke="#1d3b4d"/>
+<text x="85" y="194" fill="#c9d8e8" font-size="12" text-anchor="middle">外部触发</text>
+<text x="85" y="212" fill="#7d92a8" font-size="10" text-anchor="middle">TTL / 光纤输入</text>
+
+<rect x="180" y="172" width="185" height="54" rx="6" fill="#0c1a26" stroke="#1d3b4d"/>
+<text x="272" y="194" fill="#c9d8e8" font-size="12" text-anchor="middle">FPGA 时序控制器</text>
+<text x="272" y="212" fill="#7d92a8" font-size="10" text-anchor="middle">3 µs 脉宽 · &lt;10 ns 抖动</text>
+
+<rect x="395" y="172" width="175" height="54" rx="6" fill="#0c1a26" stroke="#ffb547"/>
+<text x="482" y="194" fill="#ffb547" font-size="12" text-anchor="middle">光纤隔离驱动 ×10</text>
+<text x="482" y="212" fill="#7d92a8" font-size="10" text-anchor="middle">同步触发 · CMTI&gt;100kV/µs</text>
+
+<rect x="600" y="172" width="195" height="54" rx="6" fill="#201208" stroke="#ffb547"/>
+<text x="697" y="194" fill="#ffb547" font-size="12" text-anchor="middle">主开关阵列 + 尾切</text>
+<text x="697" y="212" fill="#7d92a8" font-size="10" text-anchor="middle">20 kV 脉冲输出</text>
+<line x1="150" y1="199" x2="176" y2="199" stroke="#ffb547" marker-end="url(#ar2)"/>
+<line x1="365" y1="199" x2="391" y2="199" stroke="#ffb547" marker-end="url(#ar2)"/>
+<line x1="570" y1="199" x2="596" y2="199" stroke="#ffb547" marker-end="url(#ar2)"/>
+<!-- vertical coupling -->
+<line x1="697" y1="106" x2="697" y2="168" stroke="#37f5a0" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+<text x="707" y="140" fill="#37f5a0" font-size="10">储能→放电</text>
+</g>
+
+<!-- load -->
+<rect x="830" y="164" width="118" height="70" rx="6" fill="#0c1a26" stroke="#00e5ff"/>
+<text x="889" y="188" fill="#00e5ff" font-size="12" text-anchor="middle">负载</text>
+<text x="889" y="207" fill="#eaf4ff" font-size="14" text-anchor="middle">10 pF</text>
+<text x="889" y="223" fill="#7d92a8" font-size="10" text-anchor="middle">Pockels cell</text>
+<line x1="795" y1="199" x2="826" y2="199" stroke="#ffb547" marker-end="url(#ar2)"/>
+
+<!-- measurement -->
+<rect x="600" y="252" width="348" height="34" rx="5" fill="#0c1a26" stroke="#1d3b4d"/>
+<text x="774" y="274" fill="#7d92a8" font-size="11" text-anchor="middle">高压差分探头 / Rogowski 线圈 → 示波器（带宽 ≥200 MHz）· 反馈至 FPGA 闭环</text>
+<line x1="889" y1="234" x2="889" y2="250" stroke="#00e5ff" stroke-dasharray="3 3" marker-end="url(#ar)"/>
+</svg>
+</figure>
+
+<h3 id="m2">4.2 固态 Marx 发生器（主推方案）</h3>
+<figure>
+<figcaption>图 2 · 四级示意（实际 10 级）。上：并联充电母线；中：电容串联链；下：尾切与负载。</figcaption>
+<svg viewBox="0 0 920 420" xmlns="http://www.w3.org/2000/svg" font-family="Consolas,Microsoft YaHei,monospace">
+<rect x="0" y="0" width="920" height="420" fill="#070d15"/>
+<text x="16" y="24" fill="#4d6b84" font-size="11">CHARGE (parallel) — 虚线</text>
+<text x="16" y="38" fill="#4d6b84" font-size="11">DISCHARGE (series) — 实线</text>
+<!-- charge source -->
+<rect x="16" y="58" width="112" height="38" rx="5" fill="#0c1a26" stroke="#00e5ff"/>
+<text x="72" y="74" fill="#00e5ff" font-size="11" text-anchor="middle">V_CH</text>
+<text x="72" y="89" fill="#7d92a8" font-size="10" text-anchor="middle">2.2 kV DC</text>
+<!-- charge bus -->
+<line x1="128" y1="77" x2="700" y2="77" stroke="#00e5ff" stroke-dasharray="6 4"/>
+<text x="712" y="81" fill="#00e5ff" font-size="10">充电母线</text>
+<!-- ground bus -->
+<line x1="150" y1="268" x2="700" y2="268" stroke="#7d92a8" stroke-dasharray="5 4"/>
+<text x="712" y="272" fill="#7d92a8" font-size="10">GND</text>
+
+<!-- stages -->
+<g stroke="#eaf4ff" stroke-width="2" fill="none">
+<!-- stage caps at y=170 -->
+<line x1="160" y1="135" x2="160" y2="170"/>
+<line x1="146" y1="170" x2="174" y2="170"/>
+<line x1="146" y1="180" x2="174" y2="180"/>
+<line x1="160" y1="180" x2="160" y2="215"/>
+
+<line x1="310" y1="135" x2="310" y2="170"/>
+<line x1="296" y1="170" x2="324" y2="170"/>
+<line x1="296" y1="180" x2="324" y2="180"/>
+<line x1="310" y1="180" x2="310" y2="215"/>
+
+<line x1="460" y1="135" x2="460" y2="170"/>
+<line x1="446" y1="170" x2="474" y2="170"/>
+<line x1="446" y1="180" x2="474" y2="180"/>
+<line x1="460" y1="180" x2="460" y2="215"/>
+
+<line x1="610" y1="135" x2="610" y2="170"/>
+<line x1="596" y1="170" x2="624" y2="170"/>
+<line x1="596" y1="180" x2="624" y2="180"/>
+<line x1="610" y1="180" x2="610" y2="215"/>
+</g>
+<!-- cap labels -->
+<text x="160" y="160" fill="#37f5a0" font-size="11" text-anchor="middle">C1</text>
+<text x="310" y="160" fill="#37f5a0" font-size="11" text-anchor="middle">C2</text>
+<text x="460" y="160" fill="#37f5a0" font-size="11" text-anchor="middle">C3</text>
+<text x="610" y="160" fill="#37f5a0" font-size="11" text-anchor="middle">C4</text>
+<text x="160" y="205" fill="#7d92a8" font-size="9" text-anchor="middle">1 nF/2.2 kV</text>
+<text x="310" y="205" fill="#7d92a8" font-size="9" text-anchor="middle">1 nF/2.2 kV</text>
+<text x="460" y="205" fill="#7d92a8" font-size="9" text-anchor="middle">1 nF/2.2 kV</text>
+<text x="610" y="205" fill="#7d92a8" font-size="9" text-anchor="middle">1 nF/2.2 kV</text>
+
+<!-- charging resistors dashed from bus to cap tops -->
+<g stroke="#00e5ff" stroke-width="1.5" stroke-dasharray="4 3" fill="none">
+<line x1="160" y1="77" x2="160" y2="133"/>
+<line x1="310" y1="77" x2="310" y2="133"/>
+<line x1="460" y1="77" x2="460" y2="133"/>
+<line x1="610" y1="77" x2="610" y2="133"/>
+<line x1="160" y1="183" x2="160" y2="266"/>
+<line x1="310" y1="183" x2="310" y2="266"/>
+<line x1="460" y1="183" x2="460" y2="266"/>
+<line x1="610" y1="183" x2="610" y2="266"/>
+</g>
+<!-- Rc symbols (small boxes) -->
+<g fill="#0c1a26" stroke="#00e5ff" stroke-width="1.2">
+<rect x="153" y="96" width="14" height="22"/><rect x="303" y="96" width="14" height="22"/>
+<rect x="453" y="96" width="14" height="22"/><rect x="603" y="96" width="14" height="22"/>
+<rect x="153" y="226" width="14" height="22"/><rect x="303" y="226" width="14" height="22"/>
+<rect x="453" y="226" width="14" height="22"/><rect x="603" y="226" width="14" height="22"/>
+</g>
+<text x="172" y="112" fill="#00e5ff" font-size="9">Rc 1M</text>
+<text x="172" y="242" fill="#00e5ff" font-size="9">Rd 10k</text>
+
+<!-- series switches S1..S3: connect B_i to T_(i+1), routed above the next capacitor -->
+<g stroke="#ffb547" stroke-width="2" fill="none">
+<!-- S1: B1(160,215) -> T2(310,135) -->
+<line x1="160" y1="215" x2="160" y2="300"/>
+<line x1="160" y1="300" x2="196" y2="300"/>
+<line x1="196" y1="300" x2="224" y2="288"/>
+<line x1="224" y1="300" x2="280" y2="300"/>
+<line x1="280" y1="300" x2="280" y2="110"/>
+<line x1="280" y1="110" x2="310" y2="110"/>
+<line x1="310" y1="110" x2="310" y2="133"/>
+<!-- S2: B2(310,215) -> T3(460,135) -->
+<line x1="310" y1="215" x2="310" y2="300"/>
+<line x1="310" y1="300" x2="346" y2="300"/>
+<line x1="346" y1="300" x2="374" y2="288"/>
+<line x1="374" y1="300" x2="430" y2="300"/>
+<line x1="430" y1="300" x2="430" y2="110"/>
+<line x1="430" y1="110" x2="460" y2="110"/>
+<line x1="460" y1="110" x2="460" y2="133"/>
+<!-- S3: B3(460,215) -> T4(610,135) -->
+<line x1="460" y1="215" x2="460" y2="300"/>
+<line x1="460" y1="300" x2="496" y2="300"/>
+<line x1="496" y1="300" x2="524" y2="288"/>
+<line x1="524" y1="300" x2="580" y2="300"/>
+<line x1="580" y1="300" x2="580" y2="110"/>
+<line x1="580" y1="110" x2="610" y2="110"/>
+<line x1="610" y1="110" x2="610" y2="133"/>
+</g>
+<text x="210" y="318" fill="#ffb547" font-size="11" text-anchor="middle">S1</text>
+<text x="360" y="318" fill="#ffb547" font-size="11" text-anchor="middle">S2</text>
+<text x="510" y="318" fill="#ffb547" font-size="11" text-anchor="middle">S3</text>
+<text x="640" y="122" fill="#ffb547" font-size="10">光纤同步触发 ×10</text>
+
+<!-- output node T1 and B4 -->
+<circle cx="160" cy="135" r="4" fill="#eaf4ff"/>
+<text x="140" y="128" fill="#eaf4ff" font-size="10">T1 (+)</text>
+<line x1="610" y1="215" x2="700" y2="215" stroke="#eaf4ff" stroke-width="2"/>
+<circle cx="700" cy="215" r="4" fill="#eaf4ff"/>
+<text x="676" y="238" fill="#eaf4ff" font-size="10">B4 (输出)</text>
+
+<!-- load -->
+<line x1="700" y1="215" x2="790" y2="215" stroke="#eaf4ff" stroke-width="2"/>
+<line x1="790" y1="200" x2="790" y2="215" stroke="#eaf4ff" stroke-width="2"/>
+<line x1="778" y1="200" x2="802" y2="200" stroke="#eaf4ff" stroke-width="2"/>
+<line x1="778" y1="210" x2="802" y2="210" stroke="#eaf4ff" stroke-width="2"/>
+<line x1="790" y1="210" x2="790" y2="250" stroke="#eaf4ff" stroke-width="2"/>
+<line x1="782" y1="250" x2="798" y2="250" stroke="#eaf4ff" stroke-width="2"/>
+<line x1="785" y1="254" x2="795" y2="254" stroke="#eaf4ff" stroke-width="2"/>
+<line x1="788" y1="258" x2="792" y2="258" stroke="#eaf4ff" stroke-width="2"/>
+<text x="812" y="213" fill="#00e5ff" font-size="11">C_load 10 pF</text>
+<text x="812" y="230" fill="#7d92a8" font-size="9">→ V_out ≈ N·V_CH</text>
+
+<!-- tail cut switch -->
+<line x1="740" y1="215" x2="740" y2="250" stroke="#ff4d6d" stroke-width="2"/>
+<line x1="740" y1="250" x2="728" y2="238" stroke="#ff4d6d" stroke-width="2"/>
+<line x1="740" y1="268" x2="740" y2="262" stroke="#ff4d6d" stroke-width="2"/>
+<text x="700" y="286" fill="#ff4d6d" font-size="10">S_tail 尾切（+3 µs 触发）</text>
+
+<!-- annotations -->
+<text x="16" y="372" fill="#7d92a8" font-size="11">注：图中画出 4 级以示意；实际取 10 级 × 2.2 kV。充电时所有 Rc/Rd 使各电容并联至 V_CH；</text>
+<text x="16" y="392" fill="#7d92a8" font-size="11">触发时 S1…S10 同步导通，将前级负端接至后级正端，电容串联叠加；S_tail 在 3 µs 后放电形成脉宽。</text>
+</svg>
+</figure>
+
+<h3 id="m3">4.3 备选：半桥 + 脉冲升压变压器</h3>
+<figure>
+<figcaption>图 3 · 半桥 + 1:5 脉冲变压器。注意变比 1:5 时原边峰值电流 10 A，与需求中的"10 A"吻合。</figcaption>
+<svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg" font-family="Consolas,Microsoft YaHei,monospace">
+<rect x="0" y="0" width="900" height="340" fill="#070d15"/>
+<!-- bus -->
+<line x1="120" y1="62" x2="330" y2="62" stroke="#eaf4ff" stroke-width="2"/>
+<text x="126" y="52" fill="#eaf4ff" font-size="12">+V_bus = 4 kV</text>
+<line x1="120" y1="270" x2="420" y2="270" stroke="#eaf4ff" stroke-width="2"/>
+<text x="126" y="288" fill="#7d92a8" font-size="11">GND</text>
+<!-- bus capacitor -->
+<line x1="180" y1="62" x2="180" y2="92" stroke="#37f5a0" stroke-width="2"/>
+<line x1="166" y1="92" x2="194" y2="92" stroke="#37f5a0" stroke-width="2"/>
+<line x1="166" y1="102" x2="194" y2="102" stroke="#37f5a0" stroke-width="2"/>
+<line x1="180" y1="102" x2="180" y2="130" stroke="#37f5a0" stroke-width="2"/>
+<line x1="166" y1="130" x2="194" y2="130" stroke="#37f5a0" stroke-width="2"/>
+<line x1="166" y1="140" x2="194" y2="140" stroke="#37f5a0" stroke-width="2"/>
+<line x1="180" y1="140" x2="180" y2="270" stroke="#37f5a0" stroke-width="2"/>
+<text x="200" y="108" fill="#37f5a0" font-size="10">C_bus 分压</text>
+<!-- Q1 Q2 -->
+<rect x="250" y="100" width="66" height="48" rx="5" fill="#201208" stroke="#ffb547"/>
+<text x="283" y="120" fill="#ffb547" font-size="12" text-anchor="middle">Q1</text>
+<text x="283" y="138" fill="#7d92a8" font-size="9" text-anchor="middle">SiC 1700V</text>
+<line x1="283" y1="62" x2="283" y2="100" stroke="#eaf4ff" stroke-width="2"/>
+<line x1="283" y1="148" x2="283" y2="172" stroke="#eaf4ff" stroke-width="2"/>
+
+<rect x="250" y="172" width="66" height="48" rx="5" fill="#201208" stroke="#ffb547"/>
+<text x="283" y="192" fill="#ffb547" font-size="12" text-anchor="middle">Q2</text>
+<text x="283" y="210" fill="#7d92a8" font-size="9" text-anchor="middle">SiC 1700V</text>
+<line x1="283" y1="220" x2="283" y2="270" stroke="#eaf4ff" stroke-width="2"/>
+<circle cx="283" cy="160" r="4" fill="#eaf4ff"/>
+<text x="300" y="165" fill="#eaf4ff" font-size="10">半桥中点</text>
+<!-- gate drives -->
+<rect x="120" y="104" width="100" height="38" rx="5" fill="#0c1a26" stroke="#1d3b4d"/>
+<text x="170" y="128" fill="#7d92a8" font-size="10" text-anchor="middle">光纤隔离驱动</text>
+<line x1="220" y1="123" x2="246" y2="123" stroke="#ffb547" marker-end="url(#ar3)"/>
+<rect x="120" y="176" width="100" height="38" rx="5" fill="#0c1a26" stroke="#1d3b4d"/>
+<text x="170" y="200" fill="#7d92a8" font-size="10" text-anchor="middle">光纤隔离驱动</text>
+<line x1="220" y1="195" x2="246" y2="195" stroke="#ffb547" marker-end="url(#ar3)"/>
+<defs><marker id="ar3" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#ffb547"/></marker></defs>
+<!-- transformer -->
+<line x1="283" y1="160" x2="400" y2="160" stroke="#eaf4ff" stroke-width="2"/>
+<path d="M400,120 q-18,10 0,20 q18,10 0,20 q-18,10 0,20 q18,10 0,20" stroke="#00e5ff" stroke-width="2" fill="none"/>
+<path d="M450,120 q18,10 0,20 q-18,10 0,20 q18,10 0,20 q-18,10 0,20" stroke="#00e5ff" stroke-width="2" fill="none"/>
+<line x1="422" y1="112" x2="422" y2="208" stroke="#7d92a8" stroke-width="3"/>
+<line x1="428" y1="112" x2="428" y2="208" stroke="#7d92a8" stroke-width="3"/>
+<text x="425" y="230" fill="#00e5ff" font-size="11" text-anchor="middle">T1 1:5</text>
+<text x="425" y="246" fill="#7d92a8" font-size="9" text-anchor="middle">脉冲变压器</text>
+<!-- secondary to load -->
+<line x1="450" y1="120" x2="620" y2="120" stroke="#eaf4ff" stroke-width="2"/>
+<line x1="620" y1="120" x2="620" y2="160" stroke="#eaf4ff" stroke-width="2"/>
+<line x1="606" y1="160" x2="634" y2="160" stroke="#eaf4ff" stroke-width="2"/>
+<line x1="606" y1="170" x2="634" y2="170" stroke="#eaf4ff" stroke-width="2"/>
+<line x1="620" y1="170" x2="620" y2="270" stroke="#eaf4ff" stroke-width="2"/>
+<line x1="450" y1="200" x2="620" y2="200" stroke="#eaf4ff" stroke-width="2"/>
+<text x="640" y="170" fill="#00e5ff" font-size="11">C_load 10 pF</text>
+<text x="640" y="188" fill="#eaf4ff" font-size="12">20 kV</text>
+<!-- notes -->
+<text x="16" y="312" fill="#7d92a8" font-size="11">脉宽由 Q1 导通时间（3 µs）直接设定；上升沿受变压器漏感 Lk 与副边绕组电容限制，需纳米晶磁芯 + 低漏感绕制。</text>
+<text x="16" y="330" fill="#ff4d6d" font-size="11">风险：1:5 时原边峰值 10 A；变压器分布参数易使 100 ns 前沿出现振铃，须 LTspice 预研 + 吸收网络。</text>
+</svg>
+</figure>
+
+<h3 id="m4">4.4 光纤隔离栅极驱动与保护</h3>
+<figure>
+<figcaption>图 4 · 每个 Marx 级共用此驱动单元。CMTI &gt;100 kV/µs，负偏压关断，退饱和过流保护。</figcaption>
+<svg viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" font-family="Consolas,Microsoft YaHei,monospace">
+<rect x="0" y="0" width="900" height="280" fill="#070d15"/>
+<rect x="20" y="96" width="120" height="52" rx="5" fill="#0c1a26" stroke="#1d3b4d"/>
+<text x="80" y="118" fill="#c9d8e8" font-size="11" text-anchor="middle">FPGA</text>
+<text x="80" y="136" fill="#7d92a8" font-size="10" text-anchor="middle">同步触发</text>
+<!-- fiber -->
+<line x1="140" y1="122" x2="230" y2="122" stroke="#ffb547" stroke-width="2" stroke-dasharray="5 3"/>
+<text x="185" y="112" fill="#ffb547" font-size="10" text-anchor="middle">光纤</text>
+<rect x="230" y="88" width="170" height="68" rx="5" fill="#0c1a26" stroke="#00e5ff"/>
+<text x="315" y="110" fill="#00e5ff" font-size="11" text-anchor="middle">光纤接收 + 隔离驱动</text>
+<text x="315" y="128" fill="#7d92a8" font-size="9" text-anchor="middle">CMTI &gt;100 kV/µs</text>
+<text x="315" y="146" fill="#7d92a8" font-size="9" text-anchor="middle">+15 V / −4 V 关断</text>
+<!-- Rg -->
+<line x1="400" y1="122" x2="430" y2="122" stroke="#eaf4ff" stroke-width="2"/>
+<rect x="430" y="112" width="34" height="20" fill="#0c1a26" stroke="#eaf4ff"/>
+<text x="447" y="126" fill="#eaf4ff" font-size="9" text-anchor="middle">Rg</text>
+<line x1="464" y1="122" x2="520" y2="122" stroke="#eaf4ff" stroke-width="2"/>
+<!-- Miller clamp -->
+<line x1="490" y1="122" x2="490" y2="160" stroke="#37f5a0" stroke-width="1.5" stroke-dasharray="4 3"/>
+<rect x="452" y="160" width="100" height="26" rx="4" fill="#0a2019" stroke="#37f5a0"/>
+<text x="502" y="177" fill="#37f5a0" font-size="9" text-anchor="middle">米勒钳位</text>
+<!-- MOSFET -->
+<line x1="520" y1="122" x2="560" y2="122" stroke="#eaf4ff" stroke-width="2"/>
+<line x1="580" y1="86" x2="580" y2="158" stroke="#eaf4ff" stroke-width="3"/>
+<line x1="560" y1="100" x2="580" y2="100" stroke="#eaf4ff" stroke-width="2"/>
+<line x1="560" y1="144" x2="580" y2="144" stroke="#eaf4ff" stroke-width="2"/>
+<line x1="580" y1="100" x2="580" y2="94" stroke="#eaf4ff" stroke-width="2"/>
+<line x1="580" y1="158" x2="580" y2="164" stroke="#eaf4ff" stroke-width="2"/>
+<text x="600" y="112" fill="#eaf4ff" font-size="11">D (漏极)</text>
+<text x="600" y="156" fill="#eaf4ff" font-size="11">S (源极)</text>
+<text x="566" y="80" fill="#ffb547" font-size="11" text-anchor="middle">SiC MOSFET</text>
+<!-- desat -->
+<line x1="580" y1="94" x2="660" y2="94" stroke="#ff4d6d" stroke-width="1.5"/>
+<rect x="660" y="78" width="150" height="34" rx="4" fill="#250d15" stroke="#ff4d6d"/>
+<text x="735" y="92" fill="#ff4d6d" font-size="10" text-anchor="middle">退饱和检测 / 过流</text>
+<text x="735" y="106" fill="#7d92a8" font-size="9" text-anchor="middle">&gt;2 µs 关断 + 软关断</text>
+<line x1="660" y1="140" x2="400" y2="140" stroke="#ff4d6d" stroke-width="1.5" stroke-dasharray="4 3"/>
+<text x="520" y="156" fill="#ff4d6d" font-size="9">故障回报封锁</text>
+<!-- notes -->
+<text x="20" y="230" fill="#7d92a8" font-size="11">关键：栅极驱动电阻 Rg 与开关米勒电容是影响上升沿的最大因素（见《纳秒上升沿同轴型固态 Marx》仿真结论）。</text>
+<text x="20" y="252" fill="#7d92a8" font-size="11">每级驱动电源悬浮于该级电位，须用光纤而非电缆传触发；驱动板与高压端之间爬电距离 ≥ 对应 2.2 kV 等级。</text>
+</svg>
+</figure>
+
+<h3 id="m5">4.5 时序波形</h3>
+<figure>
+<figcaption>图 5 · 理想时序：100 ns 上升 → 3 µs 平顶 → 尾切下降；负载电流仅在边沿出现尖峰。</figcaption>
+<svg viewBox="0 0 900 360" xmlns="http://www.w3.org/2000/svg" font-family="Consolas,Microsoft YaHei,monospace">
+<rect x="0" y="0" width="900" height="360" fill="#070d15"/>
+<!-- axes -->
+<line x1="90" y1="40" x2="90" y2="300" stroke="#1b2b3d"/>
+<line x1="90" y1="300" x2="860" y2="300" stroke="#1b2b3d"/>
+<!-- time ticks: 0 at 90, 5us at 850 -->
+<g stroke="#1b2b3d" stroke-dasharray="2 4">
+<line x1="242" y1="40" x2="242" y2="300"/><line x1="394" y1="40" x2="394" y2="300"/>
+<line x1="546" y1="40" x2="546" y2="300"/><line x1="698" y1="40" x2="698" y2="300"/>
+</g>
+<g fill="#4d6b84" font-size="10" text-anchor="middle">
+<text x="90" y="316">0</text><text x="242" y="316">1 µs</text><text x="394" y="316">2 µs</text>
+<text x="546" y="316">3 µs</text><text x="698" y="316">4 µs</text><text x="850" y="316">5 µs</text>
+</g>
+<!-- trigger row -->
+<text x="16" y="76" fill="#7d92a8" font-size="11">触发</text>
+<path d="M90,90 L100,90 L100,64 L126,64 L126,90 L860,90" stroke="#7d92a8" stroke-width="2" fill="none"/>
+<!-- gate row -->
+<text x="16" y="132" fill="#ffb547" font-size="11">门极</text>
+<path d="M90,148 L98,148 L98,118 L546,118 L546,148 L860,148" stroke="#ffb547" stroke-width="2" fill="none"/>
+<text x="300" y="114" fill="#ffb547" font-size="10">3 µs 导通</text>
+<!-- voltage row -->
+<text x="16" y="196" fill="#00e5ff" font-size="11">V_out</text>
+<path d="M90,230 L105,230 L105,172 L546,172 L560,230 L860,230" stroke="#00e5ff" stroke-width="2.5" fill="none"/>
+<text x="300" y="166" fill="#00e5ff" font-size="11">20 kV 平顶</text>
+<!-- rise bracket -->
+<line x1="90" y1="248" x2="105" y2="248" stroke="#37f5a0" stroke-width="1"/>
+<line x1="90" y1="244" x2="90" y2="252" stroke="#37f5a0"/>
+<line x1="105" y1="244" x2="105" y2="252" stroke="#37f5a0"/>
+<text x="118" y="252" fill="#37f5a0" font-size="10">100 ns</text>
+<!-- fwhm bracket -->
+<line x1="105" y1="262" x2="553" y2="262" stroke="#37f5a0" stroke-width="1"/>
+<line x1="105" y1="258" x2="105" y2="266" stroke="#37f5a0"/>
+<line x1="553" y1="258" x2="553" y2="266" stroke="#37f5a0"/>
+<text x="300" y="277" fill="#37f5a0" font-size="10" text-anchor="middle">FWHM ≈ 3 µs</text>
+<!-- load current row -->
+<text x="16" y="290" fill="#ff4d6d" font-size="11">I_load</text>
+<path d="M90,286 L96,286 L96,272 L108,272 L108,286 L546,286 L552,298 L560,286 L860,286" stroke="#ff4d6d" stroke-width="2" fill="none"/>
+<text x="120" y="268" fill="#ff4d6d" font-size="9">≈2 A 尖峰</text>
+<text x="330" y="280" fill="#ff4d6d" font-size="9">平顶 dv/dt≈0 → I≈0</text>
+<text x="660" y="330" fill="#7d92a8" font-size="10">注：下降沿由尾切开关决定，同样产生负向位移电流尖峰。</text>
+</svg>
+</figure>
+
+<h2 id="s5">§5 关键器件与 BOM 建议</h2>
+<p class="lead">以下为预研选型的起点，具体型号需按供货渠道与实际样品验证。数量按 10 级 Marx 估算。</p>
+<table>
+<thead><tr><th style="width:16%">类别</th><th style="width:26%">建议规格</th><th class="c" style="width:8%">数量</th><th>选型要点</th></tr></thead>
+<tbody>
+<tr><td>主放电开关</td><td>1700 V SiC MOSFET<br>（如 Wolfspeed C3M 系列 / 国产同级）</td><td class="c">10–20</td><td>每级 1 只，耐压裕度不足时 2 只串联；低 Q<sub>g</sub>、低 C<sub>oss</sub> 优先；峰值电流 ≥20 A</td></tr>
+<tr><td>储能电容</td><td>2.2 kV / 1 nF 无感高压陶瓷或薄膜</td><td class="c">10</td><td>低 ESR / 低 ESL；电压裕度 ≥1.5×；陶瓷需注意直流偏压容量衰减</td></tr>
+<tr><td>充电电阻 / 二极管</td><td>1 MΩ 高压电阻 或 3 kV 快恢复二极管</td><td class="c">10</td><td>用二极管代替电阻可提升重频能力，见 CAEP 文献</td></tr>
+<tr><td>均压网络</td><td>并联均压电阻 + RC 缓冲</td><td class="c">10 组</td><td>串联开关静态/动态均压，防止分压不均击穿</td></tr>
+<tr><td>尾切开关</td><td>3 kV SiC MOSFET 或 IGBT</td><td class="c">1–2</td><td>低 R<sub>ds(on)</sub>，用于 3 µs 后快速放电</td></tr>
+<tr><td>光纤隔离驱动</td><td>隔离 ≥5 kV<sub>DC</sub>，CMTI ≥100 kV/µs<br>+15 V / −4 V 输出</td><td class="c">10–20</td><td>可选基于 TI UCC21750 等自研，或采购成熟驱动板</td></tr>
+<tr><td>充电电源</td><td>0–2.2 kV 可调，≥10 mA，远程感测</td><td class="c">1</td><td class="hi">建议外购，不自制</td></tr>
+<tr><td>高压探头</td><td>≥200 MHz，1000:1 差分探头<br>（如 Tektronix THDP0200 级）</td><td class="c">1</td><td>测量 100 ns 前沿必需；普通万用表/低压探头不可用</td></tr>
+<tr><td>电流测量</td><td>Rogowski 线圈 或 Pearson 电流互感器</td><td class="c">1</td><td>带宽 ≥100 MHz，用于验证 1–2 A 位移电流</td></tr>
+<tr><td>时序控制</td><td>FPGA / 延时发生器，分辨率 ≤10 ns</td><td class="c">1</td><td>产生主触发与 +3 µs 尾切触发</td></tr>
+</tbody>
+</table>
+
+<h2 id="s6">§6 驱动、保护与控制</h2>
+<ul class="clean">
+<li><b>同步触发：</b>所有 Marx 级开关必须同步导通，skew 建议 &lt;5 ns。用 FPGA 扇出 → 光纤分配 → 每级独立驱动，避免电缆引入共模耦合。</li>
+<li><b>栅极电阻 R<sub>g</sub>：</b>直接影响开通速度。R<sub>g</sub> 过小引起振铃与过冲，过大则前沿变慢。需按实测波形折中，建议从 10 Ω 起扫。</li>
+<li><b>米勒钳位与负偏压：</b>关断时 −3 ~ −5 V 负偏压 + 有源米勒钳位，防止 dv/dt 误导通。</li>
+<li><b>退饱和过流保护：</b>检测 V<sub>DS</sub> 异常升高，&gt;2 µs 后软关断，并回报 FPGA 封锁后续触发。</li>
+<li><b>尾切时序：</b>主触发后精确 3 µs 发出尾切信号，其抖动直接决定脉宽抖动。用同一 FPGA 时钟计数，不要用模拟延时。</li>
+<li><b>闭环监视：</b>高压探头与电流互感器回读至示波器/ADC，用于幅值闭环校准与异常保护。</li>
+</ul>
+
+<h2 id="s7">§7 布局、绝缘与结构</h2>
+<ul class="clean">
+<li><b>空气间隙：</b>20 kV 峰值在标准大气下建议 ≥50–80 mm；高原/潮湿环境需加大。避免尖角，电极做圆角或加均压环。</li>
+<li><b>爬电距离：</b>PCB 上 20 kV 等级建议 ≥100–200 mm，或采用灌封（硅胶/环氧树脂）缩短。分层开槽是有效手段。</li>
+<li><b>同轴输出：</b>Marx 输出到负载用同轴结构，特性阻抗尽量连续，减少反射与振铃。文献表明同轴输出 + 双并联开关路径可显著改善前沿。</li>
+<li><b>分区：</b>低压控制区、栅极驱动区、高压堆区物理隔离，地平面单点连接。光纤穿过隔离边界，不用电平转换电缆。</li>
+<li><b>散热：</b>单次/低重频下功耗极小（2 mJ × 重频），重点考虑充电电阻与均压电阻的稳态功耗。</li>
+<li><b>机械：</b>高压堆建议模块化，每级可单独拆卸测试；外壳接地并加安全联锁。</li>
+</ul>
+
+<h2 id="s8">§8 调试流程（逐级升压，严禁跳步）</h2>
+<ol class="steps">
+<li><b>纯低压验证：</b>充电电压降到 5 V，用示波器检查 10 路触发 skew、门极波形、3 µs 时序。</li>
+<li><b>单级充电：</b>逐级升充电电压到 2.2 kV，测量每级电容实际电压与一致性，确认均压。</li>
+<li><b>单级放电：</b>断开后续级，用假负载（如 1 kΩ）验证单级开关波形、前沿与振铃。</li>
+<li><b>多级串联：</b>从 2 级逐步增加到 10 级，每步测输出幅值与前沿，确认线性叠加。</li>
+<li><b>带载测试：</b>接入 10 pF 等效负载，用高压探头 + Rogowski 测 V/I 波形，核对 20 kV / 100 ns / 3 µs。</li>
+<li><b>尾切校准：</b>微调尾切延时，使 FWHM 精确为 3 µs，记录抖动。</li>
+<li><b>老化与复核：</b>连续触发数百次，检查幅值漂移、温升与绝缘状态。</li>
+</ol>
+
+<h2 id="s9">§9 安全规范</h2>
+<div class="box danger"><b>⚠ 20 kV 是致命电压 —— 以下为硬性要求</b>
+<ul class="clean" style="margin-bottom:0">
+<li>高压区必须封闭并接地，门盖加装安全联锁，开盖自动切断充电并放电。</li>
+<li>操作前使用接地放电棒对各储能电容逐极放电，确认残压 &lt;50 V 后方可接触。</li>
+<li>始终单手操作，站在绝缘垫上，佩戴符合等级的高压绝缘手套。</li>
+<li>断电后电容经泄放电阻放电，等待 &gt;5 倍时间常数再开机壳。</li>
+<li>禁止空载开机（Pockels cell 未接时输出可能异常升高）。</li>
+<li>示波器探头、接地线、夹具的额定电压必须覆盖 20 kV，禁止用普通探头。</li>
+<li>两人作业制，一人操作一人监护；现场配备急救设备与明确断电流程。</li>
+</ul>
+</div>
+
+<h2 id="s10">§10 参考文献与术语</h2>
+<h3>10.1 参考文献</h3>
+<ul class="clean">
+<li>李玺钦, 吴红光, 栾崇彪, 等. <b>基于 MOSFET 的纳秒级全固态脉冲源设计</b>[J]. 强激光与粒子束, 2017, 29(4): 045002. （5 级 ×5 MOSFET 串联，4 kV 充电，输出 &gt;20 kV，前沿 &lt;10 ns，重频 1 Hz–1 kHz）</li>
+<li><b>纳秒上升沿同轴型固态 Marx 发生器的研究与设计</b>[J]. 强激光与粒子束. （LTspice 寄生参数仿真：串联寄生电感、栅极驱动电阻、米勒电容是上升沿主要限制因素）</li>
+<li><b>基于 SiC MOSFET 的纳秒级脉冲电源研制</b>（综述）. （对比 Marx / 传输线 / 串联开关方案，指出 Marx 供电电压低、级数可高的优势）</li>
+<li>一种新型的双极性 Marx 高重频脉冲发生器. （0–±5 kV，200 ns–10 µs 脉宽，证明固态 Marx 可做 µs 级脉宽）</li>
+<li>FID GmbH — <a href="https://fidtech.com/pockels-cell-drivers/" target="_blank">Pockels Cell Drivers</a>：100 V–20 kV+，0.1–1000 ns，抖动 &lt;20 ps。</li>
+<li>TEO Technology — <a href="https://teo.technology/pockels-cell-drivers" target="_blank">PCD Series</a>：梯形/矩形脉冲，上升沿 &lt;2 ns。</li>
+<li>DEI / Berkeley Nucleonics — <a href="http://berkeleynucleonics.com/dei-home.html" target="_blank">Pulsers &amp; HV Supplies</a>：容性负载优化，内置 V/I 监视。</li>
+</ul>
+
+<h3>10.2 术语表</h3>
+<table>
+<thead><tr><th style="width:20%">术语</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>LDLS</td><td>Laser-Driven Light Source，激光驱动光源。用激光轰击靶材（如氙）产生等离子体发光，常用于深紫外/宽带光谱。</td></tr>
+<tr><td>Pockels cell</td><td>普克尔斯盒，电光晶体器件，等效为几 pF–几十 pF 的纯电容，需纳秒级高压脉冲驱动。</td></tr>
+<tr><td>Marx generator</td><td>马克思发生器。电容并联充电、串联放电，输出为单级电压 × 级数。</td></tr>
+<tr><td>FWHM</td><td>Full Width at Half Maximum，半高全宽，脉冲幅值一半处的宽度。</td></tr>
+<tr><td>尾切 / crowbar</td><td>在设定时刻强制放电的开关，用于精确终止脉冲、形成脉宽。</td></tr>
+<tr><td>CMTI</td><td>Common-Mode Transient Immunity，共模瞬态抗扰度，高压隔离驱动关键指标。</td></tr>
+<tr><td>退饱和 (Desat)</td><td>功率器件过流时 V<sub>DS</sub> 异常升高，据此检测并实施保护。</td></tr>
+</tbody>
+</table>
+
+<div class="footer">
+AIMaker-Lab · LDLS 高压脉冲电源知识库 · 版本 1.0 · 2026-12-08<br>
+本文件为预研参考，不构成工程认证。实际硬件须经电气安全评审与逐级验证。
+</div>
+
+</main>
+</div>
+</body>
+</html>

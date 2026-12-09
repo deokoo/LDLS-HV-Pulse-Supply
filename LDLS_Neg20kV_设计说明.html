@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LDLS 负高压脉冲电源 · 重新设计说明</title>
+<style>
+:root{
+  --bg:#070d15; --panel:#0c1722; --line:#1c3447; --cyan:#00e5ff; --green:#37f5a0;
+  --amber:#ffb547; --red:#ff4d6d; --text:#eaf4ff; --muted:#7d92a8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Microsoft YaHei","Segoe UI",Consolas,monospace;line-height:1.65}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 24px 80px}
+h1{font-size:28px;margin:0 0 6px;color:var(--cyan);letter-spacing:.5px}
+.sub{color:var(--muted);font-size:14px;margin-bottom:28px}
+h2{font-size:19px;margin:32px 0 12px;padding-left:12px;border-left:3px solid var(--cyan);color:var(--cyan)}
+h3{font-size:15px;color:var(--green);margin:20px 0 8px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin:14px 0}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#102233;color:var(--cyan);font-weight:600}
+tr:nth-child(even) td{background:#0a1420}
+code{color:var(--amber);background:#0a1420;padding:1px 5px;border-radius:3px}
+.warn{border-left:3px solid var(--red);background:#1a0e14}
+.ok{border-left:3px solid var(--green);background:#0c1c18}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.metric{font-size:24px;color:var(--green);font-weight:700}
+.metric small{font-size:12px;color:var(--muted);font-weight:400}
+ul{margin:8px 0 0 18px;padding:0}
+li{margin:5px 0}
+.imgbox{background:#050b12;border:1px solid var(--line);border-radius:8px;padding:12px;text-align:center;margin:14px 0}
+.imgbox img{max-width:100%;height:auto}
+.footer{color:var(--muted);font-size:12px;margin-top:40px;border-top:1px solid var(--line);padding-top:16px}
+.tag{display:inline-block;border:1px solid var(--line);border-radius:12px;padding:2px 9px;font-size:11px;color:var(--muted);margin-right:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>LDLS 负高压脉冲电源 · 重新设计说明</h1>
+  <div class="sub">版本 B · 2026-12-08 · 按 −20 kV / 3 µs ±5% / 100 ns / 100 Hz 指标重做</div>
+
+  <div class="card warn">
+    <strong>重要说明：</strong>此前 10 级 Marx 草图不满足本指标，已废弃作为工程依据。本设计改用
+    <strong>16 级串联 SiC 恒流充电 + RC 衰减整形</strong>，专门解决负极性、器件耐压、100 ns 前沿与 3 µs 半高宽之间的冲突。
+    这是原理设计，尚未完成 SPICE/PCB 寄生参数验证与高压安全评审，不可直接上电或打样。
+  </div>
+
+  <h2>1. 正式设计指标</h2>
+  <table>
+    <tr><th>参数</th><th>指标</th><th>备注</th></tr>
+    <tr><td>输出极性</td><td>负高压脉冲</td><td>相对系统 GND 为负</td></tr>
+    <tr><td>峰值输出电压</td><td><code>−20 kV</code></td><td>负载端峰值</td></tr>
+    <tr><td>负载</td><td><code>10 pF</code></td><td>含电缆寄生，目标 8～12 pF</td></tr>
+    <tr><td>负载电流峰值</td><td>1 A 量级</td><td>本设计取 <code>2.0 A</code> 恒流前沿</td></tr>
+    <tr><td>上升沿</td><td><code>≤100 ns</code></td><td>0→−20 kV 线性斜坡</td></tr>
+    <tr><td>半高宽 FWHM</td><td><code>3 µs ±5%</code></td><td>2.85～3.15 µs</td></tr>
+    <tr><td>重复频率</td><td><code>100 Hz</code></td><td>本版设计基线</td></tr>
+    <tr><td>单脉冲负载储能</td><td><code>2.0 mJ</code></td><td>½CV²</td></tr>
+    <tr><td>单脉冲电荷</td><td><code>200 nC</code></td><td>CV</td></tr>
+    <tr><td>负载平均功耗</td><td><code>0.2 W</code></td><td>2 mJ × 100 Hz</td></tr>
+  </table>
+
+  <h2>2. 为什么放弃原 Marx 草图</h2>
+  <table>
+    <tr><th>问题</th><th>原草图</th><th>后果</th></tr>
+    <tr><td>输出极性</td><td>正高压</td><td>与 −20 kV 不符，电容充电方向与输出定义都要重做</td></tr>
+    <tr><td>单级开关耐压</td><td>2.2 kV/级配 1700 V MOSFET</td><td>无裕量，关断尖峰即可能击穿</td></tr>
+    <tr><td>充电二极管</td><td>UF1007（1 kV）</td><td>反向耐压不足</td></tr>
+    <tr><td>尾切开关</td><td>单只 1700 V MOSFET 跨 20 kV</td><td>不可能实现</td></tr>
+    <tr><td>储能电容</td><td>10×1 nF → 100 pF 等效</td><td>与 10 pF 负载严重失配，能量/电流/电压分配都不对</td></tr>
+    <tr><td>脉宽</td><td>仅文字标注“3 µs 后尾切”</td><td>没有形成 FWHM 3 µs 的可验证波形</td></tr>
+  </table>
+
+  <h2>3. 新拓扑：恒流充电 + RC 衰减</h2>
+  <div class="grid">
+    <div class="card">
+      <h3>充电阶段：0～100 ns</h3>
+      <p>16 只 <code>SCT2750NYTB</code>（1700 V / 14 A pulse）串联构成高压侧恒流调节器。控制环路把负载电流稳定在 <code>2.0 A</code>。</p>
+      <p class="metric">I = C·dV/dt<small> = 10 pF × 20 kV / 100 ns = 2.0 A</small></p>
+      <p>负载电压线性下降到 −20 kV。由于串联级数为 16，关断时总耐压 <code>27.2 kV</code>，高于 −23 kV 母线。</p>
+    </div>
+    <div class="card">
+      <h3>脉宽阶段：100 ns 后</h3>
+      <p>恒流堆栈关断，负载经 <code>RD = 425.6 kΩ</code> 指数放电：</p>
+      <p class="metric">τ = RD·CL = 4.256 µs</p>
+      <p>计入 100 ns 前沿的半高 crossing 后，FWHM 恰为 <code>3.00 µs</code>。标准 1% 电阻取 <code>425 kΩ</code> 或 <code>430 kΩ</code> 均在 ±5% 内。</p>
+    </div>
+  </div>
+
+  <div class="imgbox">
+    <img src="LDLS_Neg20kV_waveform.svg" alt="−20kV 脉冲波形验证图">
+    <div class="sub">理想模型波形：100 ns 线性前沿 + RC 指数衰减，FWHM = 3.00 µs。</div>
+  </div>
+
+  <h2>4. 关键计算</h2>
+  <table>
+    <tr><th>量</th><th>公式</th><th>结果</th></tr>
+    <tr><td>负载储能</td><td>E = ½ C V²</td><td>2.0 mJ</td></tr>
+    <tr><td>负载电荷</td><td>Q = C V</td><td>200 nC</td></tr>
+    <tr><td>恒流前沿</td><td>I = Q / t<sub>r</sub></td><td>2.0 A</td></tr>
+    <tr><td>RC 时间常数</td><td>τ = (FWHM − t<sub>r</sub>/2) / ln2</td><td>4.256 µs</td></tr>
+    <tr><td>放电电阻</td><td>RD = τ / C</td><td>425.6 kΩ</td></tr>
+    <tr><td>单级关断电压</td><td>23 kV / 16</td><td>1.44 kV &lt; 1.7 kV</td></tr>
+    <tr><td>母线电容压降</td><td>ΔV = Q / C<sub>buf</sub></td><td>1 nF 时 200 V（&lt;1%）</td></tr>
+    <tr><td>100 Hz 平均功率</td><td>P = E × PRR</td><td>0.2 W（负载）</td></tr>
+  </table>
+
+  <h2>5. 主要器件与 BOM 基线</h2>
+  <table>
+    <tr><th>位号</th><th>器件 / 参数</th><th>作用</th></tr>
+    <tr><td>Q1…Q16</td><td>ROHM SCT2750NYTB，1700 V / 14 A pulse / Qg 17 nC</td><td>16 级串联恒流开关堆栈</td></tr>
+    <tr><td>U1（×16）</td><td>STGAP2SCM，4 A / 约 1700 V 隔离，带米勒钳位</td><td>每级浮置栅极驱动；隔离值不是对 20 kV 系统的安全防护能力</td></tr>
+    <tr><td>RG_ON / RG_OFF</td><td>10 Ω / 2.2 Ω</td><td>开通/关断栅极电阻</td></tr>
+    <tr><td>R_BLEED</td><td>1 MΩ / 2 kV</td><td>静态均压</td></tr>
+    <tr><td>C_DYN</td><td>100 pF / 2 kV</td><td>动态均压</td></tr>
+    <tr><td>C1</td><td>1 nF / 25 kV 脉冲电容</td><td>本地缓冲，提供 2 A 前沿电流</td></tr>
+    <tr><td>D1</td><td>30 kV / 100 mA 快恢复高压二极管，如 2CL2FP / UX-F30B 类</td><td>缓冲电容充电隔离</td></tr>
+    <tr><td>R1</td><td>100 kΩ / 5 W</td><td>缓冲电容慢充电限流</td></tr>
+    <tr><td>RD</td><td>425 kΩ / 30 kV / 1% / ≥5 W 脉冲电阻</td><td>决定 FWHM</td></tr>
+    <tr><td>R2</td><td>10 mΩ / 1 W</td><td>负载回路电流采样</td></tr>
+    <tr><td>D2</td><td>22 kV TVS / 火花间隙</td><td>输出过压保护</td></tr>
+    <tr><td>HV 电源</td><td>−23 kV DC / ≥10 mA，带联锁</td><td>缓冲电容再充电</td></tr>
+  </table>
+
+  <h2>6. 控制与保护</h2>
+  <ul>
+    <li>FPGA 产生 100 Hz 触发、2 A 电流给定、100 ns 充电窗与故障锁存。</li>
+    <li>16 路栅极信号经光纤隔离，触发抖动目标 &lt;5 ns；每级驱动电源浮置 +15 V / −5 V。</li>
+    <li>母线 shunt + &gt;10 MHz 隔离放大器实现恒流调节与过流比较；<strong>STGAP2SCM 本身没有 DESAT 引脚</strong>，过流保护必须外部实现。</li>
+    <li>STGAP2SCM 的隔离额定值约 1700 V，不是 5 kV；相邻级间稳态电位差约 1.44 kV，仍需按器件资料核对工作电压、加强绝缘与瞬态绝缘配合。它<strong>不能</strong>被视为控制侧与 20 kV 危险电压之间的安全隔离屏障。</li>
+    <li>关断尖峰由主回路 RCD/RC 吸收；输出用 1000:1 补偿分压或 20 kV 高压探头测量。</li>
+    <li>必须具备高压联锁、放电棒、双人操作与安全评审；20 kV 为致命电压。</li>
+  </ul>
+
+  <h2>7. 图纸与验证结果</h2>
+  <div class="card ok">
+    <strong>KiCad 工程：</strong><code>LDLS_Neg20kV.kicad_pro</code><br>
+    根原理图 <code>LDLS_Neg20kV.kicad_sch</code> 包含两个层次页：<code>Main Power</code> 与 <code>Stack Detail</code>。<br>
+    独立原理图：<code>LDLS_Neg20kV_Main.kicad_sch</code>、<code>LDLS_Neg20kV_StackDetail.kicad_sch</code>。<br>
+    <strong>ERC：</strong>主回路 0 项；单级详图仅 1 条 <code>lib_symbol_mismatch</code> 警告（脚本隐藏了符号自带引脚名，与官方库不完全一致，不影响电气连接）；层次工程 0 error。<br>
+    <strong>网表：</strong>13 个实际元件、15 个网络；PDF/SVG/网表均已导出。
+  </div>
+
+  <h2>8. 尚未完成、必须继续的工作</h2>
+  <div class="card warn">
+    <ul>
+      <li>16 级串联 MOSFET 的<strong>有源均压与同步驱动</strong>需要单独做控制板与光纤分配板；当前详图只给出单级电路。</li>
+      <li>恒流环路的稳定性、100 ns 关断速度、关断尖峰与 RCD 参数需要 SPICE + 实测迭代。</li>
+      <li>PCB 必须按 20 kV 爬电距离、局部放电、分区隔离和栅极环路面积专门设计，不能沿用普通功率板规则。</li>
+      <li>负载电缆寄生电容会改变 FWHM；目标 CL_total 必须控制在 8～12 pF，并在样机上标定 RD。</li>
+      <li>若严格要求峰值电流 ≤1 A，则 100 ns 上升沿物理上不成立；2 A 是本指标下的最小近似值。</li>
+    </ul>
+  </div>
+
+  <div class="footer">
+    文件清单：LDLS_Neg20kV.kicad_pro / .kicad_sch / _Main.kicad_sch / _StackDetail.kicad_sch /
+    LDLS_Neg20kV_Design.pdf / LDLS_Neg20kV_Design.net / LDLS_Neg20kV_svg/ /
+    LDLS_Neg20kV_waveform.svg / .csv / gen_neg20kv.py / gen_waveform.py
+  </div>
+</div>
+</body>
+</html>

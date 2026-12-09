@@ -1,0 +1,54 @@
+ERC report (2026-12-08T17:57:45, Encoding UTF8)
+Report includes: Errors, Warnings
+
+***** Sheet /
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(33.02 mm, 99.06 mm): Symbol U3 Pin 3 [VI, Power input, Line]
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(180.34 mm, 83.82 mm): Symbol U1 Pin 4 [GND, Power input, Line]
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(185.42 mm, 63.50 mm): Symbol U1 Pin 5 [VH, Power input, Line]
+[power_pin_not_driven]: Input Power pin not driven by any Output Power pins
+    ; error
+    @(185.42 mm, 83.82 mm): Symbol U1 Pin 8 [GNDISO, Power input, Line]
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(25.40 mm, 99.06 mm): Label '+5V'
+[lib_symbol_mismatch]: 符号 'AMS1117-3.3' 与来源库 'Regulator_Linear' 中的符号存在差异
+    ; warning
+    @(40.64 mm, 99.06 mm): Symbol U3 [AMS1117-3.3]
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(53.34 mm, 71.12 mm): Label 'FIBER_IN_A'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(53.34 mm, 76.20 mm): Label 'FIBER_IN_K'
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(147.32 mm, 162.56 mm): Label 'VCC_ISO_IN'
+[lib_symbol_mismatch]: 符号 'STGAP2SCM' 与来源库 'Driver_FET' 中的符号存在差异
+    ; warning
+    @(182.88 mm, 73.66 mm): Symbol U1 [STGAP2SCM]
+[ground_pin_not_ground]: 引脚 GNDISO 未连接到接地网络
+    ; warning
+    @(185.42 mm, 83.82 mm): Symbol U1 Pin 8 [GNDISO, Power input, Line]
+[isolated_pin_label]: Label connected to only one pin
+    ; warning
+    @(218.44 mm, 177.80 mm): Label '-5V'
+[unconnected_wire_endpoint]: 未连接的连线端点
+    ; warning
+    @(347.98 mm, 55.88 mm): Horizontal Wire, length 45.72 mm
+[unconnected_wire_endpoint]: 未连接的连线端点
+    ; warning
+    @(355.60 mm, 83.82 mm): Horizontal Wire, length 38.10 mm
+
+ ** ERC messages: 14  Errors 4  Warnings 10
+
+ ** Ignored checks:
+    - Global label only appears once in the schematic
+    - Four connection points are joined together
+    - SPICE model issue
+    - Assigned footprint doesn't match footprint filters
