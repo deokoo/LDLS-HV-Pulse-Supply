@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "C:\\Users\\admin\\WorkBuddy\\2026-12-08-16-07-18\\LDLS_Neg20kV.kicad_sch")
-		(date "2026-12-08T22:40:10")
+		(date "2026-12-17T16:19:03")
 		(tool "Eeschema 10.0.7")
 		(sheet
 			(number "1")
@@ -189,7 +189,7 @@
 				(names "/Main Power/")
 				(tstamps "/6719fbfb-c664-4010-977c-32e895242ec8/")
 			)
-			(tstamps "0dcf1c83-426d-4b62-88fe-d3daed49d0e7")
+			(tstamps "197298e0-fcf2-44aa-b55e-5df410c68d8b")
 			(units
 				(unit
 					(name "A")
@@ -243,7 +243,7 @@
 				(names "/Main Power/")
 				(tstamps "/6719fbfb-c664-4010-977c-32e895242ec8/")
 			)
-			(tstamps "7341c162-7ebd-4ea0-bf5d-7594ecc25357")
+			(tstamps "9a6f440a-0b8b-48a6-987c-8d103e2c688b")
 			(units
 				(unit
 					(name "A")
@@ -297,7 +297,7 @@
 				(names "/Main Power/")
 				(tstamps "/6719fbfb-c664-4010-977c-32e895242ec8/")
 			)
-			(tstamps "5048fa98-c4cb-4700-91e0-8b3e05014787")
+			(tstamps "7354f7e5-ddd9-4fa0-94ab-c56730b081ad")
 			(units
 				(unit
 					(name "A")
@@ -351,7 +351,111 @@
 				(names "/Main Power/")
 				(tstamps "/6719fbfb-c664-4010-977c-32e895242ec8/")
 			)
-			(tstamps "6d15aaba-a252-4896-8769-d1ff831be1f7")
+			(tstamps "717cea3e-fd00-470a-a3b7-b1156efb8a83")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "LDLS_LAMP")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector_Generic")
+				(part "Conn_01x02")
+				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(property
+				(name "Sheetname")
+				(value "Main Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LDLS_Neg20kV_Main.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "connector")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Connector*:*_1x??_*")
+			)
+			(sheetpath
+				(names "/Main Power/")
+				(tstamps "/6719fbfb-c664-4010-977c-32e895242ec8/")
+			)
+			(tstamps "ea94c049-6d7f-44a2-a201-d8ba5eb22ff6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "PD1")
+			(value "PD 点火光检测")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "D_Photo")
+				(description "Photodiode")
+			)
+			(property
+				(name "Sheetname")
+				(value "Main Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LDLS_Neg20kV_Main.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "photodiode diode opto")
+			)
+			(sheetpath
+				(names "/Main Power/")
+				(tstamps "/6719fbfb-c664-4010-977c-32e895242ec8/")
+			)
+			(tstamps "aa86b651-30ba-401f-9d9a-6516aa2d37aa")
 			(units
 				(unit
 					(name "A")
@@ -405,7 +509,7 @@
 				(names "/Main Power/")
 				(tstamps "/6719fbfb-c664-4010-977c-32e895242ec8/")
 			)
-			(tstamps "a8b52ada-5e9d-4983-8b63-3166af27241b")
+			(tstamps "c55fb3e0-77d8-4dca-ad69-8bada10ad930")
 			(units
 				(unit
 					(name "A")
@@ -459,7 +563,7 @@
 				(names "/Main Power/")
 				(tstamps "/6719fbfb-c664-4010-977c-32e895242ec8/")
 			)
-			(tstamps "85bcd8d5-b40e-4b41-95a9-0d370b3e2a7a")
+			(tstamps "2b9b1b60-6f88-4319-8012-6e0c945d95f0")
 			(units
 				(unit
 					(name "A")
@@ -513,7 +617,61 @@
 				(names "/Main Power/")
 				(tstamps "/6719fbfb-c664-4010-977c-32e895242ec8/")
 			)
-			(tstamps "cb7f3e2f-7a83-41c9-8f53-323f4f1a8561")
+			(tstamps "62bf8ae1-1fcb-4959-a7d0-f934b92bbe5f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R_TIA")
+			(value "10k")
+			(fields
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "Main Power")
+			)
+			(property
+				(name "Sheetfile")
+				(value "LDLS_Neg20kV_Main.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/Main Power/")
+				(tstamps "/6719fbfb-c664-4010-977c-32e895242ec8/")
+			)
+			(tstamps "5d3e05a5-7b87-48d1-848f-f31ab0ca072f")
 			(units
 				(unit
 					(name "A")
@@ -567,7 +725,7 @@
 				(names "/Stack Detail/")
 				(tstamps "/bd4964ec-c079-4a72-8ced-11d85f5b59ec/")
 			)
-			(tstamps "2b891838-7982-422a-910a-1e0cc4941500")
+			(tstamps "536f0e6c-3eec-4426-a651-f5870ede87af")
 			(units
 				(unit
 					(name "A")
@@ -617,7 +775,7 @@
 				(names "/Stack Detail/")
 				(tstamps "/bd4964ec-c079-4a72-8ced-11d85f5b59ec/")
 			)
-			(tstamps "435f65f5-d5b1-433f-b799-03cfdd941326")
+			(tstamps "68b4be81-4abd-45d1-ae03-c0794030ba23")
 			(units
 				(unit
 					(name "A")
@@ -674,7 +832,7 @@
 				(names "/Stack Detail/")
 				(tstamps "/bd4964ec-c079-4a72-8ced-11d85f5b59ec/")
 			)
-			(tstamps "429efb53-a2cc-4e05-a480-64f9731fb74b")
+			(tstamps "ab88b53c-1ab8-4d9a-af00-bdf4c27688a9")
 			(units
 				(unit
 					(name "A")
@@ -728,7 +886,7 @@
 				(names "/Stack Detail/")
 				(tstamps "/bd4964ec-c079-4a72-8ced-11d85f5b59ec/")
 			)
-			(tstamps "cd8a2ed3-bd65-4f0f-9f9c-534214679872")
+			(tstamps "5f82ea2f-66c5-4238-9eee-26d1bd318bcc")
 			(units
 				(unit
 					(name "A")
@@ -782,7 +940,7 @@
 				(names "/Stack Detail/")
 				(tstamps "/bd4964ec-c079-4a72-8ced-11d85f5b59ec/")
 			)
-			(tstamps "81ce0f87-ff18-4249-a59f-48798c00d752")
+			(tstamps "91aa14d0-b7ff-48a5-bec1-bf38218a5d7a")
 			(units
 				(unit
 					(name "A")
@@ -836,7 +994,7 @@
 				(names "/Stack Detail/")
 				(tstamps "/bd4964ec-c079-4a72-8ced-11d85f5b59ec/")
 			)
-			(tstamps "387ebbbb-8a7f-4d9a-b240-025713eb6127")
+			(tstamps "67c4fa16-cafc-47c1-a28c-46a1c132f79b")
 			(units
 				(unit
 					(name "A")
@@ -873,6 +1031,40 @@
 	(groups)
 	(variants)
 	(libparts
+		(libpart
+			(lib "Connector_Generic")
+			(part "Conn_01x02")
+			(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			(footprints
+				(fp "Connector*:*_1x??_*")
+			)
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x02")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "Pin_1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "Pin_2")
+					(type "passive")
+				)
+			)
+		)
 		(libpart
 			(lib "Device")
 			(part "C")
@@ -934,6 +1126,37 @@
 					(name "Sim.Device") "D")
 				(field
 					(name "Sim.Pins") "1=K 2=A")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "D_Photo")
+			(description "Photodiode")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "D_Photo")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Photodiode")
 			)
 			(pins
 				(pin
@@ -1121,6 +1344,10 @@
 	)
 	(libraries
 		(library
+			(logical "Connector_Generic")
+			(uri "${KICAD10_SYMBOL_DIR}/Connector_Generic.kicad_sym")
+		)
+		(library
 			(logical "Device")
 			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
 		)
@@ -1138,6 +1365,12 @@
 			(code "1")
 			(name "+3V3")
 			(class "Default")
+			(node
+				(ref "PD1")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
 			(node
 				(ref "U1")
 				(pin "1")
@@ -1184,6 +1417,43 @@
 		)
 		(net
 			(code "5")
+			(name "/Main Power/IGN_PD")
+			(class "Default")
+			(node
+				(ref "PD1")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R_TIA")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "6")
+			(name "/Main Power/LAMP_RTN")
+			(class "Default")
+			(node
+				(ref "CL")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "7")
 			(name "/Main Power/VOUT")
 			(class "Default")
 			(node
@@ -1198,13 +1468,19 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "Pin_1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "RD")
 				(pin "1")
 				(pintype "passive")
 			)
 		)
 		(net
-			(code "6")
+			(code "8")
 			(name "/Stack Detail/HV_STAGE_IN")
 			(class "Default")
 			(node
@@ -1225,7 +1501,7 @@
 			)
 		)
 		(net
-			(code "7")
+			(code "9")
 			(name "/Stack Detail/HV_STAGE_OUT")
 			(class "Default")
 			(node
@@ -1251,7 +1527,7 @@
 			)
 		)
 		(net
-			(code "8")
+			(code "10")
 			(name "/Stack Detail/PWM_STAGE")
 			(class "Default")
 			(node
@@ -1262,7 +1538,7 @@
 			)
 		)
 		(net
-			(code "9")
+			(code "11")
 			(name "GND")
 			(class "Default")
 			(node
@@ -1288,7 +1564,7 @@
 			)
 		)
 		(net
-			(code "10")
+			(code "12")
 			(name "GNDISO")
 			(class "Default")
 			(node
@@ -1299,9 +1575,14 @@
 			)
 		)
 		(net
-			(code "11")
+			(code "13")
 			(name "GND_LOGIC")
 			(class "Default")
+			(node
+				(ref "R_TIA")
+				(pin "2")
+				(pintype "passive")
+			)
 			(node
 				(ref "U1")
 				(pin "3")
@@ -1316,22 +1597,7 @@
 			)
 		)
 		(net
-			(code "12")
-			(name "Net-(CL-Pad2)")
-			(class "Default")
-			(node
-				(ref "CL")
-				(pin "2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R2")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "13")
+			(code "14")
 			(name "Net-(D1-K)")
 			(class "Default")
 			(node
@@ -1347,7 +1613,7 @@
 			)
 		)
 		(net
-			(code "14")
+			(code "15")
 			(name "Net-(Q1-G)")
 			(class "Default")
 			(node
@@ -1374,7 +1640,7 @@
 			)
 		)
 		(net
-			(code "15")
+			(code "16")
 			(name "Net-(U1-GOUT)")
 			(class "Default")
 			(node

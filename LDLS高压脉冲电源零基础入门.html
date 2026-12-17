@@ -83,7 +83,7 @@ footer{color:#5c7791;font-size:12px;text-align:center;padding:24px;border-top:1p
 <div class="layout">
 <aside class="side">
   <h1>LDLS 高压脉冲电源</h1>
-  <div class="sub">零基础入门知识库 · −20 kV / 10 pF / 100 ns / 3 µs ±5% / 100 Hz<br>共 11 篇 · 生成于 2026-12-09 10:19</div>
+  <div class="sub">零基础入门知识库 · −20 kV / 10 pF / 100 ns / 3 µs ±5% / 100 Hz<br>共 12 篇 · 生成于 2026-12-17 17:21</div>
   <input id="q" placeholder="搜索章节 / 小节…" autocomplete="off">
   <div class="hint">输入关键词过滤目录；点击章节可跳转</div>
   <nav id="nav"><div class="navgroup"><a class="navtop" href="#sec-00">00 · 总导航：这套知识库怎么用</a><div class="navsub">
@@ -211,6 +211,16 @@ footer{color:#5c7791;font-size:12px;text-align:center;padding:24px;border-top:1p
 <a href="#sec-10-h5">10.5 FAQ：常见误区逐条拆</a>
 <a href="#sec-10-h6">10.6 工程文件对照</a>
 <a href="#sec-10-h7">10.7 版本与维护</a>
+</div></div>
+<div class="navgroup"><a class="navtop" href="#sec-11">11 PCB 布局：分体式主板 + 16 级堆栈模块（参考 EQ-99）</a><div class="navsub">
+<a href="#sec-11-h1">11.1 先搞清 EQ-99 是什么、能参考什么</a>
+<a href="#sec-11-h2">11.2 原理图新增的 [F] 区块：灯头接口与点火确认</a>
+<a href="#sec-11-h3">11.3 为什么要两块板，而不是一块大板</a>
+<a href="#sec-11-h4">11.4 单级堆栈板（Stage Module）布局要点</a>
+<a href="#sec-11-h5">11.5 主回路板（Main Board）布局要点</a>
+<a href="#sec-11-h6">11.6 这套 PCB 不能直接拿去打样上电——必须补的评审</a>
+<a href="#sec-11-h7">11.7 如何复现 / 检查</a>
+<a href="#sec-11-h8">11.8 本章自测</a>
 </div></div></nav>
 </aside>
 <main><div class="wrap">
@@ -231,7 +241,7 @@ footer{color:#5c7791;font-size:12px;text-align:center;padding:24px;border-top:1p
 <div class="note">如果你手上有任何写着"10 A"、"正 20 kV"、"5 kV 隔离驱动"的文件，先放一边，以本表为准。</div>
 <hr>
 <h2 id="sec-00-h2">0.2 这套知识库包含什么</h2>
-<div class="tw"><table><thead><tr><th>文件</th><th>主题</th><th>解决什么问题</th><th>难度</th></tr></thead><tbody><tr><td><code>00_INDEX.md</code></td><td>本文件</td><td>指标基线、学习路线、文件地图</td><td>★</td></tr><tr><td><code>01_这个模块到底要干什么.md</code></td><td>直觉篇</td><td>高压脉冲电源在 LDLS 里干嘛；时间尺度；为什么难</td><td>★</td></tr><tr><td><code>02_零基础电学.md</code></td><td>基础篇</td><td>电容、i=C·dv/dt、RC 放电、时间常数、单位</td><td>★</td></tr><tr><td><code>03_脉冲波形的语言.md</code></td><td>基础篇</td><td>峰值/前沿/FWHM/PRR/占空比严格定义与图解</td><td>★★</td></tr><tr><td><code>04_把指标翻译成物理量.md</code></td><td>核心篇</td><td><strong>手把手</strong>推 Q、E、I、RD、τ、PRR、误差预算</td><td>★★</td></tr><tr><td><code>05_产生高压脉冲的六种办法.md</code></td><td>原理篇</td><td>Marx / 变压器 / 电容放电 / 串联堆栈等原理对比与选型</td><td>★★★</td></tr><tr><td><code>06_我们的方案逐块拆解.md</code></td><td>原理篇</td><td>最终电路每个元件为什么存在、怎么选、坏了会怎样</td><td>★★★</td></tr><tr><td><code>07_高压开关与串联技术.md</code></td><td>进阶篇</td><td>SiC MOSFET、16 级串联、均压、浮置驱动、恒流环</td><td>★★★★</td></tr><tr><td><code>08_测量调试与安全.md</code></td><td>实操篇</td><td>高压怎么测、带宽、调试顺序、验收清单、20 kV 安全</td><td>★★★</td></tr><tr><td><code>09_从零上手的工作路线.md</code></td><td>实操篇</td><td>分阶段工作路线、每步验收标准、采购/自制清单、坑</td><td>★★</td></tr><tr><td><code>10_速查与FAQ.md</code></td><td>附录</td><td>术语表、公式表、单位表、常见误区 FAQ、工程文件对照</td><td>★</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>文件</th><th>主题</th><th>解决什么问题</th><th>难度</th></tr></thead><tbody><tr><td><code>00_INDEX.md</code></td><td>本文件</td><td>指标基线、学习路线、文件地图</td><td>★</td></tr><tr><td><code>01_这个模块到底要干什么.md</code></td><td>直觉篇</td><td>高压脉冲电源在 LDLS 里干嘛；时间尺度；为什么难</td><td>★</td></tr><tr><td><code>02_零基础电学.md</code></td><td>基础篇</td><td>电容、i=C·dv/dt、RC 放电、时间常数、单位</td><td>★</td></tr><tr><td><code>03_脉冲波形的语言.md</code></td><td>基础篇</td><td>峰值/前沿/FWHM/PRR/占空比严格定义与图解</td><td>★★</td></tr><tr><td><code>04_把指标翻译成物理量.md</code></td><td>核心篇</td><td><strong>手把手</strong>推 Q、E、I、RD、τ、PRR、误差预算</td><td>★★</td></tr><tr><td><code>05_产生高压脉冲的六种办法.md</code></td><td>原理篇</td><td>Marx / 变压器 / 电容放电 / 串联堆栈等原理对比与选型</td><td>★★★</td></tr><tr><td><code>06_我们的方案逐块拆解.md</code></td><td>原理篇</td><td>最终电路每个元件为什么存在、怎么选、坏了会怎样</td><td>★★★</td></tr><tr><td><code>07_高压开关与串联技术.md</code></td><td>进阶篇</td><td>SiC MOSFET、16 级串联、均压、浮置驱动、恒流环</td><td>★★★★</td></tr><tr><td><code>08_测量调试与安全.md</code></td><td>实操篇</td><td>高压怎么测、带宽、调试顺序、验收清单、20 kV 安全</td><td>★★★</td></tr><tr><td><code>09_从零上手的工作路线.md</code></td><td>实操篇</td><td>分阶段工作路线、每步验收标准、采购/自制清单、坑</td><td>★★</td></tr><tr><td><code>10_速查与FAQ.md</code></td><td>附录</td><td>术语表、公式表、单位表、常见误区 FAQ、工程文件对照</td><td>★</td></tr><tr><td><code>11_PCB布局与EQ-99参考.md</code></td><td>实操篇</td><td>EQ-99 公开架构、灯头接口/点火确认 [F] 区块、主板 + 16 级堆栈模块两块 PCB 的布局与高压规则</td><td>★★★</td></tr></tbody></table></div>
 <p>另有一个 <strong><code>LDLS高压脉冲电源零基础入门.html</code></strong>（在本目录的上一级），是把上面全部章节汇总成的<strong>暗色科技风单页阅读版</strong>，带左侧目录、锚点跳转和搜索框，双击即可离线阅读。内容完全一致，由 <code>build_kb.py</code> 从 Markdown 自动生成。</p>
 <div class="note">注意：根目录还有一份同名相近的 <strong><code>LDLS高压脉冲电源知识库.html</code></strong>，那是基于作废指标的<strong>旧版</strong>，仅作历史存档，别打开错。新文件名带「零基础入门」。</div>
 <hr>
@@ -253,13 +263,14 @@ footer{color:#5c7791;font-size:12px;text-align:center;padding:24px;border-top:1p
 <h3>第四阶段：能上手干活（持续）</h3>
 <pre><code>08  测量调试与安全       →  知道怎么测、按什么顺序调、哪些事绝对不能做
 09  从零上手工作路线     →  知道今天该干哪一步、做到什么程度算完成
-10  速查与 FAQ           →  随时查</code></pre>
+10  速查与 FAQ           →  随时查
+11  PCB 布局与 EQ-99 参考 →  看懂两块 PCB 和灯头点火确认电路</code></pre>
 <hr>
 <h2 id="sec-00-h4">0.4 三个"上手心法"</h2>
 <ul><li><strong>先算，再画，最后才焊。</strong> 这个项目 90% 的错误是数量级和极性错误，不是焊接错误。第 04 章的数字算错了，后面全白做。</li><li><strong>电容负载 ≠ 电阻负载。</strong> 绝大多数"电源"直觉（要持续大电流、要稳压）在这里是错的。这里是"快速搬一小包电荷，然后让它漏掉"。</li><li><strong>20 kV 会致命，且不会给你第二次机会。</strong> 任何"先上电看看"的想法都必须先过第 08 章的安全清单。低压等比样机是你的朋友。</li></ul>
 <hr>
 <h2 id="sec-00-h5">0.5 配套工程文件在哪</h2>
-<div class="tw"><table><thead><tr><th>文件</th><th>用途</th></tr></thead><tbody><tr><td><code>LDLS_Neg20kV.kicad_pro</code> / <code>.kicad_sch</code></td><td>KiCad 10 层次工程（根图 + 两个子图）</td></tr><tr><td><code>LDLS_Neg20kV_Main.kicad_sch</code></td><td>主功率回路</td></tr><tr><td><code>LDLS_Neg20kV_StackDetail.kicad_sch</code></td><td>单级串联开关与栅极驱动详图</td></tr><tr><td><code>LDLS_Neg20kV_设计说明.html</code></td><td>面向评审的技术说明（计算、BOM、ERC 结果）</td></tr><tr><td><code>LDLS_Neg20kV_Design.pdf</code> / <code>.net</code></td><td>图纸 PDF 与网表</td></tr><tr><td><code>LDLS_Neg20kV_waveform.svg/.csv/.png</code></td><td>理想波形验证</td></tr><tr><td><code>gen_neg20kv.py</code> / <code>gen_waveform.py</code></td><td>可复现生成脚本</td></tr><tr><td><code>LDLS_Marx*.kicad_sch</code> / <code>LDLS_GateDriver*</code></td><td><strong>已废弃的旧方案</strong>，仅存档</td></tr></tbody></table></div>
+<div class="tw"><table><thead><tr><th>文件</th><th>用途</th></tr></thead><tbody><tr><td><code>LDLS_Neg20kV.kicad_pro</code> / <code>.kicad_sch</code></td><td>KiCad 10 层次工程（根图 + 两个子图）</td></tr><tr><td><code>LDLS_Neg20kV_Main.kicad_sch</code></td><td>主功率回路</td></tr><tr><td><code>LDLS_Neg20kV_StackDetail.kicad_sch</code></td><td>单级串联开关与栅极驱动详图</td></tr><tr><td><code>LDLS_Neg20kV_设计说明.html</code></td><td>面向评审的技术说明（计算、BOM、ERC 结果）</td></tr><tr><td><code>LDLS_Neg20kV_Design.pdf</code> / <code>.net</code></td><td>图纸 PDF 与网表</td></tr><tr><td><code>LDLS_Neg20kV_waveform.svg/.csv/.png</code></td><td>理想波形验证</td></tr><tr><td><code>LDLS_Neg20kV_Main.kicad_pcb</code> / <code>LDLS_Neg20kV_Stage.kicad_pcb</code></td><td>Rev C 两块 PCB（主回路板 + 16 级堆栈模块，DRC 0/0）</td></tr><tr><td><code>LDLS_Neg20kV_*_pcb_preview.png</code> / <code>*_pcb.svg</code></td><td>两块 PCB 的预览图</td></tr><tr><td><code>gen_neg20kv.py</code> / <code>gen_waveform.py</code> / <code>gen_pcb_v2.py</code></td><td>可复现生成脚本（原理图 / 波形 / PCB）</td></tr><tr><td><code>legacy_pcb_v0/</code></td><td>旧版单板 PCB 草稿（已作废，仅存档）</td></tr><tr><td><code>LDLS_Marx*.kicad_sch</code> / <code>LDLS_GateDriver*</code></td><td><strong>已废弃的旧方案</strong>，仅存档</td></tr></tbody></table></div>
 <div class="note">本知识库讲的是<strong>原理和方法</strong>，工程文件是<strong>当前设计的一个实现</strong>。原理懂了，你才有能力判断工程文件哪里需要改。</div>
 <hr>
 <h2 id="sec-00-h6">0.6 版本与维护</h2>
@@ -1143,7 +1154,89 @@ R2 10 mΩ              D2 22 kV
 <p><strong>维护约定</strong>：</p>
 <ul><li>指标变更 → 先改 <code>00_INDEX.md</code> 0.1，再检查 <code>04</code> / <code>06</code> / <code>08</code> / <code>09</code> / 本文件 10.4；</li><li>新增章节 → 建 <code>NN_主题.md</code>，在 <code>00_INDEX.md</code> 0.2 补一行，运行 <code>python build_kb.py</code> 重新生成 HTML；</li><li>发现与工程文件不一致 → 以实测/工程文件为准，把差异与原因补进对应章节，不要硬改知识库去"圆"一个错误。</li></ul>
 <hr>
-<p><strong>回到总导航 ← <code>00_INDEX.md</code></strong></p><div class="chapnav"><a href="#sec-09">← 上一章：09 · 从零上手的工作路线：今天该干什么</a></div></section>
+<p><strong>回到总导航 ← <code>00_INDEX.md</code></strong></p><div class="chapnav"><a href="#sec-09">← 上一章：09 · 从零上手的工作路线：今天该干什么</a><a href="#sec-11">下一章：11 PCB 布局：分体式主板 + 16 级堆栈模块（参考 EQ-99） →</a></div></section>
+<section class="chap" id="sec-11"><h1 id="sec-11">11 PCB 布局：分体式主板 + 16 级堆栈模块（参考 EQ-99）</h1>
+<div class="note">这一章解决两件事：<br>① 参考 Energetiq EQ-99（LDLS）的公开架构，把「灯头接口 + 点火确认」补进电路；<br>② 把原理图落成两块真实的 KiCad PCB（不是把元件堆在一起），并解释每条高压规则。<br>配套文件：<code>LDLS_Neg20kV_Main.kicad_pcb</code>、<code>LDLS_Neg20kV_Stage.kicad_pcb</code>、<code>gen_pcb_v2.py</code>、<br>预览图 <code>LDLS_Neg20kV_Main_pcb_preview.png</code> / <code>LDLS_Neg20kV_Stage_pcb_preview.png</code>。</div>
+<hr>
+<h2 id="sec-11-h1">11.1 先搞清 EQ-99 是什么、能参考什么</h2>
+<p>LDLS（Laser-Driven Light Source，激光驱动光源）不是"用高压脉冲直接点亮灯泡"。Energetiq EQ-99 的公开原理是：</p>
+<ul><li>一束<strong>连续激光（CW）</strong>聚焦到高压氙气腔里的等离子体上，激光能量维持氙等离子体持续发光（宽光谱，覆盖深紫外到可见光）；</li><li>氙气腔里有一对<strong>放电电极</strong>，它们只在<strong>点火（ignition）瞬间</strong>承受一个高压脉冲，把氙气击穿成等离子体；</li><li>等离子体一旦建立并被激光接续维持，<strong>高压立即关断</strong>，放电电极不再放电、没有电极损耗，所以 LDLS 灯寿命可达约 10000 小时；</li><li>控制器通过光探测器确认"等离子体已经亮了"，才撤掉高压；如果没点着，就重发点火脉冲。</li></ul>
+<p>公开规格（供参考，不做选型依据）：EQ-99 灯头约 82 × 86 × 76 mm / 0.7 kg（自由空间输出，NA 0.47），<br>控制器约 106 × 113 × 302 mm / 1.4 kg；光纤耦合版为 EQ-99XFC。相关专利包括 US7435982、US7786455、US9048000，<br>较新的电无极点火方案见 US11587781。<strong>公开资料没有给出点火脉冲的具体电压、脉宽和内部拓扑</strong>，所以只能参考它的<br>「系统架构」（灯头与控制器分体、点火脉冲 + 光检测 + 立即关断），不能照抄内部电路。</p>
+<h3>对本项目的直接结论</h3>
+<div class="tw"><table><thead><tr><th>EQ-99 的做法</th><th>我们电路里的对应物</th><th>说明</th></tr></thead><tbody><tr><td>灯头与控制器分体</td><td><code>J1</code>（LDLS_LAMP，2 脚）放在主板上，灯头用 20 kV 硅胶线接过来</td><td>分体后灯头小、易更换；电缆寄生电容计入 CL_total</td></tr><tr><td>高压只在点火瞬间施加</td><td>100 Hz 是<strong>设计上限 / 点火失败重试频率</strong>，不是常态连发</td><td>常态单次点火后高压就关断，负载平均功耗极低</td></tr><tr><td>光探测器确认点火成功</td><td><code>PD1</code>（光电二极管）+ <code>R_TIA</code>（10 kΩ）+ <code>IGN_PD</code> → 比较器 → FPGA</td><td>检测到等离子体发光后，FPGA 关断高压并转入激光维持</td></tr><tr><td>灯头/控制器之间只有必要连线</td><td><code>J3</code> 控制排针：<code>+3V3 / GND_LOGIC / IGN_PD</code></td><td><code>GND_LOGIC</code> 与高压地 <code>GND</code> 只在电源入口单点相连</td></tr></tbody></table></div>
+<div class="note">注意：<code>IGN_PD</code> 是低电压信号（3.3 V 域），<strong>不能</strong>直接进 FPGA 引脚之前不做限幅/钳位；比较器与钳位放在控制板上。</div>
+<hr>
+<h2 id="sec-11-h2">11.2 原理图新增的 [F] 区块：灯头接口与点火确认</h2>
+<p>主回路原理图 <code>LDLS_Neg20kV_Main.kicad_sch</code> 的 <strong>[F] LDLS 灯头接口与点火确认</strong> 区块（图纸已改为 A2）：</p>
+<div class="tw"><table><thead><tr><th>位号</th><th>器件</th><th>连接</th><th>作用</th></tr></thead><tbody><tr><td><code>J1</code></td><td>2 脚灯头接口（LDLS_LAMP）</td><td>pin1 → <code>VOUT</code>，pin2 → <code>LAMP_RTN</code></td><td>高压脉冲送到灯头电极；pin2 经 <code>R2</code>（10 mΩ）回到 <code>GND</code>，用来采样负载电流</td></tr><tr><td><code>CL</code></td><td>10 pF 负载（灯头 + 电缆总电容）</td><td><code>VOUT</code> ↔ <code>LAMP_RTN</code></td><td>脉冲整形电容，目标总容量 8～12 pF</td></tr><tr><td><code>PD1</code></td><td>光电二极管（阴极接 +3V3）</td><td>阳极 → <code>IGN_PD</code></td><td>看到氙等离子体闪光就把 <code>IGN_PD</code> 拉低/拉高</td></tr><tr><td><code>R_TIA</code></td><td>10 kΩ</td><td><code>IGN_PD</code> ↔ <code>GND_LOGIC</code></td><td>把光电流转成电压，送比较器</td></tr><tr><td><code>J3</code>（PCB 上）</td><td>3 脚排针</td><td><code>+3V3</code> / <code>GND_LOGIC</code> / <code>IGN_PD</code></td><td>与控制器（FPGA 板）连线</td></tr></tbody></table></div>
+<p>这样，「高压脉冲 → 灯头点火 → PD1 看到光 → FPGA 撤高压 → 激光维持」这条 EQ-99 式链路在图纸上就闭环了。</p>
+<hr>
+<h2 id="sec-11-h3">11.3 为什么要两块板，而不是一块大板</h2>
+<p>早期尝试把 13 个元件挤在一张 130 × 105 mm 的板上，结果：元件挤在中央约 25 mm 内、GND 铜皮铺满全板、<br><strong>高压和低压之间没有任何隔离带</strong>——这在 20 kV 下等于没有设计。</p>
+<p>Rev C 改为<strong>分体式模块化</strong>，思路和 EQ-99 的"灯头 / 控制器"分体一致：</p>
+<div class="tw"><table><thead><tr><th>板</th><th>文件</th><th>尺寸</th><th>数量</th><th>电位</th></tr></thead><tbody><tr><td>单级堆栈板</td><td><code>LDLS_Neg20kV_Stage.kicad_pcb</code></td><td>70 × 50 mm，4 × M2 孔</td><td><strong>16 块串联</strong></td><td>每块浮在 1.44 kV 台阶上</td></tr><tr><td>主回路板</td><td><code>LDLS_Neg20kV_Main.kicad_pcb</code></td><td>200 × 100 mm，4 × M3 孔</td><td>1 块</td><td>−23 kV 母线 / −20 kV 输出 / 地 / 3.3 V 控制</td></tr></tbody></table></div>
+<p>模块化的好处：</p>
+<ul><li>16 块堆栈板完全相同、可批量做、坏一块换一块；</li><li>每块堆栈板只需承受 1.44 kV（器件 1700 V 耐压内有 18% 余量），电气间隙/爬电距离要求远低于 20 kV；</li><li>真正的 20 kV 只出现在主回路板的「高压岛 ↔ 地」之间，只需在这一块板上集中处理爬电、开槽、灌封；</li><li>灯头接口 <code>J1</code>、光检测 <code>PD1</code>、控制口 <code>J3</code> 集中在主板右上/右下角，走线短。</li></ul>
+<hr>
+<h2 id="sec-11-h4">11.4 单级堆栈板（Stage Module）布局要点</h2>
+<pre><code>      ┌──────────────────────────────────────────────┐
+      │  LDLS -20kV STAGE MODULE  Rev C              │
+      │   LOGIC 域  ┆槽┆  隔离域 (浮置 1.44 kV)        │
+   J1─┤  +3V3/PWM   ┆  ┆  U1.5..8 → RG_ON/RG_OFF → Q1 │─P1  HV_IN (D)
+      │  GND_LOGIC  ┆  ┆  +15V/GNDISO → J2            │
+      └──────────────────────────────────────────────┘
+                                       P2  HV_OUT (S)</code></pre>
+<div class="tw"><table><thead><tr><th>要素</th><th>做法</th></tr></thead><tbody><tr><td>隔离槽</td><td>在 <code>U1</code>（STGAP2SCM）正下方开 <strong>1.4 × 22 mm 铣槽</strong>（x 21.3～22.7，y 14～36），把左侧逻辑域（+3V3/PWM/GND_LOGIC）与右侧浮置域（+15V/GNDISO/栅极）在物理上断开</td></tr><tr><td>U1 丝印</td><td>跨槽的封装丝印会被 Edge.Cuts 裁切，脚本自动把跨槽丝印挪到 Fab 层，避免生产歧义</td></tr><tr><td>逻辑侧走线</td><td>全部在 F.Cu，线宽 0.25 mm：<code>J1.1→U1.1(+3V3)</code>、<code>J1.2→U1.2(PWM)</code>、<code>J1.3→U1.3/U1.4(GND_LOGIC)</code></td></tr><tr><td>隔离侧走线</td><td><code>+15V/GNDISO</code> 0.35 mm；<code>GNDISO</code> 经一个过孔换到 B.Cu 跨越 +15V 走线到 <code>J2.2</code></td></tr><tr><td>栅极回路</td><td><code>U1.6(GOUT)→RG_ON(10 Ω)→Q1.G</code>；<code>U1.7(CLAMP)→Q1.G</code>；<code>RG_OFF(2.2 Ω) → Q1.S</code>，环路面积尽量小（100 ns 开关要求）</td></tr><tr><td>高压端子</td><td><code>P1</code>(HV_IN/D) 与 <code>P2</code>(HV_OUT/S) 用 1.5 mm² 焊线盘（3.9 mm 外径），相邻级之间用短粗硅胶线串联</td></tr><tr><td>均压器件</td><td><code>R_BLEED</code> 1 MΩ/2 kV（2512）与 <code>C_DYN</code> 100 pF/2 kV（1206）并排竖放在 Q1 右侧，直接跨 D–S</td></tr><tr><td>DRC</td><td>0 项违规、0 未连接（<code>LDLS_Neg20kV_Stage_drc.rpt</code>）</td></tr></tbody></table></div>
+<hr>
+<h2 id="sec-11-h5">11.5 主回路板（Main Board）布局要点</h2>
+<pre><code>  y=0  ┌───────────────────────────────────────────────────────────────────────┐
+       │ 标题 / 说明                                             NOTES 1~5     │
+  24   │ ●P_HV  −23 kV IN                                                      │
+  38   │ ▯R1 100k/5W                                                           │
+  45   │ ▯D1 30kV/100mA            ●P_OUT(STACK_OUT)                           │
+       │  │                          │                                         │
+  52   │  │  HV_BUF ──→ ●P_STK       └── VOUT 母线 ────┬────┬────┬────┐        │
+  59~60│ ●C1.1  ●C1.2(地)          D2.1  J1.1  CL.1  RD.1                       │
+  ─────┼──────════════ 铣槽（爬电隔离带）═══════════════════════───────────────┤
+  68~72│                           D2.2  J1.2  CL.2  RD.2                       │
+       │  ███████████████████ GND 铜皮 ███████████████████  ┌─控制岛────────┐ │
+  84   │                     R2 10mΩ(采样)                   │ J3  PD1  R_TIA │ │
+       │                                                     │  GND_LOGIC 铺铜 │ │
+  100  └─────────────────────────────────────────────────────┴────────────────┘</code></pre>
+<div class="tw"><table><thead><tr><th>分区</th><th>内容</th><th>关键尺寸 / 做法</th></tr></thead><tbody><tr><td>−23 kV 高压岛（左列）</td><td><code>P_HV</code>、<code>R1</code>、<code>D1</code>、<code>C1.1</code>、<code>P_STK</code></td><td>器件沿 x=16 竖直排布，走线 1.0 mm；<code>HV_BUF</code> 从 D1 阴极到 C1 上端并右引到 <code>P_STK</code></td></tr><tr><td>−20 kV 脉冲岛（中上）</td><td><code>P_OUT</code>、VOUT 母线、<code>D2.1</code>、<code>J1.1</code>、<code>CL.1</code>、<code>RD.1</code></td><td>VOUT 母线 y=52，水平 1.0 mm，向下分支到各整形器件上端</td></tr><tr><td>地岛（下部）</td><td>F.Cu 大面积 GND 铺铜（x 8～156，y 73～93.5）</td><td><code>C1.2 / D2.2 / RD.2 / R2.2</code> 就近打孔/短线入地；<code>R2.2</code> 用热焊盘连接</td></tr><tr><td>负载回路</td><td><code>J1.2 → R2.1 → R2.2</code>，<code>CL.2</code> 经 0.8 mm 线接到 <code>LAMP_RTN</code></td><td><code>LAMP_RTN</code> 与 GND 严格分开走，只在 <code>R2</code> 的 10 mΩ 上汇合</td></tr><tr><td>控制岛（右下）</td><td><code>J3</code> 排针、<code>PD1</code>、<code>R_TIA</code>、GND_LOGIC 铺铜（x 163～194.5，y 57.5～92）</td><td>3.3 V 域与高压区间距 20 mm 以上；<code>GND_LOGIC</code> 与 <code>GND</code> 是两个网络，系统里只允许单点相连</td></tr><tr><td>爬电铣槽</td><td>沿 y = 64.0～65.0 横贯 x 8～156 的 1 mm 槽</td><td>正好卡在 <code>C1 / D2 / J1 / CL / RD</code> 的上、下焊盘之间，把「高压岛→地岛」的表面路径切断</td></tr></tbody></table></div>
+<h3>为什么槽要"穿过"元件下面？</h3>
+<p><code>C1</code>、<code>D2</code>、<code>J1</code>、<code>CL</code>、<code>RD</code> 这 5 个器件都是<strong>跨接在高压与地之间</strong>的（电容、钳位、放电电阻、灯头）。<br>它们两只引脚之间本来就有 20 kV 以上压差，如果不在两脚之间的板面上开槽，爬电距离就只有引脚间距（7.5～10 mm），<br>远不够 20 kV。开槽后，表面漏电路径被迫绕过槽端或走元件本体，等效爬电距离显著增加；<br>跨槽的封装丝印由脚本自动移到 Fab 层，避免被 Edge.Cuts 裁切。</p>
+<h3>主板上必须写清楚的三条工程约定（丝印 NOTES 1～5 同步标注）</h3>
+<ul><li><strong>RD 425 kΩ / 30 kV</strong> 不是一颗 0805 能干的活：实际用 <strong>6 只高压电阻串联</strong>（每只 ≤4 kV、约 71 kΩ），</li></ul>
+<p>灌封在硅胶/油里或架在板上开 60 mm 跨距的槽上。PCB 上 <code>RD</code> 的封装只表示"低压演示占位"。</p>
+<ul><li><strong>J1 灯头电缆</strong> 用 20 kV 硅胶高压线，两端做应力释放；<code>J1</code> 两脚之间 7.8 mm + 中间开槽只是起步，</li></ul>
+<p>实机必须按 20 kV 做局部放电测试。灯头与主板分体（参考 EQ-99）就是为了缩短 20 kV 走线。</p>
+<ul><li><strong>GND_LOGIC 与 GND</strong> 是两个独立网络（网表也是分开的），只在电源入口单点星形连接，</li></ul>
+<p>避免 2 A/100 ns 的负载脉冲电流流过控制地。</p>
+<h3>主回路板 DRC</h3>
+<ul><li><code>kicad-cli pcb drc --severity-all</code>：<strong>0 项违规、0 未连接</strong>（<code>LDLS_Neg20kV_Main_drc.rpt</code>）；</li><li>两块板均由脚本 <code>gen_pcb_v2.py</code> 用 KiCad 自带 <code>pcbnew</code> 生成，可重复复现。</li></ul>
+<hr>
+<h2 id="sec-11-h6">11.6 这套 PCB 不能直接拿去打样上电——必须补的评审</h2>
+<div class="tw"><table><thead><tr><th>项目</th><th>现状</th><th>实机前必须做</th></tr></thead><tbody><tr><td>20 kV 爬电/空气间隙</td><td>主回路板用 1 mm 宽铣槽 + 约 10～20 mm 间距做示意</td><td>按 IEC 60664 或内部 20 kV 标准核算：空气间隙建议 ≥20 mm/kV 级别、爬电按污染等级加槽/灌封，局部放电测试</td></tr><tr><td>RD</td><td>板上是标准轴向封装占位</td><td>换成 6 只串联高压电阻棒（或油浸电阻组），并在板上开长槽/架高</td></tr><tr><td>C1</td><td>板上 10 mm 脚距圆片电容（D16）</td><td>25 kV / 1 nF 脉冲电容实际体积很大，需按实物封装重新布局并加绝缘罩</td></tr><tr><td>灯头接口 J1</td><td>7.8 mm 焊线盘</td><td>改用额定 20 kV 的连接器（如 SHV/自制高压插头），或直接焊硅胶线 + 灌封</td></tr><tr><td>隔离槽机械强度</td><td>0.4 mm 宽槽（板边 0.1 mm 宽）</td><td>加宽到 ≥1 mm（目前已是 1.0 mm 高，注意长度方向两端补圆角），与板厂确认铣槽能力</td></tr><tr><td>16 级堆栈互联</td><td>每级 P1/P2 焊线盘</td><td>级间硅胶线尽量短、避免平行走线；每级浮置 +15 V 电源用隔离电源模块</td></tr><tr><td>局部放电 &amp; 清洁度</td><td>未做</td><td>高压区三防漆/灌封、无尖角、无残留助焊剂；做完 PD 测试才能上电</td></tr></tbody></table></div>
+<div class="note">一句话：<strong>这两块板是"可读、可复现、连接正确、DRC 干净"的工程参考布局</strong>，不是已通过 20 kV 绝缘评审的量产图。<br>所有 20 kV 相关尺寸都要经高压工程师按你们科室的标准重新评审。</div>
+<hr>
+<h2 id="sec-11-h7">11.7 如何复现 / 检查</h2>
+<pre><code># 1) 生成两块 PCB（用 KiCad 自带 python，里面才有 pcbnew）
+&quot;D:/Program Files/KiCad/10.0/bin/python.exe&quot; gen_pcb_v2.py
+
+# 2) DRC 检查（两块都应为 0 违规 / 0 未连接）
+kicad-cli pcb drc --format report --severity-all -o LDLS_Neg20kV_Stage_drc.rpt LDLS_Neg20kV_Stage.kicad_pcb
+kicad-cli pcb drc --format report --severity-all -o LDLS_Neg20kV_Main_drc.rpt  LDLS_Neg20kV_Main.kicad_pcb
+
+# 3) 导出 SVG 预览
+kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet \
+  -l &quot;F.Cu,F.Silkscreen,Edge.Cuts&quot; -o LDLS_Neg20kV_Main_pcb.svg LDLS_Neg20kV_Main.kicad_pcb
+kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet \
+  -l &quot;F.Cu,F.Silkscreen,Edge.Cuts&quot; -o LDLS_Neg20kV_Stage_pcb.svg LDLS_Neg20kV_Stage.kicad_pcb</code></pre>
+<p>打开方式：KiCad 10 → 文件 → 打开 <code>LDLS_Neg20kV_Main.kicad_pcb</code> / <code>LDLS_Neg20kV_Stage.kicad_pcb</code>，<br>按 <code>z</code> 缩放、<code>F5</code> 刷新铺铜。旧版单板草稿已移到 <code>legacy_pcb_v0/</code>，仅作历史存档。</p>
+<hr>
+<h2 id="sec-11-h8">11.8 本章自测</h2>
+<ul><li>EQ-99 的高压脉冲是持续输出还是只在点火瞬间？为什么这样设计？</li><li>为什么把 16 级堆栈做成 16 块相同的小板，而不是一块大板？</li><li>主回路板的铣槽为什么正好开在 C1、D2、J1、CL、RD 的上下焊盘之间？</li><li><code>LAMP_RTN</code> 和 <code>GND</code> 之间为什么用 10 mΩ 的 <code>R2</code> 而不是直接短接？</li><li><code>GND_LOGIC</code> 和 <code>GND</code> 为什么必须分开铺铜、单点相连？</li></ul><div class="chapnav"><a href="#sec-10">← 上一章：10 · 速查与 FAQ（随时翻）</a></div></section>
 <footer>Markdown 源文件位于 LDLS高压脉冲电源知识库/ 目录 · 本页由 build_kb.py 自动生成，内容与源文件一致</footer>
 </div></main>
 </div>

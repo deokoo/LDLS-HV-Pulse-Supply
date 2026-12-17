@@ -121,6 +121,9 @@ li{margin:5px 0}
     <tr><td>RD</td><td>425 kΩ / 30 kV / 1% / ≥5 W 脉冲电阻</td><td>决定 FWHM</td></tr>
     <tr><td>R2</td><td>10 mΩ / 1 W</td><td>负载回路电流采样</td></tr>
     <tr><td>D2</td><td>22 kV TVS / 火花间隙</td><td>输出过压保护</td></tr>
+    <tr><td>J1</td><td>LDLS 灯头接口（2 脚）</td><td>EQ-99 式灯头接口：pin1 = VOUT，pin2 = LAMP_RTN（经 R2 入地）</td></tr>
+    <tr><td>PD1</td><td>光电二极管（阴极接 +3V3）</td><td>点火光检测：看到氙等离子体发光后输出 IGN_PD，通知 FPGA 撤高压</td></tr>
+    <tr><td>R_TIA</td><td>10 kΩ</td><td>PD1 光电流 → 电压（IGN_PD），送比较器</td></tr>
     <tr><td>HV 电源</td><td>−23 kV DC / ≥10 mA，带联锁</td><td>缓冲电容再充电</td></tr>
   </table>
 
@@ -140,10 +143,51 @@ li{margin:5px 0}
     根原理图 <code>LDLS_Neg20kV.kicad_sch</code> 包含两个层次页：<code>Main Power</code> 与 <code>Stack Detail</code>。<br>
     独立原理图：<code>LDLS_Neg20kV_Main.kicad_sch</code>、<code>LDLS_Neg20kV_StackDetail.kicad_sch</code>。<br>
     <strong>ERC：</strong>主回路 0 项；单级详图仅 1 条 <code>lib_symbol_mismatch</code> 警告（脚本隐藏了符号自带引脚名，与官方库不完全一致，不影响电气连接）；层次工程 0 error。<br>
-    <strong>网表：</strong>13 个实际元件、15 个网络；PDF/SVG/网表均已导出。
+    <strong>网表：</strong>13 个实际元件、15 个网络；PDF/SVG/网表均已导出。<br>
+    主回路原理图（A2）新增 <strong>[F] LDLS 灯头接口与点火确认</strong> 区块（J1 / PD1 / R_TIA / IGN_PD / LAMP_RTN），参考 Energetiq EQ-99 的
+    「灯头分体 + 仅在点火瞬间加高压 + 光检测确认后撤高压」公开架构。
   </div>
 
-  <h2>8. 尚未完成、必须继续的工作</h2>
+  <h2>8. PCB 布局（Rev C · 参考 EQ-99 分体式架构）</h2>
+  <div class="card ok">
+    <strong>为什么分两块板：</strong>旧版把 13 个元件挤在一张 130×105 mm 板上、高压与地之间没有隔离带，已作废归档（<code>legacy_pcb_v0/</code>）。
+    Rev C 改为「1 块主回路高压板 + 16 块相同的单级堆栈模块」，真正的 20 kV 只集中在主板的一个区域处理。
+  </div>
+  <table>
+    <tr><th>板 / 文件</th><th>尺寸 / 数量</th><th>布局要点</th></tr>
+    <tr>
+      <td><code>LDLS_Neg20kV_Stage.kicad_pcb</code><br>单级堆栈模块板</td>
+      <td>70 × 50 mm，4×M2 孔<br>×16 块串联，每块 1.44 kV</td>
+      <td>U1（STGAP2SCM）正下方 1.4 × 22 mm 铣槽把逻辑域（+3V3/PWM/GND_LOGIC）与浮置域（+15V/GNDISO/栅极）物理断开；
+          GNDISO 经 1 个过孔换到 B.Cu；栅极回路（RG_ON 10 Ω / RG_OFF 2.2 Ω / 米勒钳位）环路最小；
+          R_BLEED 1 MΩ/2 kV 与 C_DYN 100 pF/2 kV 竖放在 Q1 右侧直接跨 D–S；P1/P2 为 1.5 mm² 焊线盘</td>
+    </tr>
+    <tr>
+      <td><code>LDLS_Neg20kV_Main.kicad_pcb</code><br>主回路高压板</td>
+      <td>200 × 100 mm，4×M3 孔<br>×1 块</td>
+      <td>分四区：−23 kV 高压岛（P_HV→R1→D1→C1→P_STK）、−20 kV VOUT 母线（D2 / J1 / CL / RD）、下部 F.Cu GND 铺铜
+          （C1.2/D2.2/RD.2/R2.2 入地，R2 热焊盘连接）、右下 3.3 V 控制岛（J3/PD1/R_TIA + GND_LOGIC 铺铜）；
+          y = 64.0～65.0 mm 的 1 mm 铣槽横贯 x = 8～156 mm，正好穿过 C1 / D2 / J1 / CL / RD 的上下焊盘之间，切断高压→地的表面爬电路径</td>
+    </tr>
+  </table>
+  <div class="card warn">
+    <strong>主回路板丝印 NOTES（与工程文件同步）：</strong>
+    <ul>
+      <li>RD 425 kΩ / 30 kV 用 6 只高压电阻串联并油浸/硅胶灌封（板上封装为低压占位）；</li>
+      <li>J1 灯头电缆用 20 kV 硅胶线，灯头与主板分体（参考 EQ-99）；</li>
+      <li>PD1 光检测 → IGN_PD → 比较器 → FPGA，点火成功后立即撤高压；</li>
+      <li>GND_LOGIC 与 GND 是两个网络，只在电源入口单点星形相连；</li>
+      <li>铣槽只是增加爬电，20 kV 仍需按空气距离/灌封/局部放电标准评审。</li>
+    </ul>
+  </div>
+  <div class="card ok">
+    <strong>检查结果：</strong>两块板 <code>kicad-cli pcb drc --severity-all</code> 均为 <strong>0 违规 / 0 未连接</strong>
+    （<code>LDLS_Neg20kV_Stage_drc.rpt</code>、<code>LDLS_Neg20kV_Main_drc.rpt</code>）；预览
+    <code>LDLS_Neg20kV_Main_pcb_preview.png</code>、<code>LDLS_Neg20kV_Stage_pcb_preview.png</code>；
+    生成脚本 <code>gen_pcb_v2.py</code>（KiCad 自带 python + pcbnew）。
+  </div>
+
+  <h2>9. 尚未完成、必须继续的工作</h2>
   <div class="card warn">
     <ul>
       <li>16 级串联 MOSFET 的<strong>有源均压与同步驱动</strong>需要单独做控制板与光纤分配板；当前详图只给出单级电路。</li>
@@ -157,7 +201,8 @@ li{margin:5px 0}
   <div class="footer">
     文件清单：LDLS_Neg20kV.kicad_pro / .kicad_sch / _Main.kicad_sch / _StackDetail.kicad_sch /
     LDLS_Neg20kV_Design.pdf / LDLS_Neg20kV_Design.net / LDLS_Neg20kV_svg/ /
-    LDLS_Neg20kV_waveform.svg / .csv / gen_neg20kv.py / gen_waveform.py
+    LDLS_Neg20kV_Main.kicad_pcb / LDLS_Neg20kV_Stage.kicad_pcb / LDLS_Neg20kV_*_pcb.svg / *_pcb_preview.png /
+    LDLS_Neg20kV_*_drc.rpt / LDLS_Neg20kV_waveform.svg / .csv / gen_neg20kv.py / gen_waveform.py / gen_pcb_v2.py
   </div>
 </div>
 </body>

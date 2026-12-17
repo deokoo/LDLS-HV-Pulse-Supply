@@ -21,6 +21,8 @@ PIN = {
     "Device:D":                        {"1": (-3, 0), "2": (3, 0)},
     "Device:D_Zener":                  {"1": (-3, 0), "2": (3, 0)},
     "Transistor_FET:Q_NMOS_DGS":       {"1": (2, -4), "2": (-4, 0), "3": (2, 4)},
+    "Device:D_Photo":                  {"1": (-4, 0), "2": (2, 0)},
+    "Connector_Generic:Conn_01x02":    {"1": (-4, 0), "2": (-4, 2)},
     "power:VCC":                       {"1": (0, 0)},
     "power:GND":                       {"1": (0, 0)},
     "power:PWR_FLAG":                  {"1": (0, 0)},

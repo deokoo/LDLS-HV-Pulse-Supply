@@ -51,7 +51,8 @@ I = C · ΔV / Δt = 10 pF × 20 kV / 100 ns = 2.0 A
 | 想要一个能双击离线看的网页 | `LDLS高压脉冲电源零基础入门.html`（暗色科技风单页，左侧 104 项目录 + 搜索） |
 | 只看正式设计结论与 BOM | `LDLS_Neg20kV_设计说明.html` |
 | 看电路图（不想开 KiCad） | `LDLS_Neg20kV_Design.pdf`，或 `LDLS_Neg20kV_Main_preview.png` / `LDLS_Neg20kV_StackDetail_preview.png` |
-| 用 KiCad 打开工程 | `LDLS_Neg20kV.kicad_pro`（KiCad 10），层次化根图 `LDLS_Neg20kV.kicad_sch` |
+| 看 PCB 布局 / EQ-99 参考 | `LDLS_Neg20kV_Main_pcb_preview.png`、`LDLS_Neg20kV_Stage_pcb_preview.png`，或知识库 `11_PCB布局与EQ-99参考.md` |
+| 用 KiCad 打开工程 | `LDLS_Neg20kV.kicad_pro`（KiCad 10），层次化根图 `LDLS_Neg20kV.kicad_sch`；PCB 直接打开两块 `.kicad_pcb` |
 | 验证波形 / 自己改参数 | `gen_waveform.py`，改 `C` 后运行看 FWHM 变化 |
 | 复现全部图纸 | `gen_neg20kv.py`（依赖 `sch_common.py`） |
 | 查公式、单位、术语、避坑 | `LDLS高压脉冲电源知识库/10_速查与FAQ.md` |
@@ -71,8 +72,13 @@ I = C · ΔV / Δt = 10 pF × 20 kV / 100 ns = 2.0 A
 | `LDLS高压脉冲电源知识库/` | **11 篇零基础 Markdown**（`00_INDEX` + `01`～`10`）+ `build_kb.py` |
 | `LDLS高压脉冲电源零基础入门.html` | 由上述 Markdown 自动汇总的单页阅读版；改完 md 跑 `build_kb.py` 即同步 |
 | `LDLS_Neg20kV.kicad_pro` / `.kicad_sch` | KiCad 10 层次化工程（根图） |
-| `LDLS_Neg20kV_Main.kicad_sch` | 主功率回路（子图 `Main Power`） |
+| `LDLS_Neg20kV_Main.kicad_sch` | 主功率回路（子图 `Main Power`，含 `[F]` 灯头接口与点火确认区块 R_TIA / PD1 / J1 / IGN_PD） |
 | `LDLS_Neg20kV_StackDetail.kicad_sch` | 单级 SiC 串联开关 + 浮置栅极驱动（子图 `Stack Detail`） |
+| `LDLS_Neg20kV_Main.kicad_pcb` | **Rev C 主回路高压板**（200×100 mm：−23 kV 高压岛 / VOUT 脉冲岛 / GND 铺铜 / 控制岛，1 mm 爬电铣槽） |
+| `LDLS_Neg20kV_Stage.kicad_pcb` | **Rev C 单级堆栈模块板**（70×50 mm，×16 串联，含逻辑/隔离铣槽） |
+| `LDLS_Neg20kV_*_pcb.svg` / `*_pcb_preview.png` | 两块 PCB 的矢量图与位图预览 |
+| `LDLS_Neg20kV_*_drc.rpt` | 两块 PCB 的 DRC 报告（均为 0 违规 / 0 未连接） |
+| `gen_pcb_v2.py` | 用 KiCad 自带 `pcbnew` 生成上述两块 PCB 的脚本 |
 | `LDLS_Neg20kV_Design.pdf` / `.net` | 图纸 PDF 与网表 |
 | `LDLS_Neg20kV_设计说明.html` | 正式技术说明、计算、BOM、ERC 结果、未完成事项 |
 | `LDLS_Neg20kV_waveform.csv/.svg/.png` | 理想波形的数值验证、矢量图、位图 |
@@ -90,6 +96,7 @@ I = C · ΔV / Δt = 10 pF × 20 kV / 100 ns = 2.0 A
 | `LDLS_Marx*` / `gen_marx.py` | 原 10 级 Marx 方案，极性/耐压/储能均不合格 |
 | `LDLS_GateDriver*` / `gen_driver.py` | 配套的单级栅极驱动板草图 |
 | `LDLS高压脉冲电源知识库.html` | **旧版**知识库，基于作废指标（10 A / 正 Marx） |
+| `legacy_pcb_v0/` | 旧版单板 PCB 草稿（13 个元件挤在 125 mm 内、无高压隔离带），已被 Rev C 两块板取代 |
 | 各类 `*_zoom*.png` / `kicad_*_screen.png` | 过程截图，部分未上传 |
 
 ### 2.3 未上传的内容
@@ -138,6 +145,24 @@ I = C · ΔV / Δt = 10 pF × 20 kV / 100 ns = 2.0 A
 
 ---
 
+## 4.1 PCB（Rev C · 参考 EQ-99 分体式架构）
+
+参考 Energetiq EQ-99（LDLS）的公开架构——**灯头与控制器分体、高压只在点火瞬间施加、光探测器确认等离子体建立后立即撤高压**——
+把原理图补上 `[F] LDLS 灯头接口与点火确认` 区块，并把 PCB 拆成两块可复现的板：
+
+| 板 | 尺寸 | 要点 |
+|---|---|---|
+| `LDLS_Neg20kV_Stage.kicad_pcb`（×16 串联） | 70×50 mm | 单级 1.44 kV；`U1` 下方 1.4×22 mm 铣槽隔离逻辑域（+3V3/PWM/GND_LOGIC）与浮置域（+15V/GNDISO/栅极）；`GNDISO` 经 1 个过孔换 B.Cu；栅极环路最短；`P1/P2` 1.5 mm² 焊线盘 |
+| `LDLS_Neg20kV_Main.kicad_pcb`（×1） | 200×100 mm | −23 kV 高压岛（P_HV→R1→D1→C1→P_STK）、−20 kV VOUT 母线（D2/J1/CL/RD）、下部 GND 铺铜（R2 采样入地）、右下 3.3 V 控制岛（J3/PD1/R_TIA + GND_LOGIC 铺铜）；y=64~65 mm 处 1 mm 铣槽横贯 8~156 mm，正好穿过 C1/D2/J1/CL/RD 的上下焊盘之间 |
+
+- `[F]` 区块新增元件：`J1`（LDLS_LAMP，VOUT↔LAMP_RTN）、`PD1`（光检测，阴极 +3V3）、`R_TIA` 10 kΩ、`IGN_PD` 信号到 FPGA（经比较器）；
+- 主回路板丝印 NOTES 1~5 写明：RD 需 6 只高压电阻串联油浸/硅胶、J1 用 20 kV 硅胶线、GND_LOGIC 与 GND 只在电源入口单点相连、
+  开槽只增加爬电、20 kV 仍需灌封/空气距离评审；
+- **DRC：两块板均为 0 违规 / 0 未连接**（`LDLS_Neg20kV_Main_drc.rpt`、`LDLS_Neg20kV_Stage_drc.rpt`）；
+- 这两块板是**工程参考布局**（连接正确、可复现、DRC 干净），不是已通过 20 kV 绝缘评审的量产图。详见知识库第 11 章。
+
+---
+
 ## 5. 如何复现
 
 环境：Windows + **KiCad 10**（`kicad-cli.exe`）、**Python 3.13**、可选 Chrome（渲染 SVG→PNG）。
@@ -158,12 +183,24 @@ python gen_waveform.py
 
 # 5) 重新生成单页 HTML 知识库（改完任意 md 后跑）
 cd LDLS高压脉冲电源知识库 && python build_kb.py
+
+# 6) 重新生成两块 PCB（必须用 KiCad 自带 python，里面才有 pcbnew 模块）
+"D:/Program Files/KiCad/10.0/bin/python.exe" gen_pcb_v2.py
+
+# 7) PCB DRC 与 SVG 预览
+kicad-cli pcb drc --format report --severity-all -o LDLS_Neg20kV_Main_drc.rpt  LDLS_Neg20kV_Main.kicad_pcb
+kicad-cli pcb drc --format report --severity-all -o LDLS_Neg20kV_Stage_drc.rpt LDLS_Neg20kV_Stage.kicad_pcb
+kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet ^
+  -l "F.Cu,F.Silkscreen,Edge.Cuts" -o LDLS_Neg20kV_Main_pcb.svg LDLS_Neg20kV_Main.kicad_pcb
+kicad-cli pcb export svg --mode-single --fit-page-to-board --exclude-drawing-sheet ^
+  -l "F.Cu,F.Silkscreen,Edge.Cuts" -o LDLS_Neg20kV_Stage_pcb.svg LDLS_Neg20kV_Stage.kicad_pcb
 ```
 
 当前检查结果：层次工程 ERC **0 error / 1 warning**
 （唯一警告为 `lib_symbol_mismatch`，来自脚本内嵌 STGAP2SCM 符号与官方库显示定义差异，
-不影响电气连接）；网表 13 个实际元件、15 个网络。
+不影响电气连接）；网表 13 个实际元件、15 个网络（含 `[F]` 区块的 `IGN_PD`、`LAMP_RTN`）。
 网表导出时的「批注错误」提示源于脚本生成文件缺少完整 annotation 标记，网表内容正常。
+两块 PCB 的 DRC 均为 **0 违规 / 0 未连接**。
 
 ---
 
@@ -172,7 +209,7 @@ cd LDLS高压脉冲电源知识库 && python build_kb.py
 - [ ] 16 级有源均压、同步驱动与光纤分配
 - [ ] 恒流环稳定性、100 ns 关断速度、SPICE / PCB 寄生仿真
 - [ ] 关断尖峰与 RCD 参数实测
-- [ ] 20 kV 爬电距离、绝缘、局部放电、PCB 分区评审
+- [ ] 20 kV 爬电距离、绝缘、局部放电、PCB 分区评审（Rev C 两块板已给出分区/开槽草案，见 4.1 节与知识库第 11 章；仍需按 20 kV 标准逐项评审）
 - [ ] 电缆寄生电容对 FWHM 的标定（目标总负载电容约 8～12 pF）
 - [ ] 均压电阻功耗/温升与有源均压方案定案
 
